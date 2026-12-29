@@ -1,0 +1,543 @@
+{
+ "names": {
+  "M01": "베이직 티셔츠",
+  "M02": "후드 집업",
+  "M03": "줄무늬 셔츠",
+  "M04": "초록 카디건",
+  "M05": "포근한 니트",
+  "M06": "청재킷",
+  "M07": "가죽 재킷",
+  "M08": "여름 린넨 셔츠",
+  "M09": "클래식 정장",
+  "M10": "스리피스 정장",
+  "M11": "단정한 셔츠",
+  "M12": "턱시도",
+  "M13": "트렌치코트",
+  "M14": "울 코트",
+  "M15": "패딩 점퍼",
+  "M16": "청록 운동복",
+  "M17": "정비복",
+  "M18": "카페 조끼",
+  "M19": "의사 가운",
+  "M20": "줄무늬 잠옷",
+  "F01": "크롭 티와 청바지",
+  "F02": "반바지 후드",
+  "F03": "주름치마 차림",
+  "F04": "카디건과 스커트",
+  "F05": "니트와 롱스커트",
+  "F06": "데님 스커트 차림",
+  "F07": "버건디 재킷",
+  "F08": "꽃무늬 원피스",
+  "F09": "바지 정장",
+  "F10": "치마 정장",
+  "F11": "리본 블라우스",
+  "F12": "보랏빛 드레스",
+  "F13": "베이지 트렌치",
+  "F14": "겨울 롱코트",
+  "F15": "라벤더 패딩",
+  "F16": "분홍 운동복",
+  "F17": "멜빵바지",
+  "F18": "카페 앞치마",
+  "F19": "흰 가운 차림",
+  "F20": "분홍 잠옷",
+  "U01": "요리사 옷",
+  "U02": "화가 앞치마",
+  "U03": "정원사 옷",
+  "U04": "의료 스크럽",
+  "U05": "소방복",
+  "U06": "경찰 제복",
+  "U07": "노란 비옷",
+  "U08": "등산복"
+ },
+ "start": [
+  "M04",
+  "M01",
+  "M16",
+  "F04",
+  "F01",
+  "F16"
+ ],
+ "job": {
+  "M18": "work_cafe",
+  "F18": "work_cafe",
+  "U03": "work_flower",
+  "U02": "self_art",
+  "U01": "self_cook",
+  "M17": "self_make"
+ },
+ "legacyStart": [
+  "M01",
+  "M02",
+  "M03",
+  "M04",
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "M16",
+  "F16"
+ ],
+ "sets": [
+  [
+   "M04",
+   "M01",
+   "M16"
+  ],
+  [
+   "F04",
+   "F01",
+   "F16"
+  ]
+ ],
+ "role": {
+  "M04": "학교 옷",
+  "F04": "학교 옷",
+  "M01": "평소 옷",
+  "F01": "평소 옷",
+  "M16": "운동복",
+  "F16": "운동복"
+ },
+ "data": {
+  "M01": {
+   "warm": 1,
+   "air": 5,
+   "seasons": [
+    "summer",
+    "spring",
+    "fall"
+   ],
+   "price": 60
+  },
+  "F01": {
+   "warm": 1,
+   "air": 5,
+   "seasons": [
+    "summer",
+    "spring",
+    "fall"
+   ],
+   "price": 60
+  },
+  "M08": {
+   "warm": 1,
+   "air": 5,
+   "seasons": [
+    "summer"
+   ],
+   "price": 70
+  },
+  "F08": {
+   "warm": 1,
+   "air": 5,
+   "seasons": [
+    "summer"
+   ],
+   "price": 70
+  },
+  "F02": {
+   "warm": 1,
+   "air": 5,
+   "seasons": [
+    "summer",
+    "spring"
+   ],
+   "price": 65
+  },
+  "F03": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall"
+   ],
+   "price": 75
+  },
+  "F06": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall"
+   ],
+   "price": 75
+  },
+  "M03": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall"
+   ],
+   "price": 75
+  },
+  "M11": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "F11": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "U02": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "F17": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "M18": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "F18": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "U01": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "M04": {
+   "warm": 3,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "F04": {
+   "warm": 3,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "M02": {
+   "warm": 3,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 80
+  },
+  "M16": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall"
+   ],
+   "price": 60
+  },
+  "F16": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall"
+   ],
+   "price": 60
+  },
+  "M06": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 95
+  },
+  "F07": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 95
+  },
+  "M07": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 95
+  },
+  "M05": {
+   "warm": 4,
+   "air": 2,
+   "seasons": [
+    "fall",
+    "winter"
+   ],
+   "price": 100
+  },
+  "F05": {
+   "warm": 4,
+   "air": 2,
+   "seasons": [
+    "fall",
+    "winter"
+   ],
+   "price": 100
+  },
+  "M13": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 110
+  },
+  "F13": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 110
+  },
+  "M14": {
+   "warm": 5,
+   "air": 1,
+   "seasons": [
+    "winter"
+   ],
+   "price": 130
+  },
+  "F14": {
+   "warm": 5,
+   "air": 1,
+   "seasons": [
+    "winter"
+   ],
+   "price": 130
+  },
+  "M15": {
+   "warm": 5,
+   "air": 1,
+   "seasons": [
+    "winter"
+   ],
+   "price": 120
+  },
+  "F15": {
+   "warm": 5,
+   "air": 1,
+   "seasons": [
+    "winter"
+   ],
+   "price": 120
+  },
+  "M20": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "price": 60,
+   "home": true
+  },
+  "F20": {
+   "warm": 2,
+   "air": 4,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "price": 60,
+   "home": true
+  },
+  "M09": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 140
+  },
+  "M10": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 140
+  },
+  "F09": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 140
+  },
+  "F10": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 140
+  },
+  "M12": {
+   "warm": 2,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 150
+  },
+  "F12": {
+   "warm": 2,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 150
+  },
+  "M19": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 120
+  },
+  "F19": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 120
+  },
+  "U04": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 120
+  },
+  "M17": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 90
+  },
+  "U03": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 90
+  },
+  "U05": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 140
+  },
+  "U06": {
+   "warm": 3,
+   "air": 2,
+   "seasons": [
+    "spring",
+    "fall"
+   ],
+   "price": 140
+  },
+  "U07": {
+   "warm": 2,
+   "air": 3,
+   "seasons": [
+    "spring",
+    "summer",
+    "fall"
+   ],
+   "price": 75
+  },
+  "U08": {
+   "warm": 4,
+   "air": 3,
+   "seasons": [
+    "fall",
+    "winter",
+    "spring"
+   ],
+   "price": 110
+  }
+ }
+}

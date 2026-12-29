@@ -1,0 +1,753 @@
+[
+ {
+  "id": "milk",
+  "name": "딸기우유",
+  "kind": "food",
+  "price": 15,
+  "desc": "달콤하고 시원하다.",
+  "energy": 10
+ },
+ {
+  "id": "cake",
+  "name": "초콜릿 케이크",
+  "kind": "food",
+  "price": 20,
+  "desc": "한 입이면 마음이 풀린다.",
+  "stress": -15
+ },
+ {
+  "id": "lunchbox",
+  "name": "도시락",
+  "kind": "food",
+  "price": 30,
+  "desc": "든든한 집밥 도시락.",
+  "energy": 20
+ },
+ {
+  "id": "tea",
+  "name": "캐모마일 차",
+  "kind": "food",
+  "price": 18,
+  "desc": "향긋하고 따뜻하다.",
+  "stress": -12
+ },
+ {
+  "id": "banana",
+  "name": "바나나",
+  "kind": "food",
+  "price": 10,
+  "desc": "간편한 간식.",
+  "energy": 6
+ },
+ {
+  "id": "icecream",
+  "name": "아이스크림",
+  "kind": "food",
+  "price": 15,
+  "desc": "더운 날에 최고!",
+  "stress": -10
+ },
+ {
+  "id": "kimbap",
+  "name": "참치김밥",
+  "kind": "food",
+  "price": 22,
+  "desc": "한 줄이면 충분하다.",
+  "energy": 15
+ },
+ {
+  "id": "choco",
+  "name": "초콜릿 상자",
+  "kind": "food",
+  "price": 25,
+  "desc": "기운도 나고 기분도 좋다.",
+  "energy": 6,
+  "stress": -8
+ },
+ {
+  "id": "bed1",
+  "name": "하늘색 침대",
+  "kind": "furni",
+  "price": 0,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "bed"
+ },
+ {
+  "id": "bed2",
+  "name": "원목 침대",
+  "kind": "furni",
+  "price": 150,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "bed"
+ },
+ {
+  "id": "bed3",
+  "name": "별무늬 침대",
+  "kind": "furni",
+  "price": 150,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "bed"
+ },
+ {
+  "id": "desk1",
+  "name": "기본 책상",
+  "kind": "furni",
+  "price": 0,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "desk"
+ },
+ {
+  "id": "desk2",
+  "name": "컴퓨터 책상",
+  "kind": "furni",
+  "price": 150,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "desk"
+ },
+ {
+  "id": "desk3",
+  "name": "화가의 책상",
+  "kind": "furni",
+  "price": 150,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "desk"
+ },
+ {
+  "id": "rug1",
+  "name": "둥근 러그",
+  "kind": "furni",
+  "price": 0,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "rug"
+ },
+ {
+  "id": "rug2",
+  "name": "체크 러그",
+  "kind": "furni",
+  "price": 60,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "rug"
+ },
+ {
+  "id": "rug3",
+  "name": "구름 러그",
+  "kind": "furni",
+  "price": 90,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "rug"
+ },
+ {
+  "id": "shelf1",
+  "name": "작은 책장",
+  "kind": "furni",
+  "price": 0,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "shelf"
+ },
+ {
+  "id": "shelf2",
+  "name": "큰 책장",
+  "kind": "furni",
+  "price": 140,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "shelf"
+ },
+ {
+  "id": "shelf3",
+  "name": "장난감 선반",
+  "kind": "furni",
+  "price": 120,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "shelf"
+ },
+ {
+  "id": "plant1",
+  "name": "작은 화분",
+  "kind": "furni",
+  "price": 50,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "plant"
+ },
+ {
+  "id": "plant2",
+  "name": "큰 몬스테라",
+  "kind": "furni",
+  "price": 90,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "plant"
+ },
+ {
+  "id": "plant3",
+  "name": "해바라기",
+  "kind": "furni",
+  "price": 70,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "plant"
+ },
+ {
+  "id": "deco1",
+  "name": "곰 인형",
+  "kind": "furni",
+  "price": 50,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "deco"
+ },
+ {
+  "id": "deco2",
+  "name": "기타",
+  "kind": "furni",
+  "price": 130,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "deco"
+ },
+ {
+  "id": "deco3",
+  "name": "지구본",
+  "kind": "furni",
+  "price": 80,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "deco"
+ },
+ {
+  "id": "wall1",
+  "name": "세계 지도",
+  "kind": "furni",
+  "price": 60,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "wall"
+ },
+ {
+  "id": "wall2",
+  "name": "꼬마전구",
+  "kind": "furni",
+  "price": 70,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "wall"
+ },
+ {
+  "id": "wall3",
+  "name": "그림 액자",
+  "kind": "furni",
+  "price": 80,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "wall"
+ },
+ {
+  "id": "lamp1",
+  "name": "스탠드 조명",
+  "kind": "furni",
+  "price": 60,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "lamp"
+ },
+ {
+  "id": "lamp2",
+  "name": "달 조명",
+  "kind": "furni",
+  "price": 110,
+  "desc": "방에 놓으면 분위기가 달라진다.",
+  "slot": "lamp"
+ },
+ {
+  "id": "g_ruler",
+  "name": "제도용 자 세트",
+  "kind": "gift",
+  "price": 35,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "siwoo"
+ },
+ {
+  "id": "g_puzzle",
+  "name": "입체 퍼즐",
+  "kind": "gift",
+  "price": 40,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "siwoo"
+ },
+ {
+  "id": "g_pen",
+  "name": "만년필",
+  "kind": "gift",
+  "price": 45,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "seoyeon"
+ },
+ {
+  "id": "g_novel",
+  "name": "소설책",
+  "kind": "gift",
+  "price": 30,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "seoyeon"
+ },
+ {
+  "id": "g_kit",
+  "name": "발명 부품 상자",
+  "kind": "gift",
+  "price": 40,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "doyun"
+ },
+ {
+  "id": "g_loupe",
+  "name": "돋보기",
+  "kind": "gift",
+  "price": 30,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "doyun"
+ },
+ {
+  "id": "g_badge",
+  "name": "정의의 저울 배지",
+  "kind": "gift",
+  "price": 35,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "yuna"
+ },
+ {
+  "id": "g_planner",
+  "name": "회의용 수첩",
+  "kind": "gift",
+  "price": 30,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "yuna"
+ },
+ {
+  "id": "g_postcard",
+  "name": "세계 엽서 묶음",
+  "kind": "gift",
+  "price": 30,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "junho"
+ },
+ {
+  "id": "g_compass",
+  "name": "나침반",
+  "kind": "gift",
+  "price": 40,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "junho"
+ },
+ {
+  "id": "g_mold",
+  "name": "쿠키 틀",
+  "kind": "gift",
+  "price": 30,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "harin"
+ },
+ {
+  "id": "g_apron",
+  "name": "레이스 앞치마",
+  "kind": "gift",
+  "price": 45,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "harin"
+ },
+ {
+  "id": "g_box",
+  "name": "선물 상자",
+  "kind": "gift",
+  "price": 30,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "all"
+ },
+ {
+  "id": "g_flower",
+  "name": "작은 꽃다발",
+  "kind": "gift",
+  "price": 25,
+  "desc": "친구에게 마음을 전할 수 있다.",
+  "tag": "all"
+ },
+ {
+  "id": "cocoa",
+  "name": "코코아와 쿠키",
+  "kind": "meal",
+  "price": 20,
+  "desc": "달콤한 한 모금에 마음이 풀린다.",
+  "energy": 8,
+  "stress": -8
+ },
+ {
+  "id": "sandwich",
+  "name": "샌드위치",
+  "kind": "meal",
+  "price": 25,
+  "desc": "아삭한 채소가 가득하다.",
+  "energy": 14,
+  "stress": -3
+ },
+ {
+  "id": "udon",
+  "name": "우동",
+  "kind": "meal",
+  "price": 30,
+  "desc": "따끈한 국물이 온몸에 퍼진다.",
+  "energy": 18,
+  "stress": -4
+ },
+ {
+  "id": "bibimbap",
+  "name": "비빔밥",
+  "kind": "meal",
+  "price": 40,
+  "desc": "알록달록 비벼 먹는 한 그릇.",
+  "energy": 24,
+  "stress": -6
+ },
+ {
+  "id": "stew",
+  "name": "김치찌개",
+  "kind": "meal",
+  "price": 40,
+  "desc": "보글보글 끓는 뚝배기.",
+  "energy": 22,
+  "stress": -8
+ },
+ {
+  "id": "pasta",
+  "name": "토마토 파스타",
+  "kind": "meal",
+  "price": 45,
+  "desc": "친구 생일에 먹던 그 맛.",
+  "energy": 20,
+  "stress": -12
+ },
+ {
+  "id": "cl_M01",
+  "name": "베이직 티셔츠",
+  "kind": "cloth",
+  "price": 60,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M01"
+ },
+ {
+  "id": "cl_F01",
+  "name": "크롭 티와 청바지",
+  "kind": "cloth",
+  "price": 60,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F01"
+ },
+ {
+  "id": "cl_M08",
+  "name": "여름 린넨 셔츠",
+  "kind": "cloth",
+  "price": 70,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M08"
+ },
+ {
+  "id": "cl_F08",
+  "name": "꽃무늬 원피스",
+  "kind": "cloth",
+  "price": 70,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F08"
+ },
+ {
+  "id": "cl_F02",
+  "name": "반바지 후드",
+  "kind": "cloth",
+  "price": 65,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F02"
+ },
+ {
+  "id": "cl_F03",
+  "name": "주름치마 차림",
+  "kind": "cloth",
+  "price": 75,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F03"
+ },
+ {
+  "id": "cl_F06",
+  "name": "데님 스커트 차림",
+  "kind": "cloth",
+  "price": 75,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F06"
+ },
+ {
+  "id": "cl_M03",
+  "name": "줄무늬 셔츠",
+  "kind": "cloth",
+  "price": 75,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M03"
+ },
+ {
+  "id": "cl_M11",
+  "name": "단정한 셔츠",
+  "kind": "cloth",
+  "price": 80,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M11"
+ },
+ {
+  "id": "cl_F11",
+  "name": "리본 블라우스",
+  "kind": "cloth",
+  "price": 80,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F11"
+ },
+ {
+  "id": "cl_F17",
+  "name": "멜빵바지",
+  "kind": "cloth",
+  "price": 80,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F17"
+ },
+ {
+  "id": "cl_M04",
+  "name": "초록 카디건",
+  "kind": "cloth",
+  "price": 80,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M04"
+ },
+ {
+  "id": "cl_F04",
+  "name": "카디건과 스커트",
+  "kind": "cloth",
+  "price": 80,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F04"
+ },
+ {
+  "id": "cl_M02",
+  "name": "후드 집업",
+  "kind": "cloth",
+  "price": 80,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M02"
+ },
+ {
+  "id": "cl_M16",
+  "name": "청록 운동복",
+  "kind": "cloth",
+  "price": 60,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M16"
+ },
+ {
+  "id": "cl_F16",
+  "name": "분홍 운동복",
+  "kind": "cloth",
+  "price": 60,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F16"
+ },
+ {
+  "id": "cl_M06",
+  "name": "청재킷",
+  "kind": "cloth",
+  "price": 95,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M06"
+ },
+ {
+  "id": "cl_F07",
+  "name": "버건디 재킷",
+  "kind": "cloth",
+  "price": 95,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F07"
+ },
+ {
+  "id": "cl_M07",
+  "name": "가죽 재킷",
+  "kind": "cloth",
+  "price": 95,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M07"
+ },
+ {
+  "id": "cl_M05",
+  "name": "포근한 니트",
+  "kind": "cloth",
+  "price": 100,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M05"
+ },
+ {
+  "id": "cl_F05",
+  "name": "니트와 롱스커트",
+  "kind": "cloth",
+  "price": 100,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F05"
+ },
+ {
+  "id": "cl_M13",
+  "name": "트렌치코트",
+  "kind": "cloth",
+  "price": 110,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M13"
+ },
+ {
+  "id": "cl_F13",
+  "name": "베이지 트렌치",
+  "kind": "cloth",
+  "price": 110,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F13"
+ },
+ {
+  "id": "cl_M14",
+  "name": "울 코트",
+  "kind": "cloth",
+  "price": 130,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M14"
+ },
+ {
+  "id": "cl_F14",
+  "name": "겨울 롱코트",
+  "kind": "cloth",
+  "price": 130,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F14"
+ },
+ {
+  "id": "cl_M15",
+  "name": "패딩 점퍼",
+  "kind": "cloth",
+  "price": 120,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M15"
+ },
+ {
+  "id": "cl_F15",
+  "name": "라벤더 패딩",
+  "kind": "cloth",
+  "price": 120,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F15"
+ },
+ {
+  "id": "cl_M20",
+  "name": "줄무늬 잠옷",
+  "kind": "cloth",
+  "price": 60,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M20"
+ },
+ {
+  "id": "cl_F20",
+  "name": "분홍 잠옷",
+  "kind": "cloth",
+  "price": 60,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F20"
+ },
+ {
+  "id": "cl_M09",
+  "name": "클래식 정장",
+  "kind": "cloth",
+  "price": 140,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M09"
+ },
+ {
+  "id": "cl_M10",
+  "name": "스리피스 정장",
+  "kind": "cloth",
+  "price": 140,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M10"
+ },
+ {
+  "id": "cl_F09",
+  "name": "바지 정장",
+  "kind": "cloth",
+  "price": 140,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F09"
+ },
+ {
+  "id": "cl_F10",
+  "name": "치마 정장",
+  "kind": "cloth",
+  "price": 140,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F10"
+ },
+ {
+  "id": "cl_M12",
+  "name": "턱시도",
+  "kind": "cloth",
+  "price": 150,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M12"
+ },
+ {
+  "id": "cl_F12",
+  "name": "보랏빛 드레스",
+  "kind": "cloth",
+  "price": 150,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F12"
+ },
+ {
+  "id": "cl_M19",
+  "name": "의사 가운",
+  "kind": "cloth",
+  "price": 120,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "M19"
+ },
+ {
+  "id": "cl_F19",
+  "name": "흰 가운 차림",
+  "kind": "cloth",
+  "price": 120,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "F19"
+ },
+ {
+  "id": "cl_U04",
+  "name": "의료 스크럽",
+  "kind": "cloth",
+  "price": 120,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "U04"
+ },
+ {
+  "id": "cl_U05",
+  "name": "소방복",
+  "kind": "cloth",
+  "price": 140,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "U05"
+ },
+ {
+  "id": "cl_U06",
+  "name": "경찰 제복",
+  "kind": "cloth",
+  "price": 140,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "U06"
+ },
+ {
+  "id": "cl_U07",
+  "name": "노란 비옷",
+  "kind": "cloth",
+  "price": 75,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "U07"
+ },
+ {
+  "id": "cl_U08",
+  "name": "등산복",
+  "kind": "cloth",
+  "price": 110,
+  "desc": "옷장에 걸어 두면 언제든 갈아입을 수 있다.",
+  "outfit": "U08"
+ }
+]

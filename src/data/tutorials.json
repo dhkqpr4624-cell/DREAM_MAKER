@@ -1,0 +1,530 @@
+[
+ {
+  "id": "home",
+  "title": "우리 방과 상태 보기",
+  "month": 1,
+  "screen": "home",
+  "steps": [
+   {
+    "t": "여기가 내 방이야. 매달 여기서 한 달을 준비해!",
+    "e": "happy"
+   },
+   {
+    "t": "지금이 몇 월인지, 돈이 얼마나 있는지는 위쪽에서 볼 수 있어.",
+    "at": "date"
+   },
+   {
+    "t": "번개는 기력이야. 활동을 하면 줄어들고, 쉬면 다시 차올라.",
+    "at": "energy"
+   },
+   {
+    "t": "무리하면 기력이 줄고 스트레스가 쌓여. 적당히 쉬어 가는 것도 중요해!",
+    "at": "stress",
+    "e": "worry"
+   },
+   {
+    "t": "먼저 이번 달 식사를 골라 보자. ‘식사’를 눌러 줘!",
+    "at": "nav-meals",
+    "act": "click",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "meal",
+  "title": "한 달 식사 고르기",
+  "month": 1,
+  "screen": "meals",
+  "steps": [
+   {
+    "t": "한 달동안 밥을 고르는 곳이야. 식비는 한 달마다 일정을 시작할 때 한 번씩 내.",
+    "at": "mealcards"
+   },
+   {
+    "t": "비싼 식사는 매주 기력을 조금 더 채워주고, 스트레스도 조금 더 줄여주지!",
+    "at": "mealcards",
+    "e": "happy"
+   },
+   {
+    "t": "마음에 드는 식사를 고르고 이 버튼을 눌러 줘.",
+    "at": "mealok",
+    "act": "click",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "plan",
+  "title": "일정 짜기 열기",
+  "month": 1,
+  "screen": "home",
+  "after": "meal",
+  "steps": [
+   {
+    "t": "일정 짜기 버튼을 눌러 한 달 동안 할 활동을 계획해 보자!",
+    "at": "schedule",
+    "act": "click",
+    "e": "laugh"
+   }
+  ]
+ },
+ {
+  "id": "slots",
+  "title": "네 주의 활동 고르기",
+  "month": 1,
+  "screen": "schedule",
+  "steps": [
+   {
+    "t": "활동은 네 종류야. 공부도 하고, 돈도 벌고, 쉬기도 해야 해.",
+    "at": "cats"
+   },
+   {
+    "t": "먼저 아르바이트를 해볼까?",
+    "at": "cat-work",
+    "act": "click",
+    "cat": "work",
+    "e": "happy"
+   },
+   {
+    "t": "공부도 하고, 필요한 음식이나 옷을 사려면 돈이 필요해. 아르바이트를 하면 돈을 벌 수 있어!",
+    "at": "cards",
+    "cat": "work",
+    "week": 0,
+    "e": "normal"
+   },
+   {
+    "t": "마음에 드는 아르바이트를 하나 골라서 첫째 주에 넣어보자!",
+    "at": "cards",
+    "at2": "week-0",
+    "act": "assign",
+    "cat": "work",
+    "week": 0,
+    "e": "happy"
+   },
+   {
+    "t": "이번에는 공부를 해볼까?",
+    "at": "cat-study",
+    "act": "click",
+    "cat": "study",
+    "e": "happy"
+   },
+   {
+    "t": "공부를 하면 여러 과목의 실력과 능력을 키울 수 있어. 나중에 내가 원하는 꿈을 이루는 데 도움이 되겠지?",
+    "at": "cards",
+    "cat": "study",
+    "week": 1,
+    "e": "normal"
+   },
+   {
+    "t": "공부하고 싶은 과목을 하나 골라 둘째 주에 넣어보자!",
+    "at": "cards",
+    "at2": "week-1",
+    "act": "assign",
+    "cat": "study",
+    "week": 1,
+    "e": "happy"
+   },
+   {
+    "t": "다음은 자기계발이야!",
+    "at": "cat-self",
+    "act": "click",
+    "cat": "self",
+    "e": "happy"
+   },
+   {
+    "t": "공부만으로 키우기 어려운 능력도 있어. 운동이나 예술 활동처럼 다양한 경험을 하면서 새로운 능력을 키울 수 있지!",
+    "at": "cards",
+    "cat": "self",
+    "week": 2,
+    "e": "normal"
+   },
+   {
+    "t": "해보고 싶은 자기계발 활동을 골라 셋째 주에 넣어보자!",
+    "at": "cards",
+    "at2": "week-2",
+    "act": "assign",
+    "cat": "self",
+    "week": 2,
+    "e": "happy"
+   },
+   {
+    "t": "마지막으로 휴식도 빠뜨리면 안 돼.",
+    "at": "cat-rest",
+    "act": "click",
+    "cat": "rest",
+    "e": "happy"
+   },
+   {
+    "t": "계속 공부하거나 일하면 기력이 줄고 스트레스가 쌓여. 충분히 쉬어야 다음 활동도 잘할 수 있어!",
+    "at": "cards",
+    "cat": "rest",
+    "week": 3,
+    "e": "normal"
+   },
+   {
+    "t": "마음에 드는 휴식 활동을 골라 넷째 주에 넣어보자!",
+    "at": "cards",
+    "at2": "week-3",
+    "act": "assign",
+    "cat": "rest",
+    "week": 3,
+    "e": "happy"
+   },
+   {
+    "t": "이렇게 첫째 주에는 아르바이트를 하고, 둘째 주와 셋째 주에는 공부나 자기계발을, 넷째 주에는 휴식을 넣으면 균형 잡힌 생활을 할 수 있어.",
+    "at": "weeks",
+    "e": "happy"
+   },
+   {
+    "t": "물론 꼭 이렇게 해야 하는 건 아니야. 내가 이루고 싶은 꿈과 지금 상태에 맞게 자유롭게 일정을 바꾸면 돼!",
+    "at": "weeks",
+    "e": "normal"
+   },
+   {
+    "t": "아래에서 한달 뒤의 돈과 기력을 미리 볼 수 있어. 기력이 바닥나겠다 싶으면 휴식을 넣자!",
+    "at": "forecast",
+    "e": "think"
+   }
+  ]
+ },
+ {
+  "id": "confirm",
+  "title": "일정 확정하기",
+  "month": 1,
+  "screen": "schedule",
+  "when": "full",
+  "steps": [
+   {
+    "t": "바꾸고 싶은 활동이 있으면 얼마든지 바꿔 봐. 준비가 되면 ‘일정 확정’을 눌러 한 달을 시작하자!",
+    "at": "confirm",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "week",
+  "title": "문제와 O, X 표시",
+  "month": 1,
+  "screen": "act",
+  "steps": [
+   {
+    "t": "월요일부터 금요일까지 하루에 한 문제씩 풀어.",
+    "e": "normal"
+   },
+   {
+    "t": "맞히면 O, 틀리면 X가 여기에 남아. 틀려도 괜찮아. 풀이를 보고 나면 다음엔 맞힐 수 있어!",
+    "at": "ox",
+    "e": "happy"
+   },
+   {
+    "t": "여기서 속도를 바꾸거나 잠깐 멈출 수 있어. 문제는 건너뛰지 않아.",
+    "at": "speed"
+   }
+  ]
+ },
+ {
+  "id": "stats",
+  "title": "프로필 열기",
+  "month": 2,
+  "screen": "home",
+  "steps": [
+   {
+    "t": "벌써 두 번째 달이네! 내가 얼마나 자랐는지 ‘프로필’에서 확인해 보자.",
+    "at": "nav-stats",
+    "act": "click",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "stats2",
+  "title": "학력과 생활 능력",
+  "month": 2,
+  "screen": "stats",
+  "steps": [
+   {
+    "t": "위쪽은 학력이야. 문제를 맞힌 만큼 오르고, 줄어들지 않아.",
+    "at": "ac"
+   },
+   {
+    "t": "아래쪽은 생활 능력이야. 아르바이트나 자기계발로 자라지만, 활동에 따라 조금 줄어드는 것도 있어.",
+    "at": "life",
+    "e": "think"
+   }
+  ]
+ },
+ {
+  "id": "outing",
+  "title": "외출하기",
+  "month": 2,
+  "screen": "home",
+  "after": "stats2",
+  "steps": [
+   {
+    "t": "가끔은 밖에도 나가 볼까? 한 달에 두 번 외출할 수 있어.",
+    "at": "town",
+    "act": "click",
+    "e": "laugh"
+   }
+  ]
+ },
+ {
+  "id": "town",
+  "title": "동네 둘러보기",
+  "month": 2,
+  "screen": "town",
+  "steps": [
+   {
+    "t": "가고 싶은 곳을 눌러 봐. 새로운 곳에 가면 새로운 활동이 생기기도 해!",
+    "e": "happy"
+   },
+   {
+    "t": "보라색 물음표는 아직 모르는 누군가를, 동그란 얼굴은 아는 친구를 만날 수도 있다는 표시야.",
+    "e": "think"
+   }
+  ]
+ },
+ {
+  "id": "visit",
+  "title": "여기서 시간 보내기",
+  "month": 2,
+  "screen": "visit",
+  "steps": [
+   {
+    "t": "이 버튼을 누르면 여기서 시간을 보내. 우연히 누군가를 만날지도 몰라!",
+    "at": "spend",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "work",
+  "title": "아르바이트로 돈 벌기",
+  "month": 2,
+  "screen": "schedule",
+  "steps": [
+   {
+    "t": "돈이 필요하면 ‘아르바이트’를 넣어 봐. 기본 급여는 꼭 받고, 문제를 맞히면 더 받아!",
+    "at": "cat-work",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "shop",
+  "title": "옷 가게",
+  "month": 1,
+  "screen": "clothes",
+  "steps": [
+   {
+    "t": "옷을 누르면 입은 모습을 먼저 볼 수 있어. 사기 전에는 돈이 줄지 않아.",
+    "at": "grid"
+   },
+   {
+    "t": "그림 표시는 어울리는 계절이야. 한번 산 옷은 계속 입을 수 있어!",
+    "at": "preview",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "food",
+  "title": "음식점",
+  "month": 1,
+  "screen": "food",
+  "steps": [
+   {
+    "t": "밖에서 먹는 음식은 바로 기운이 나! 집에서 먹는 한 달 식사와는 따로 계산해.",
+    "at": "menu",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "bag",
+  "title": "가방",
+  "month": 1,
+  "screen": "home",
+  "when": "bag",
+  "steps": [
+   {
+    "t": "산 물건은 ‘가방’에 들어 있어. 선물은 친구를 만났을 때 전할 수 있어.",
+    "at": "nav-bag",
+    "e": "normal"
+   }
+  ]
+ },
+ {
+  "id": "wardrobe",
+  "title": "옷장 열기",
+  "month": 3,
+  "screen": "home",
+  "steps": [
+   {
+    "t": "‘옷장’에서는 내가 가진 옷으로 갈아입을 수 있어. 한번 열어 보자!",
+    "at": "nav-wardrobe",
+    "act": "click",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "wardrobe2",
+  "title": "계절에 맞는 옷",
+  "month": 3,
+  "screen": "wardrobe",
+  "steps": [
+   {
+    "t": "옷마다 어울리는 계절이 있어. 여름엔 시원하게, 겨울엔 따뜻하게!",
+    "at": "owned"
+   },
+   {
+    "t": "여기에서 지금 계절에 알맞은지 볼 수 있어.",
+    "at": "fitnote",
+    "e": "think"
+   }
+  ]
+ },
+ {
+  "id": "career",
+  "title": "진로 살펴보기",
+  "month": 3,
+  "screen": "home",
+  "after": "wardrobe2",
+  "steps": [
+   {
+    "t": "‘진로’를 열면 지금의 나와 가까운 직업을 볼 수 있어. 꿈은 언제든 바꿔도 돼!",
+    "at": "nav-career",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "friends",
+  "title": "친구 사귀기",
+  "month": 1,
+  "screen": "home",
+  "when": "friend",
+  "steps": [
+   {
+    "t": "새 친구가 생겼어! ‘친구’에서 어떤 친구인지, 자주 가는 곳이 어디인지 볼 수 있어.",
+    "at": "nav-friends",
+    "e": "laugh"
+   },
+   {
+    "t": "외출해서 이야기하거나 같은 활동을 하면 조금씩 가까워져."
+   }
+  ]
+ },
+ {
+  "id": "news",
+  "title": "새로운 활동",
+  "month": 1,
+  "screen": "schedule",
+  "when": "unlock",
+  "steps": [
+   {
+    "t": "새로 할 수 있게 된 활동이 여기에 생겼어. 여러 가지를 해 볼수록 더 많이 열려!",
+    "at": "cats",
+    "e": "laugh"
+   }
+  ]
+ },
+ {
+  "id": "season",
+  "title": "계절이 바뀌면",
+  "month": 2,
+  "screen": "home",
+  "when": "season",
+  "steps": [
+   {
+    "t": "계절이 바뀌었어. 날씨에 안 맞는 옷을 입으면 조금 더 지치니까 옷장을 살펴보자.",
+    "at": "nav-wardrobe",
+    "e": "surprise"
+   }
+  ]
+ },
+ {
+  "id": "weather",
+  "title": "날씨와 옷",
+  "month": 1,
+  "screen": "weather",
+  "steps": [
+   {
+    "t": "맞는 옷이 있으면 지금 갈아입어도 돼. 그대로 가면 기력이 조금 더 줄어들어.",
+    "at": "weather",
+    "e": "worry"
+   }
+  ]
+ },
+ {
+  "id": "board",
+  "title": "학교 대회",
+  "month": 1,
+  "screen": "board",
+  "steps": [
+   {
+    "t": "학교 대회 소식이야! 카드에 필요한 능력과 준비도가 적혀 있어.",
+    "at": "boardcards",
+    "e": "surprise"
+   },
+   {
+    "t": "대회는 이번 달 네 주가 모두 지난 뒤에 열려. 능력과 문제 실력을 함께 봐.",
+    "e": "think"
+   },
+   {
+    "t": "꼭 나가지 않아도 괜찮아. 처음에는 경험 삼아 나가 보는 것도 좋아!",
+    "at": "boardno",
+    "e": "happy"
+   }
+  ]
+ },
+ {
+  "id": "risk",
+  "title": "많이 지쳤을 때",
+  "month": 1,
+  "screen": "home",
+  "when": "never",
+  "steps": [
+   {
+    "t": "요즘 너무 무리한 것 같아. 조금 쉬어야겠어. 이번 달엔 휴식을 먼저 넣자!",
+    "at": "energy",
+    "e": "tired"
+   }
+  ]
+ },
+ {
+  "id": "poor",
+  "title": "돈이 부족할 때",
+  "month": 1,
+  "screen": "home",
+  "when": "poor",
+  "steps": [
+   {
+    "t": "지갑이 가벼워졌어. 꽃집이나 도서관 아르바이트는 언제든 할 수 있어!",
+    "at": "money",
+    "e": "worry"
+   },
+   {
+    "t": "돈이 없어도 자율 학습과 집에서 쉬기는 무료야. 밥도 집에서 차려 주시니까 걱정 마."
+   }
+  ]
+ },
+ {
+  "id": "over",
+  "title": "직전일로 돌아왔을 때",
+  "month": 1,
+  "screen": "recover",
+  "steps": [
+   {
+    "t": "지치기 전날로 돌아왔어. 돈도 능력도 그날 그대로야.",
+    "e": "surprise"
+   },
+   {
+    "t": "남은 날을 쉬거나, 옷을 갈아입거나, 간식을 먹고 다시 시작해 보자.",
+    "at": "recover",
+    "e": "happy"
+   }
+  ]
+ }
+]

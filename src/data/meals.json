@@ -1,0 +1,44 @@
+[
+ {
+  "id": "simple",
+  "name": "소박한 집밥",
+  "price": 50,
+  "desc": "밥과 국, 제철 나물로 차린 편안한 밥상.",
+  "week": {
+   "energy": 3,
+   "stress": -1
+  }
+ },
+ {
+  "id": "hearty",
+  "name": "든든한 집밥",
+  "price": 80,
+  "best": true,
+  "desc": "반찬이 넉넉해 한 달을 고르게 버티게 해 줘요.",
+  "week": {
+   "energy": 5,
+   "stress": -2
+  }
+ },
+ {
+  "id": "special",
+  "name": "정성 가득한 식사",
+  "price": 120,
+  "desc": "좋아하는 음식을 골고루 담은 특별한 밥상.",
+  "week": {
+   "energy": 7,
+   "stress": -4
+  }
+ },
+ {
+  "id": "support",
+  "name": "우리 집 기본 밥상",
+  "price": 0,
+  "free": true,
+  "desc": "지갑이 가벼운 달에도 가족이 함께 차려 주는 따뜻한 밥상.",
+  "week": {
+   "energy": 2,
+   "stress": 0
+  }
+ }
+]

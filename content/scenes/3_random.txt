@@ -1,0 +1,322 @@
+@ev_change kind=random bg=shopstreet cd=14 | 잘못 받은 거스름돈
+-| 2,700원짜리 간식을 사고 5,000원을 냈는데, 손에 쥔 거스름돈이 3,300원이다.
+? “아저씨, 더 주셨어요.” 하고 돌려드린다. | duty+5 conf+2
+  -| 가게 아저씨가 깜짝 놀라더니 사탕 한 줌을 쥐여 준다. “네 덕분에 저녁 계산이 맞겠구나!”
+? 얼마가 맞는지 먼저 계산해 본다. | math+2 duty+2
+  me:think| 5,000 빼기 2,700은 2,300. 1,000원을 더 받았네. 돌려드려야겠다.
+? 그냥 주머니에 넣는다. | money+10 stress+8
+  -| 돌아오는 길 내내 주머니가 무겁게 느껴진다. 다음에는 꼭 말씀드려야겠다.
+
+@ev_tourist kind=random bg=park cd=14 | 길을 잃은 관광객
+-| 커다란 배낭을 멘 사람이 지도를 거꾸로 들고 두리번거린다. “Excuse me……?”
+? 영어로 길을 안내한다. | conf+2
+  !quiz english 2
+  =ok
+    -| “Thank you so much!” 관광객이 활짝 웃으며 자기 나라의 엽서를 선물로 준다.
+    !fx soc+4 conf+3
+  =ng
+    -| 말은 막혔지만 손가락으로 지도를 짚으며 함께 걸었다. 목적지에 도착하자 악수를 청한다.
+    !fx soc+3
+? 함께 걸어가 준다. | soc+4 body+1 energy-3
+  -| 말은 많이 통하지 않았지만, 헤어질 때 서로 손을 오래 흔들었다.
+
+@ev_lost kind=random bg=library cd=14 | 도서관의 분실물
+-| 책장 사이에서 낡은 손목시계를 발견했다. 뒷면에 ‘1998. 봄. 사랑하는 순이에게’라고 새겨져 있다.
+? 안내 방송을 부탁한다. | duty+5
+  mijeong:happy| 어머, 이 시계…… 매주 화요일에 오시는 할머니 것이에요. 며칠째 찾고 계셨어요.
+? 주변 사람들에게 하나하나 물어본다. | soc+4 duty+2
+  -| 다섯 번째로 물어본 할머니가 시계를 보고 말을 잇지 못한다. 잡은 손이 따뜻하다.
+
+@ev_plant kind=random bg=flower cd=14 | 시들어 가는 화분
+-| 창가의 화분이 축 늘어져 있다. 흙은 축축하고, 잎은 노랗다.
+? 원인을 조사한다. | science+2
+  !quiz science 2
+  =ok
+    me:happy| 물이 너무 많았던 거야. 뿌리가 숨을 못 쉬었어. 흙을 갈아 주자.
+    !fx create+3 duty+3
+  =ng
+    -| 정확한 까닭은 몰랐지만, 볕이 드는 곳으로 옮기고 매일 지켜보기로 했다.
+    !fx duty+2
+? 이름을 붙이고 말을 걸어 준다. | create+4 stress-5
+  -| ‘초록이’라고 부르기로 했다. 일주일 뒤, 새잎이 하나 돋았다.
+
+@ev_sign kind=random bg=community cd=14 | 잘못된 안내문
+-| 게시판에 붙은 안내문. ‘내일 어르신 체조 교실이 열렸습니다. 밥을 먹고 오세요.’
+? 담당자에게 알리고 함께 고친다. | korean+2 duty+2
+  !quiz korean 2
+  =ok
+    -| ‘내일 어르신 체조 교실이 열립니다. 진지를 드시고 오세요.’ 새 안내문이 반듯하게 붙었다.
+    !fx conf+3 focus+2
+  =ng
+    -| 어색한 곳은 찾았지만 고치기가 어렵다. 담당자와 사전을 펼쳐 함께 다듬었다.
+    !fx focus+2
+? 웃긴 부분을 공책에 적어 둔다. | create+3 stress-4
+  me:laugh| 내일 열렸습니다…… 시간 여행 체조 교실인가?
+
+@ev_photo kind=random bg=museum cd=14 | 오래된 사진
+-| 박물관 창고 정리를 돕다가 빛바랜 사진 한 장을 발견했다. 익숙한 거리인데 전차가 달리고 있다.
+? 사진 속 장소를 조사한다. | social+3 focus+2
+  me:surprise| 이 시계탑, 지금 상점가에 있는 그거잖아! 그 자리에서 백 년을 서 있었구나.
+? 같은 자리에서 새 사진을 찍는다. | create+4
+  -| 옛 사진과 새 사진을 나란히 놓으니, 도시가 살아 숨 쉬는 것 같다.
+
+@ev_toy kind=random bg=maker cd=14 when=[practical>=25] | 고장 난 장난감
+-| 꼬마가 바퀴 빠진 자동차를 안고 울먹인다. “아빠가 사 준 건데…….”
+? 함께 고쳐 본다. | practical+2 duty+2
+  !quiz practical 2
+  =ok
+    -| 바퀴가 다시 구른다! 꼬마가 공방을 세 바퀴나 뛰어다닌다.
+    !fx conf+4 create+2
+  =ng
+    -| 완벽하진 않지만 굴러가기는 한다. 꼬마는 “더 멋있어졌어!”라며 웃는다.
+    !fx create+2
+? 이야기를 들어 주며 달래 준다. | soc+4
+  -| 울음을 그친 꼬마가 새끼손가락을 내민다. “내일 또 와야 해!”
+
+@ev_rain kind=random bg=street cd=10 when=[season=summer|spring] | 갑작스러운 소나기
+-| 후드득. 하늘이 갑자기 어두워지더니 빗방울이 쏟아진다. 처마 밑에 익숙한 얼굴이 서 있다.
+seoyeon:worry| 우산이 없어서……. 비 그칠 때까지 기다리려고.
+? 우산을 같이 쓰고 간다. | seoyeon+6
+  seoyeon:happy| 빗소리가 우산 위에서 이야기하는 것 같아. ……적어 둬야지.
+? 처마 밑에서 함께 기다린다. | seoyeon+5 stress-6
+  seoyeon:shy| 비 오는 날은 다들 바빠 보여서 좋아. 천천히 있어도 아무도 모르거든.
+? 가방을 머리에 얹고 같이 뛴다. | seoyeon+4 body+2 energy-4
+  seoyeon:laugh| 꺄악, 차가워! 아하하, 신발이 웃고 있어!
+
+@ev_birthday kind=random bg=cafe cd=12 when=[harin>=20] | 친구의 생일
+harin:shy| 오늘…… 사실 내 생일이야. 말 안 하려고 했는데, 네가 물어봐서.
+? 함께 케이크를 만든다. | harin+7 practical+1 energy-3
+  harin:laugh| 내 생일 케이크를 남이 만들어 주는 건 처음이야! 크림이 삐뚤어도 최고야.
+? 작은 선물을 산다. | harin+7 money-20
+  harin:happy| 이거, 나 보면서 고른 거야? ……평생 쓸래.
+? 노래를 크게 불러 준다. | harin+5 conf+3
+  -| 카페 손님들까지 함께 부르기 시작한다. 하린의 얼굴이 딸기처럼 빨개졌다.
+
+@ev_smallcontest kind=random bg=artroom cd=14 | 작은 공모전
+-| 학교 복도에 붙은 종이. ‘나의 계절을 표현해 주세요. 글도 그림도 좋습니다.’
+? 그림으로 도전한다. | create+6 energy-5
+  -| 완성한 그림이 복도에 걸렸다. 지나가던 아이가 한참을 서서 바라본다.
+? 글로 도전한다. | korean+4 create+3 energy-4
+  -| 짧은 시가 교지 한쪽에 실렸다. 누군가 옆에 작은 하트를 그려 놓았다.
+? 다른 사람의 작품을 감상한다. | stress-6 create+2
+  me:think| 같은 봄인데 모두 다르게 보이는구나.
+
+@ev_scholar kind=random bg=classroom cd=16 when=[focus>=45] | 특별 장학생
+jihyun:normal| 재단에서 특별 장학생을 뽑는다는구나. 전 과목 문제에 도전해 보겠니?
+? 도전할게요! | conf+2
+  !quiz all 6
+  =ok
+    jihyun:happy| 훌륭하구나! 장학금과 함께 추천서도 써 주마.
+    !fx money+80 conf+5
+  =ng
+    jihyun:normal| 아쉽지만 용기 낸 것이 더 값지단다. 틀린 문제는 꼭 다시 보렴.
+    !fx money+20 conf+2
+? 이번에는 쉬어 갈게요. | stress-3
+  jihyun:happy| 스스로 판단했구나. 그것도 좋은 결정이야.
+
+@ev_club kind=random bg=gym cd=14 | 동아리의 부탁
+junho:worry| 도와줘! 체육 대회 준비하는데 손이 열두 개쯤 모자라!
+? 짐을 나르며 돕는다. | junho+6 body+3 energy-8
+  junho:laugh| 너 의외로 힘세다? 매트 두 장을 한 번에!
+? 할 일을 표로 나눠 준다. | junho+5 duty+3 focus+1
+  junho:surprise| 우와, 표로 보니까 십 분이면 끝나겠는데?
+
+@ev_examnight kind=random bg=studyroom cd=6 when=[mo=7|12] | 시험 전날
+siwoo:normal| 내일 종합 평가잖아. 혼자 보면 졸려서. ……같이 볼래?
+? 어려운 단원을 서로 설명한다. | siwoo+6 focus+3 energy-5
+  siwoo:think| 가르치니까 내가 뭘 모르는지 보이네. 이거, 효율적인데.
+? 일찍 자는 게 최고의 전략이야. | siwoo+4 energy+10 stress-5
+  siwoo:laugh| ……반박할 수가 없군. 통계로도 그게 맞아.
+
+@ev_praise kind=random bg=cafe cd=12 when=[duty>=45] | 예상하지 못한 칭찬
+taesik:laugh| 어이, 거기 젊은 인재! 지난번에 네가 닦은 잔, 손님이 반짝거린다고 칭찬하더라!
+? 쑥스럽게 웃는다. | conf+5
+  taesik:happy| 작은 일을 반듯하게 하는 사람은 큰일도 반듯하게 한다. 내 말이 맞아!
+? 더 잘하는 법을 여쭤본다. | duty+4 conf+2
+  taesik:normal| 오호. 그럼 비결을 하나 알려 주지. 손님 이름을 외워라. 그게 다야.
+
+@ev_worry kind=random bg=park cd=10 when=[y>=2 junho>=20] | 진로 고민
+junho:sad| 형이 그러는데, 웃기만 해서는 어른이 못 된대. 진짜 그런 걸까?
+? 웃게 하는 것도 재능이야. | junho+7
+  junho:happy| ……너는 가끔 진짜 멋있는 말을 하더라. 가끔만.
+? 하고 싶은 걸 하나만 정해 보자. | junho+6 focus+1
+  junho:think| 하나만? 음……. ‘오늘 배운 단어로 엽서 쓰기’. 이건 할 수 있어!
+? 조용히 옆에 앉아 있는다. | junho+6 stress-4
+  junho:normal| 말 안 해 줘서 고마워. 가끔은 그게 제일 좋더라.
+
+@ev_cat kind=random bg=park cd=14 | 길고양이
+-| 벤치 아래에서 노란 고양이가 한쪽 발을 들고 앉아 있다. 가까이 가자 작게 운다.
+? 동물 보호소에 연락한다. | duty+5
+  subin:happy| 잘 알려 줬어. 가시가 박혔었네. 네 덕분에 금방 나을 거야.
+? 멀찍이 앉아 지켜본다. | stress-6 focus+1
+  -| 한 시간쯤 지나자 고양이가 먼저 다가와 신발 끈을 툭 건드린다.
+? 다친 까닭을 살펴본다. | science+2 duty+2
+  me:think| 발바닥에 뭔가 있어. 함부로 만지면 아플 테니 전문가를 부르자.
+
+@ev_menu kind=random bg=bakery cd=14 when=[practical>=30] | 새로운 메뉴
+eunju:happy| 마침 잘 왔어요. 가을 신메뉴를 고민 중이에요. 의견 좀 들려줄래요?
+? 고구마와 치즈를 넣어 보자. | create+5
+  eunju:laugh| 단맛에 짠맛! 이거 정말 물건이 되겠는데요?
+? 재료의 비율을 계산해 본다. | math+2 practical+2
+  eunju:surprise| 밀가루 500그램에 물 300그램……. 비율로 적으니 누구나 만들 수 있겠어요.
+? 맛보는 역할을 맡는다. | stress-8 energy+3
+  -| 일곱 개를 맛보고 나니 배가 북처럼 둥둥 울린다.
+
+@ev_shelf kind=random bg=library cd=14 | 빈 책장
+mijeong:normal| 새 책이 이백 권 들어왔는데 정리할 손이 없네요. 혹시 시간 있어요?
+? 갈래별로 나누어 꽂는다. | focus+4 duty+3 energy-5
+  mijeong:happy| 분류가 정확해요. 사서가 되어도 좋겠어요.
+? 추천 문구를 써서 붙인다. | create+4 korean+2
+  mijeong:surprise| ‘비 오는 날 읽으면 두 배로 재미있는 책’……. 저도 빌려 가고 싶네요.
+
+@ev_clean kind=random bg=ecopark cd=10 | 마을 청소
+-| 토요일 아침, 하천 둔치에 장갑을 낀 이웃들이 모였다.
+? 끝까지 남아 줍는다. | duty+6 body+2 energy-8
+  -| 해가 기울 무렵, 하천에 오리 가족이 돌아왔다. 모두 숨을 죽이고 바라본다.
+? 쓰레기의 종류를 조사한다. | science+2 social+2 duty+2
+  me:think| 일회용 컵이 절반이 넘어. 이 숫자를 알리면 줄일 수 있지 않을까?
+
+@ev_record kind=random bg=gym cd=10 when=[body>=40] | 운동 기록
+-| 체육센터 벽의 기록판. 이달의 줄넘기 최고 기록은 312번이다.
+? 한계에 도전한다! | body+6 conf+3 energy-10
+  -| 삼백…… 삼백십……. 발이 걸린 순간의 숫자는 315. 벽에 새 이름이 붙는다.
+? 어제의 나보다 하나만 더! | body+4 conf+3 energy-5
+  me:happy| 나의 기록은 나만 깰 수 있으니까.
+
+@ev_eco kind=random bg=community cd=14 | 환경 캠페인
+yuna:normal| 분리배출 캠페인을 할 거야. 사람들이 질문하면 바로 대답해야 해. 준비됐어?
+? 물론이지! | yuna+4
+  !quiz practical 2
+  =ok
+    yuna:happy| 완벽했어. 라벨까지 떼는 법을 설명하다니!
+    !fx duty+4 conf+2
+  =ng
+    yuna:laugh| 우리도 배울 게 많네. 다음 주에 다시 하자. 이번엔 공부하고!
+    !fx duty+2 yuna+1
+? 눈에 띄는 그림판을 만든다. | yuna+4 create+4
+  yuna:surprise| 말보다 그림이 빠르네. 줄 선 것 봐!
+
+@ev_map kind=random bg=museum cd=14 when=[social>=25] | 오래된 지도
+-| 박물관 체험장에 ‘옛 지도로 보물찾기’가 열렸다. 지도에는 지금은 사라진 길이 그려져 있다.
+? 지도를 읽으며 찾아간다. | focus+2
+  !quiz social 2
+  =ok
+    -| 은행나무 아래에서 작은 상자를 찾았다! 안에는 도시의 옛 도장이 들어 있다.
+    !fx money+25 conf+3
+  =ng
+    -| 길을 헤매다 처음 보는 골목을 발견했다. 벽화가 가득한, 보물 같은 골목이었다.
+    !fx create+4
+? 옛길의 이름을 받아 적는다. | social+3 korean+1
+  me:think| ‘붕어우물길’……. 예전엔 여기에 우물이 있었구나.
+
+@ev_misunderstand kind=random bg=classroom cd=12 when=[yuna>=20] | 친구의 오해
+yuna:angry| 너, 내 자료 말도 없이 가져갔지? 책상 위에 있던 거.
+me:surprise| 아니, 나는 본 적도 없는데…….
+? 함께 찾아보자고 한다. | yuna+5
+  -| 자료는 유나의 책 사이에 끼어 있었다. 유나의 얼굴이 점점 빨개진다.
+  yuna:shy| ……미안. 묻기 전에 단정했어. 변호사 실격이네.
+? 오해받아 속상하다고 말한다. | yuna+4 conf+3
+  yuna:sad| 그러네. 내가 먼저 물어봤어야 했어. 미안해.
+? 먼저 자리를 피한다. | yuna-2 stress+5
+  -| 저녁에 쪽지가 왔다. ‘찾았어. 내 책 속에 있더라. 정말 미안해. – 유나’
+  !fx yuna+3
+
+@ev_snow kind=random bg=park cd=12 when=[season=winter] | 첫눈
+-| 하얀 것이 코끝에 내려앉는다. 첫눈이다. 어디선가 환호성이 들린다.
+doyun:laugh| 왔다! 눈 결정 관찰하기 딱 좋은 온도야! 빨리, 녹기 전에!
+? 검은 종이에 눈을 받아 관찰한다. | doyun+6 science+2
+  doyun:happy| 봤어? 전부 여섯 갈래야! 근데 똑같은 건 하나도 없어!
+? 눈사람을 만든다. | doyun+5 stress-10 body+1
+  doyun:laugh| 이름은 삐걱이 눈사람 1호! 팔은 안테나야!
+? 소원을 빈다. | conf+3 stress-6
+  -| 무엇을 빌었는지는 비밀이다. 눈은 조용히, 오래 내렸다.
+
+@ev_invite kind=random bg=cinema cd=10 when=[siwoo>=30] | 뜻밖의 초대
+siwoo:shy| 표가 두 장 생겼는데. ……생긴 게 아니라 샀어. 건축 다큐멘터리야. 볼래?
+? 좋아, 같이 가자! | siwoo+8 stress-8 energy-3
+  -| 영화보다 시우의 귓속말 해설이 더 길었다. 그런데 그게 꽤 재미있었다.
+? 오늘은 피곤해서 다음에 가자. | siwoo+1 energy+5
+  siwoo:normal| 그래. 표는 날짜를 바꿀 수 있어. 미리 확인했거든.
+
+@ev_computer kind=random bg=digital cd=14 when=[math>=30] | 고장 난 컴퓨터
+jaemin:normal| 이 컴퓨터가 같은 말만 백 번 한다. 원인을 찾아보겠나?
+? 명령을 한 줄씩 살펴본다. | focus+3
+  !quiz math 2
+  =ok
+    jaemin:surprise| 반복 횟수의 숫자가 틀렸군. 눈이 좋다. 수고비다.
+    !fx money+30 conf+3
+  =ng
+    jaemin:normal| 못 찾았나. 괜찮다. 어디를 봤는지 말해 봐라. 거기서부터 같이 보지.
+    !fx focus+2
+? 껐다 켜 본다. | conf+1 stress-3
+  jaemin:laugh| ……하. 됐다. 전문가의 첫 번째 비법을 이미 아는군.
+
+@ev_bazaar kind=random bg=shopstreet cd=14 | 작은 바자회
+harin:happy| 오늘 바자회야! 쿠키 가격이랑 거스름돈 계산을 맡아 줄래?
+? 맡겨 줘! | harin+4
+  !quiz math 2
+  =ok
+    harin:laugh| 1원도 안 틀렸어! 수익금은 전부 보호소에 보낼 거야. 이건 네 몫의 간식!
+    !fx duty+4 item:choco
+  =ng
+    harin:happy| 조금 모자라네. 내 용돈으로 채우자! 헤헤, 이것도 기부지 뭐.
+    !fx harin+2 duty+2
+? 큰 소리로 손님을 모은다. | soc+5 conf+3 energy-4
+  -| “갓 구운 쿠키 있어요!” 처음엔 작던 목소리가 점점 커졌다.
+
+@ev_lecture kind=random bg=career cd=8 | 미래의 직업
+hyunsu:happy| 오늘은 특별 강연이 있단다. 십 년 전에는 없던 직업 이야기야.
+? 맨 앞자리에서 듣는다. | conf+3 focus+2
+  hyunsu:normal| “가장 중요한 건 새로운 것을 배우는 힘입니다.” 이 말, 꼭 기억해 두렴.
+? 질문을 준비한다. | soc+3 conf+3
+  me:normal| 꿈이 자꾸 바뀌어도 괜찮을까요?
+  hyunsu:happy| 그럼. 바뀔 때마다 너를 더 잘 알게 되는 거니까.
+
+@ev_break kind=random bg=ecopark cd=6 when=[stress>=45] | 잠시 쉬어 가기
+-| 발걸음이 저절로 느려진다. 하천 옆 돌계단에 앉아 물소리를 듣는다.
+me:tired| 요즘 너무 빨리 걸었나 봐.
+? 눈을 감고 백까지 센다. | stress-15
+  -| 쉰셋쯤에서 잠이 들었다. 깨어나 보니 하늘이 분홍빛이다.
+? 요즘 일정을 돌아본다. | stress-10 focus+2
+  me:think| 다음 달엔 산책을 한 번 넣자. 달력에 빈칸이 있어도 괜찮아.
+
+@ev_letter kind=random bg=bedroom cd=12 when=[y>=2 duty>=60] | 감사 편지
+-| 우편함에 편지가 한 통. 삐뚤빼뚤한 글씨로 내 이름이 적혀 있다.
+subin:happy| ‘네가 돌봐 준 강아지가 새 가족을 만났어. 첫 산책 날, 네가 매어 준 노란 목줄을 하고 갔단다.’
+? 답장을 쓴다. | korean+2 duty+3 stress-6
+  -| ‘노란 목줄이 잘 어울리던가요?’ 쓰다 보니 두 장이 되었다.
+? 책상 앞에 붙여 둔다. | conf+5 stress-8
+  me:happy| 힘든 날에 읽어야지.
+
+@ev_doyunbox kind=random bg=maker cd=14 when=[doyun>=25] | 이름 없는 부품
+doyun:think| 이 부품, 어디서 나온 건지 모르겠어. 근데 없어도 돌아가긴 해. 불안하지?
+? 설계도와 하나씩 맞춰 본다. | doyun+6 focus+2
+  doyun:laugh| 찾았다! 제동 장치였어! ……없었으면 큰일 날 뻔했네.
+? 일단 삐걱이에게 달아 주자. | doyun+5 create+3
+  doyun:laugh| 삐걱이 14호, 코가 생겼다!
+
+@ev_busking kind=random bg=street cd=12 when=[create>=45] | 거리의 음악
+-| 상점가 모퉁이에서 누군가 기타를 친다. 노래하던 사람이 이쪽을 보며 탬버린을 내민다.
+? 함께 연주한다. | create+4 conf+5 stress-6
+  -| 박자가 조금 어긋났지만 사람들은 더 크게 손뼉을 쳤다.
+? 끝까지 듣고 박수를 친다. | stress-8 create+2
+  -| 마지막 곡의 제목은 ‘처음 온 도시에서’였다.
+
+@ev_grandma kind=random bg=street cd=12 | 무거운 장바구니
+-| 언덕길 아래, 할머니가 장바구니를 내려놓고 숨을 고르신다.
+? 들어 드린다. | duty+4 body+2 energy-4
+  -| “어디 사는 누구니?” “저 위 파란 지붕 집이요.” 다음 날, 문 앞에 감 세 개가 놓여 있었다.
+? 말동무를 하며 천천히 함께 걷는다. | soc+4 duty+2
+  -| 이 언덕이 예전에는 딸기밭이었다는 것을 처음 알았다.
+
+@ev_rival kind=random bg=classroom cd=10 when=[rival>=6 math>=60] | 다음에는 지지 않아
+siwoo:normal| 이번에는 네가 더 잘했더라. 다음에는 나도 질 생각이 없어.
+? 기대할게. 같이 더 잘해지자. | siwoo+5 rival+5 conf+2
+  siwoo:happy| ……라이벌이 있으면 책상 앞에 앉는 게 덜 지루하군.
+? 지금 한 문제 대결할래? | siwoo+4 rival+8
+  !quiz math 2
+  =ok
+    siwoo:surprise| 빨라……. 방금 그 풀이, 다시 보여 줘.
+    !fx conf+3
+  =ng
+    siwoo:laugh| 이번 판은 내가 이겼다. 후련하네. 한 판 더?

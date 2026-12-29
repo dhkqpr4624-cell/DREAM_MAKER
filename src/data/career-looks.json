@@ -1,0 +1,271 @@
+{
+ "doctor": {
+  "fit": [
+   "M19",
+   "F19"
+  ],
+  "scheme": "Default"
+ },
+ "nurse": {
+  "fit": [
+   "U04"
+  ],
+  "scheme": "Default"
+ },
+ "pharmacist": {
+  "fit": [
+   "M19",
+   "F19"
+  ],
+  "scheme": "Default"
+ },
+ "vet": {
+  "fit": [
+   "U04"
+  ],
+  "scheme": "Muted"
+ },
+ "scientist": {
+  "fit": [
+   "M19",
+   "F19"
+  ],
+  "scheme": "Default"
+ },
+ "ecologist": {
+  "fit": [
+   "U08"
+  ],
+  "scheme": "Default"
+ },
+ "architect": {
+  "fit": [
+   "M04",
+   "F13"
+  ],
+  "scheme": "Default"
+ },
+ "developer": {
+  "fit": [
+   "M02",
+   "F02"
+  ],
+  "scheme": "Default"
+ },
+ "roboticist": {
+  "fit": [
+   "M17"
+  ],
+  "scheme": "Default"
+ },
+ "mechanic": {
+  "fit": [
+   "M17"
+  ],
+  "scheme": "Default"
+ },
+ "accountant": {
+  "fit": [
+   "M09",
+   "F10"
+  ],
+  "scheme": "Stone"
+ },
+ "banker": {
+  "fit": [
+   "M10",
+   "F09"
+  ],
+  "scheme": "Default"
+ },
+ "teacher": {
+  "fit": [
+   "M04",
+   "F11"
+  ],
+  "scheme": "Default"
+ },
+ "professor": {
+  "fit": [
+   "M10",
+   "F05"
+  ],
+  "scheme": "Earth"
+ },
+ "writer": {
+  "fit": [
+   "M05",
+   "F05"
+  ],
+  "scheme": "Default"
+ },
+ "reporter": {
+  "fit": [
+   "M13",
+   "F13"
+  ],
+  "scheme": "Default"
+ },
+ "librarian": {
+  "fit": [
+   "M04",
+   "F04"
+  ],
+  "scheme": "Default"
+ },
+ "lawyer": {
+  "fit": [
+   "M09",
+   "F10"
+  ],
+  "scheme": "Slate"
+ },
+ "official": {
+  "fit": [
+   "M11",
+   "F11"
+  ],
+  "scheme": "Default"
+ },
+ "diplomat": {
+  "fit": [
+   "M12",
+   "F09"
+  ],
+  "scheme": "Indigo"
+ },
+ "historian": {
+  "fit": [
+   "M13",
+   "F05"
+  ],
+  "scheme": "Earth"
+ },
+ "curator": {
+  "fit": [
+   "M10",
+   "F10"
+  ],
+  "scheme": "Berry"
+ },
+ "interpreter": {
+  "fit": [
+   "M09",
+   "F11"
+  ],
+  "scheme": "Default"
+ },
+ "guide": {
+  "fit": [
+   "U08"
+  ],
+  "scheme": "Default"
+ },
+ "attendant": {
+  "fit": [
+   "M10",
+   "F10"
+  ],
+  "scheme": "Indigo"
+ },
+ "police": {
+  "fit": [
+   "U06"
+  ],
+  "scheme": "Default"
+ },
+ "firefighter": {
+  "fit": [
+   "U05"
+  ],
+  "scheme": "Default"
+ },
+ "athlete": {
+  "fit": [
+   "M16",
+   "F16"
+  ],
+  "scheme": "Default"
+ },
+ "chef": {
+  "fit": [
+   "U01"
+  ],
+  "scheme": "Default"
+ },
+ "baker": {
+  "fit": [
+   "U01",
+   "F18"
+  ],
+  "scheme": "Default"
+ },
+ "barista": {
+  "fit": [
+   "M18",
+   "F18"
+  ],
+  "scheme": "Default"
+ },
+ "farmer": {
+  "fit": [
+   "U03"
+  ],
+  "scheme": "Default"
+ },
+ "florist": {
+  "fit": [
+   "U03",
+   "F17"
+  ],
+  "scheme": "Default"
+ },
+ "fashion": {
+  "fit": [
+   "M07",
+   "F07"
+  ],
+  "scheme": "Default"
+ },
+ "illustrator": {
+  "fit": [
+   "U02"
+  ],
+  "scheme": "Default"
+ },
+ "musician": {
+  "fit": [
+   "M12",
+   "F12"
+  ],
+  "scheme": "Default"
+ },
+ "gamedev": {
+  "fit": [
+   "M06",
+   "F06"
+  ],
+  "scheme": "Default"
+ },
+ "shopowner": {
+  "fit": [
+   "M18",
+   "F18"
+  ],
+  "scheme": "Sage"
+ },
+ "employee": {
+  "fit": [
+   "M11",
+   "F09"
+  ],
+  "scheme": "Default"
+ },
+ "none": {
+  "fit": [
+   "M01",
+   "F01"
+  ],
+  "scheme": "Default"
+ }
+}

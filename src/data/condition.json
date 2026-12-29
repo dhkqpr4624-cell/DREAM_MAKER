@@ -1,0 +1,57 @@
+{
+ "levels": [
+  {
+   "id": "ok",
+   "name": "정상",
+   "energy": 41,
+   "stress": 59
+  },
+  {
+   "id": "care",
+   "name": "주의",
+   "energy": 21,
+   "stress": 79
+  },
+  {
+   "id": "risk",
+   "name": "위험",
+   "energy": 1,
+   "stress": 99
+  },
+  {
+   "id": "limit",
+   "name": "한계",
+   "energy": 0,
+   "stress": 100
+  }
+ ],
+ "season": {
+  "summer": {
+   "hot": 4,
+   "warm": 3
+  },
+  "winter": {
+   "cold": 1,
+   "cool": 3
+  },
+  "other": {
+   "hot": 5,
+   "cold": 0
+  }
+ },
+ "penalty": {
+  "1": {
+   "energy": -3,
+   "stress": 2
+  },
+  "2": {
+   "energy": -6,
+   "stress": 5
+  }
+ },
+ "indoor": 0.5,
+ "restDay": {
+  "energy": 9,
+  "stress": -5
+ }
+}

@@ -1,0 +1,78 @@
+// 동네 어른들의 이야기. 그 사람이 있는 곳에서 여러 번 이야기를 나누면 들려줘요. 대본 v3에 없는 인물이라 같은 결로 새로 썼어요.
+@v3_AD_hyunsu1 kind=adult bg=career log=1 | 돌아서 온 길
+hyunsu:normal| 내가 처음부터 상담사였을 것 같니? 사실은 설계 회사에서 일했단다.
+me:surprise| 정말요? 왜 바꾸셨어요?
+hyunsu:think| 점심시간마다 동료들 이야기를 들어 주다가 알았지. 나는 도면보다 그 시간이 더 기다려졌거든.
+? “바꾸는 게 무섭지 않으셨어요?” | conf+1
+  hyunsu:normal| 무서웠지. 그래서 저녁마다 조금씩 배우면서 확인했단다. 한 번에 뛰어내리지 않아도 돼.
+? “그럼 그 전의 시간은 아깝지 않으세요?” | focus+1
+  hyunsu:happy| 아니. 지금도 상담할 때 종이에 그림을 그리거든. 어디선가 배운 건 꼭 따라온단다.
+@v3_AD_hyunsu2 kind=adult bg=career prev=v3_AD_hyunsu1 | 상담사의 고민
+hyunsu:worry| 가끔은 나도 모르겠어. ‘이 길이 맞아’라고 말해 주길 바라는 학생에게 뭐라고 해야 할지.
+me:think| 저도 그런 말을 듣고 싶을 때가 있어요.
+hyunsu:happy| 그럴 땐 이렇게 말하기로 했단다. 맞는 길인지는 모르지만, 네가 물어보러 온 건 잘한 일이라고.
+@v3_AD_mijeong1 kind=adult bg=library | 접힌 책장
+mijeong:normal| 이 책, 누가 스무 쪽마다 모서리를 접어 놨더라고요. 처음엔 화가 났죠.
+mijeong:happy| 그런데 세어 보니 매일 스무 쪽씩 읽은 거였어요. 한 달 동안, 하루도 안 빠지고.
+? “그분을 찾으셨어요?” | soc+1
+  mijeong:laugh| 책갈피를 하나 끼워 뒀더니 다음 책부터는 안 접혀 있던걸요.
+? “저도 매일 조금씩 해 볼래요.” | focus+1
+  mijeong:happy| 스무 쪽이 아니어도 돼요. 두 쪽이면 어때요.
+@v3_AD_mijeong2 kind=adult bg=library prev=v3_AD_mijeong1 log=1 | 조용한 일
+mijeong:think| 사서는 책만 보는 직업인 줄 아는 분이 많아요. 사실은 사람을 더 많이 보죠.
+mijeong:normal| 무엇을 찾는지 모르는 사람에게 “어떤 기분이세요?” 하고 물어보는 일이거든요.
+? “지금 제 기분에는 어떤 책이 좋을까요?” | korean+1
+  mijeong:laugh| 어머, 손님을 맞았네. 결말이 정해지지 않은 이야기로 골라 드릴게요.
+? “조용한 곳에서 사람을 돕는 일도 있네요.” | duty+1
+  mijeong:happy| 그럼요. 목소리가 작아도 할 수 있는 일은 많답니다.
+@v3_AD_taesik1 kind=adult bg=cafe | 세 번째 가게
+taesik:laugh| 우리 카페 이름이 왜 ‘한모금’인지 알아? 앞에 있던 가게 두 개는 한입에 털어먹었거든!
+me:surprise| 네? 망했다는 말씀이세요?
+taesik:normal| 그래. 첫 번째는 메뉴가 너무 많았고, 두 번째는 쉬는 날이 없었지. 그래서 이번엔 한 모금씩.
+? “세 번이나 하실 수 있다니 대단해요.” | conf+1
+  taesik:happy| 대단한 게 아니라, 뭘 고칠지 알고 있었던 거야. 그건 두 번 망해 본 사람만 알아.
+? “쉬는 날이 그렇게 중요해요?” | stress-3
+  taesik:normal| 커피 맛이 먼저 알아. 피곤한 날 내린 건 써.
+@v3_AD_taesik2 kind=adult bg=cafe prev=v3_AD_taesik1 | 단골의 자리
+taesik:think| 저 창가 자리 손님, 시험에 여러 번 떨어졌대. 그런데도 매일 와서 공부해.
+taesik:normal| 난 힘내라는 말은 안 해. 물잔만 안 비게 하지.
+me:think| 그것도 응원이네요.
+taesik:laugh| 들켰네! 비밀이다. 엄격한 사장으로 남아야 하거든.
+@v3_AD_eunju1 kind=adult bg=bakery | 새벽 네 시
+eunju:normal| 빵집은 새벽 네 시에 불을 켜요. 처음엔 그게 제일 싫었어요.
+eunju:happy| 어느 날 보니까, 첫 버스를 타는 분들이 우리 불빛을 보고 걸어가시더라고요. 그 뒤로는 안 싫어졌어요.
+? “누군가에게 보인다는 게 힘이 되네요.” | duty+1
+  eunju:happy| 그럼요. 일이 힘든 건 그대로인데, 이유가 생기면 견딜 만해져요.
+? “저는 일찍 일어나는 건 자신 없어요.” | stress-3
+  eunju:laugh| 그것도 알아 두면 좋죠! 나한테 맞는 시간을 아는 것도 직업 고르는 데 중요해요.
+@v3_AD_eunju2 kind=adult bg=bakery prev=v3_AD_eunju1 | 반죽이 쉬는 시간
+eunju:normal| 반죽을 오래 치대면 더 맛있어질 것 같죠? 쉬게 두지 않으면 돌처럼 딱딱해져요.
+eunju:happy| 하린이한테도 늘 말해요. 사람도 똑같다고.
+me:happy| 오늘은 저도 반죽처럼 좀 쉬어야겠어요.
+@v3_AD_jaemin1 kind=adult bg=digital | 안 되는 이유
+jaemin:normal| 고장 난 걸 들고 와서 “고쳐 주세요.” 하면 안 고쳐 준다.
+me:surprise| 그럼요?
+jaemin:normal| “여기까지 해 봤어요.” 하면 끝까지 같이 본다.
+? “어디까지 해 봐야 해요?” | focus+1
+  jaemin:think| 전원은 켜 봤냐. ……웃지 마. 절반은 그거야.
+? “무뚝뚝한데 친절하시네요.” | soc+1
+  jaemin:shy| ……시끄럽고, 거기 나사나 집어라.
+@v3_AD_jaemin2 kind=adult bg=digital prev=v3_AD_jaemin1 log=1 | 늦게 시작한 사람
+jaemin:normal| 나는 서른에 처음 납땜을 했다. 옆자리는 열네 살이었고.
+jaemin:think| 창피했냐고? 했지. 그런데 그 애가 제일 잘 가르쳐 주더라.
+? “늦게 시작해도 되는구나.” | conf+1
+  jaemin:normal| 늦은 건 없다. 안 켜 본 전원만 있을 뿐이지.
+? “나이가 달라도 배울 수 있네요.” | soc+1
+  jaemin:happy| 그래. 그러니까 너도 여기서 아는 거 있으면 가르쳐라. 나한테도.
+@v3_AD_subin1 kind=adult bg=community | 이름을 지어 주는 일
+subin:normal| 보호소에 새 친구가 오면 이름부터 지어 줘요. 부를 이름이 있어야 돌볼 수 있거든요.
+subin:sad| 떠나보낼 땐 그 이름 때문에 더 슬프지만요.
+? “그래도 계속하시는 거예요?” | duty+1
+  subin:happy| 네. 슬픈 건 그만큼 잘 지냈다는 뜻이라고 생각하기로 했어요.
+? “저도 이름 하나 지어 봐도 돼요?” | create+1
+  subin:laugh| 좋아요! 어제 온 친구가 아직 ‘손님’이에요. 다음에 올 때 생각해 와요.
+@v3_AD_subin2 kind=adult bg=community prev=v3_AD_subin1 | 할 수 있는 만큼
+subin:tired| 처음엔 모두 구하고 싶었어요. 그러다 제가 먼저 쓰러졌죠.
+subin:normal| 지금은 하루에 할 수 있는 만큼만 정해 둬요. 그래야 내일도 올 수 있으니까요.
+me:think| 오래 하려면 나를 돌보는 것도 일이네요.
+subin:happy| 맞아요. 그것도 돌봄이에요.

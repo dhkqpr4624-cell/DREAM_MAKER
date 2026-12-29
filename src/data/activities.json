@@ -1,0 +1,1057 @@
+[
+ {
+  "id": "st_korean",
+  "name": "국어 공부",
+  "cat": "study",
+  "desc": "도서관에서 글을 읽고 쓰며 생각을 키운다.",
+  "scene": "library",
+  "pose": "reading",
+  "subj": [
+   "korean"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": 10,
+  "money": -20,
+  "life": {
+   "focus": 3,
+   "create": 2
+  },
+  "tags": [
+   "study",
+   "study_korean"
+  ],
+  "old": null
+ },
+ {
+  "id": "st_math",
+  "name": "수학 공부",
+  "cat": "study",
+  "desc": "교실에서 차근차근 문제를 풀어 본다.",
+  "scene": "classroom",
+  "pose": "writing",
+  "subj": [
+   "math"
+  ],
+  "q": 5,
+  "energy": -18,
+  "stress": 12,
+  "money": -20,
+  "life": {
+   "focus": 4
+  },
+  "tags": [
+   "study",
+   "study_math"
+  ],
+  "old": null
+ },
+ {
+  "id": "st_social",
+  "name": "사회 공부",
+  "cat": "study",
+  "desc": "지도와 자료로 우리 사회와 역사를 살핀다.",
+  "scene": "socialroom",
+  "pose": "studying",
+  "subj": [
+   "social"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": 10,
+  "money": -20,
+  "life": {
+   "focus": 3,
+   "duty": 1
+  },
+  "tags": [
+   "study",
+   "study_social"
+  ],
+  "old": null
+ },
+ {
+  "id": "st_science",
+  "name": "과학 공부",
+  "cat": "study",
+  "desc": "실험실에서 관찰하고 실험한다.",
+  "scene": "lab",
+  "pose": "experiment",
+  "subj": [
+   "science"
+  ],
+  "q": 5,
+  "energy": -18,
+  "stress": 12,
+  "money": -20,
+  "life": {
+   "focus": 3,
+   "create": 2
+  },
+  "tags": [
+   "study",
+   "study_science"
+  ],
+  "old": null
+ },
+ {
+  "id": "st_english",
+  "name": "영어 공부",
+  "cat": "study",
+  "desc": "어학실에서 듣고 말하며 영어를 익힌다.",
+  "scene": "langroom",
+  "pose": "talking",
+  "subj": [
+   "english"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": 10,
+  "money": -20,
+  "life": {
+   "focus": 2,
+   "social2": 3
+  },
+  "tags": [
+   "study",
+   "study_english"
+  ],
+  "old": null
+ },
+ {
+  "id": "st_practical",
+  "name": "실과 공부",
+  "cat": "study",
+  "desc": "실습실에서 생활에 필요한 기술을 배운다.",
+  "scene": "practice",
+  "pose": "making",
+  "subj": [
+   "practical"
+  ],
+  "q": 5,
+  "energy": -12,
+  "stress": 8,
+  "money": -20,
+  "life": {
+   "create": 4
+  },
+  "tags": [
+   "study",
+   "study_practical"
+  ],
+  "old": null
+ },
+ {
+  "id": "st_free",
+  "name": "자율 학습",
+  "cat": "study",
+  "desc": "돈을 쓰지 않고 복습이 부족한 과목을 스스로 공부한다.",
+  "scene": "studyroom",
+  "pose": "studying",
+  "subj": [],
+  "q": 5,
+  "energy": -12,
+  "stress": 8,
+  "money": 0,
+  "life": {
+   "focus": 2
+  },
+  "tags": [
+   "study",
+   "study_free"
+  ],
+  "old": null
+ },
+ {
+  "id": "wk_cafe",
+  "name": "카페 아르바이트",
+  "cat": "work",
+  "desc": "한태식 사장님의 카페에서 손님을 맞이한다.",
+  "scene": "cafe",
+  "pose": "serving",
+  "subj": [
+   "math",
+   "practical"
+  ],
+  "q": 5,
+  "energy": -20,
+  "stress": 8,
+  "money": 90,
+  "life": {
+   "social2": 6,
+   "duty": 4
+  },
+  "tags": [
+   "work",
+   "work_cafe"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "math:1-1",
+   "math:1-3",
+   "math:2-4",
+   "practical:1-2",
+   "practical:1-3",
+   "practical:2-2"
+  ],
+  "old": {},
+  "unlock": [
+   "visit_cafe>=1",
+   "social2>=50"
+  ]
+ },
+ {
+  "id": "wk_library",
+  "name": "도서관 아르바이트",
+  "cat": "work",
+  "desc": "책을 정리하고 이용자를 안내한다.",
+  "scene": "libwork",
+  "pose": "carrying",
+  "subj": [
+   "korean",
+   "social"
+  ],
+  "q": 5,
+  "energy": -12,
+  "stress": 5,
+  "money": 80,
+  "life": {
+   "focus": 3,
+   "duty": 4
+  },
+  "tags": [
+   "work",
+   "work_library"
+  ],
+  "minus": {
+   "body": -1
+  },
+  "topics": [
+   "korean:1-2",
+   "korean:1-4",
+   "korean:2-1",
+   "korean:2-6",
+   "social:2-1",
+   "social:2-2",
+   "social:2-3"
+  ],
+  "old": {}
+ },
+ {
+  "id": "wk_flower",
+  "name": "꽃집 아르바이트",
+  "cat": "work",
+  "desc": "꽃을 돌보고 꽃다발을 만든다.",
+  "scene": "flower",
+  "pose": "watering",
+  "subj": [
+   "science",
+   "practical"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": -5,
+  "money": 80,
+  "life": {
+   "create": 4,
+   "duty": 4
+  },
+  "tags": [
+   "work",
+   "work_flower"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "science:1-3",
+   "science:2-2",
+   "science:2-4",
+   "practical:1-5",
+   "practical:2-1"
+  ],
+  "old": {},
+  "out": true
+ },
+ {
+  "id": "wk_mart",
+  "name": "마트 아르바이트",
+  "cat": "work",
+  "desc": "물건을 진열하고 계산을 돕는다.",
+  "scene": "mart",
+  "pose": "carrying",
+  "subj": [
+   "math",
+   "social"
+  ],
+  "q": 5,
+  "energy": -25,
+  "stress": 12,
+  "money": 100,
+  "life": {
+   "social2": 5,
+   "duty": 6,
+   "body": 2
+  },
+  "tags": [
+   "work",
+   "work_mart"
+  ],
+  "minus": {
+   "create": -1
+  },
+  "topics": [
+   "math:1-1",
+   "math:2-1",
+   "math:2-4",
+   "math:2-6",
+   "social:1-1",
+   "social:1-2",
+   "social:1-3"
+  ],
+  "old": {
+   "duty": 40
+  },
+  "unlock": [
+   "duty>=45",
+   "work>=4"
+  ]
+ },
+ {
+  "id": "wk_bakery",
+  "name": "베이커리 아르바이트",
+  "cat": "work",
+  "desc": "서은주 사장님과 빵을 굽는다.",
+  "scene": "bakery",
+  "pose": "cooking",
+  "subj": [
+   "practical",
+   "math"
+  ],
+  "q": 5,
+  "energy": -22,
+  "stress": 10,
+  "money": 115,
+  "life": {
+   "create": 6,
+   "duty": 4
+  },
+  "tags": [
+   "work",
+   "work_bakery"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "practical:1-2",
+   "practical:1-3",
+   "math:1-5",
+   "math:2-2",
+   "math:2-4"
+  ],
+  "old": {
+   "practical": 60,
+   "math": 40
+  },
+  "unlock": [
+   "visit_bakery>=1 practical>=40",
+   "practical>=80"
+  ]
+ },
+ {
+  "id": "wk_shelter",
+  "name": "동물 보호소 도우미",
+  "cat": "work",
+  "desc": "보호소의 동물들을 돌본다.",
+  "scene": "shelter",
+  "pose": "cleaning",
+  "subj": [
+   "science",
+   "practical"
+  ],
+  "q": 5,
+  "energy": -20,
+  "stress": -8,
+  "money": 110,
+  "life": {
+   "duty": 6,
+   "body": 5
+  },
+  "tags": [
+   "work",
+   "work_shelter"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "science:1-4",
+   "science:2-2",
+   "science:2-4",
+   "practical:1-1",
+   "practical:1-5"
+  ],
+  "old": {
+   "science": 60,
+   "duty": 50
+  },
+  "unlock": [
+   "self_volunteer>=2 science>=40",
+   "science>=90 duty>=45"
+  ]
+ },
+ {
+  "id": "wk_museum",
+  "name": "박물관 안내 아르바이트",
+  "cat": "work",
+  "desc": "관람객에게 유물을 소개한다.",
+  "scene": "museum",
+  "pose": "talking",
+  "subj": [
+   "social",
+   "korean"
+  ],
+  "q": 5,
+  "energy": -18,
+  "stress": 5,
+  "money": 130,
+  "life": {
+   "social2": 5,
+   "duty": 4
+  },
+  "tags": [
+   "work",
+   "work_museum"
+  ],
+  "minus": {
+   "body": -1
+  },
+  "topics": [
+   "social:2-1",
+   "social:2-2",
+   "social:2-3",
+   "korean:1-2",
+   "korean:1-3",
+   "korean:2-4"
+  ],
+  "old": {
+   "social": 100,
+   "korean": 60
+  },
+  "unlock": [
+   "visit_museum>=1 social>=70",
+   "social>=130"
+  ]
+ },
+ {
+  "id": "wk_digital",
+  "name": "디지털 공방 조수",
+  "cat": "work",
+  "desc": "이재민 선생님의 작품 제작을 돕는다.",
+  "scene": "digital",
+  "pose": "typing",
+  "subj": [
+   "math",
+   "english"
+  ],
+  "q": 5,
+  "energy": -18,
+  "stress": 10,
+  "money": 145,
+  "life": {
+   "focus": 5,
+   "create": 5
+  },
+  "tags": [
+   "work",
+   "work_digital"
+  ],
+  "minus": {
+   "body": -1
+  },
+  "topics": [
+   "math:1-3",
+   "math:1-6",
+   "math:2-5",
+   "english:1-5",
+   "english:2-2",
+   "english:2-3"
+  ],
+  "old": {
+   "math": 100,
+   "practical": 80
+  },
+  "unlock": [
+   "self_coding>=2 math>=70",
+   "math>=140 practical>=80"
+  ]
+ },
+ {
+  "id": "sf_sport",
+  "name": "운동",
+  "cat": "self",
+  "desc": "체육관에서 땀 흘리며 몸을 단련한다.",
+  "scene": "gym",
+  "pose": "exercise",
+  "subj": [
+   "science",
+   "practical"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": -8,
+  "money": -15,
+  "life": {
+   "body": 10,
+   "conf": 3
+  },
+  "tags": [
+   "self",
+   "self_sport"
+  ],
+  "minus": {
+   "create": -2
+  },
+  "topics": [
+   "science:1-4",
+   "science:2-3",
+   "practical:1-1",
+   "practical:1-2",
+   "practical:2-3"
+  ],
+  "old": {}
+ },
+ {
+  "id": "sf_read",
+  "name": "독서",
+  "cat": "self",
+  "desc": "좋아하는 책을 골라 깊이 읽는다.",
+  "scene": "library",
+  "pose": "reading",
+  "subj": [
+   "korean",
+   "social"
+  ],
+  "q": 5,
+  "energy": -5,
+  "stress": -3,
+  "money": 0,
+  "life": {
+   "focus": 6,
+   "create": 3
+  },
+  "tags": [
+   "self",
+   "self_read"
+  ],
+  "minus": {
+   "body": -1
+  },
+  "topics": [
+   "korean:1-4",
+   "korean:2-1",
+   "korean:2-3",
+   "korean:2-6",
+   "social:2-1",
+   "social:2-2",
+   "social:2-3"
+  ],
+  "old": {}
+ },
+ {
+  "id": "sf_art",
+  "name": "미술",
+  "cat": "self",
+  "desc": "화실에서 그림을 그린다.",
+  "scene": "artroom",
+  "pose": "painting",
+  "subj": [
+   "practical",
+   "math"
+  ],
+  "q": 5,
+  "energy": -8,
+  "stress": -6,
+  "money": -20,
+  "life": {
+   "create": 10,
+   "conf": 2
+  },
+  "tags": [
+   "self",
+   "self_art"
+  ],
+  "minus": {
+   "social2": -1
+  },
+  "topics": [
+   "practical:1-4",
+   "practical:2-1",
+   "math:1-6",
+   "math:2-3",
+   "math:2-5"
+  ],
+  "old": {}
+ },
+ {
+  "id": "sf_music",
+  "name": "음악",
+  "cat": "self",
+  "desc": "음악실에서 악기를 연주한다.",
+  "scene": "musicroom",
+  "pose": "music",
+  "subj": [
+   "korean",
+   "english"
+  ],
+  "q": 5,
+  "energy": -8,
+  "stress": -8,
+  "money": -20,
+  "life": {
+   "create": 6,
+   "conf": 4
+  },
+  "tags": [
+   "self",
+   "self_music"
+  ],
+  "minus": {
+   "body": -1
+  },
+  "topics": [
+   "korean:1-6",
+   "korean:2-6",
+   "korean:1-3",
+   "english:1-3",
+   "english:1-6",
+   "english:2-1"
+  ],
+  "old": {},
+  "unlock": [
+   "self_art>=2",
+   "visit_cinema>=1",
+   "create>=45"
+  ]
+ },
+ {
+  "id": "sf_volunteer",
+  "name": "봉사",
+  "cat": "self",
+  "desc": "주민센터에서 이웃을 돕는다.",
+  "scene": "community",
+  "pose": "carrying",
+  "subj": [
+   "social",
+   "korean"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": 2,
+  "money": 0,
+  "life": {
+   "duty": 8,
+   "social2": 4
+  },
+  "tags": [
+   "self",
+   "self_volunteer"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "social:1-1",
+   "social:1-3",
+   "korean:1-1",
+   "korean:1-5",
+   "korean:2-5"
+  ],
+  "old": {}
+ },
+ {
+  "id": "sf_debate",
+  "name": "토론",
+  "cat": "self",
+  "desc": "근거를 들어 생각을 나눈다.",
+  "scene": "debate",
+  "pose": "talking",
+  "subj": [
+   "korean",
+   "social"
+  ],
+  "q": 5,
+  "energy": -12,
+  "stress": 6,
+  "money": -15,
+  "life": {
+   "social2": 8,
+   "conf": 5
+  },
+  "tags": [
+   "self",
+   "self_debate"
+  ],
+  "minus": {
+   "create": -1
+  },
+  "topics": [
+   "korean:1-5",
+   "korean:2-2",
+   "korean:2-5",
+   "social:1-3",
+   "social:1-2"
+  ],
+  "old": {},
+  "unlock": [
+   "social>=30",
+   "visit_community>=1"
+  ]
+ },
+ {
+  "id": "sf_coding",
+  "name": "코딩",
+  "cat": "self",
+  "desc": "컴퓨터로 나만의 프로그램을 만든다.",
+  "scene": "digital",
+  "pose": "typing",
+  "subj": [
+   "practical",
+   "math"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": 5,
+  "money": -20,
+  "life": {
+   "focus": 5,
+   "create": 6
+  },
+  "tags": [
+   "self",
+   "self_coding"
+  ],
+  "minus": {
+   "social2": -1
+  },
+  "topics": [
+   "practical:2-4",
+   "practical:2-3",
+   "math:1-1",
+   "math:1-3",
+   "math:1-2"
+  ],
+  "old": {},
+  "unlock": [
+   "visit_digital>=1",
+   "math>=40"
+  ]
+ },
+ {
+  "id": "sf_cook",
+  "name": "요리",
+  "cat": "self",
+  "desc": "재료를 다듬고 음식을 만든다.",
+  "scene": "kitchen",
+  "pose": "cooking",
+  "subj": [
+   "practical",
+   "science"
+  ],
+  "q": 5,
+  "energy": -12,
+  "stress": -2,
+  "money": -20,
+  "life": {
+   "create": 5,
+   "duty": 4
+  },
+  "tags": [
+   "self",
+   "self_cook"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "practical:1-2",
+   "practical:1-3",
+   "practical:2-2",
+   "science:1-3",
+   "science:2-1",
+   "science:2-3"
+  ],
+  "old": {},
+  "unlock": [
+   "visit_bakery>=1",
+   "practical>=30"
+  ]
+ },
+ {
+  "id": "sf_eco",
+  "name": "환경 탐구",
+  "cat": "self",
+  "desc": "공원과 하천의 환경을 조사한다.",
+  "scene": "ecopark",
+  "pose": "experiment",
+  "subj": [
+   "science",
+   "social"
+  ],
+  "q": 5,
+  "energy": -15,
+  "stress": -6,
+  "money": 0,
+  "life": {
+   "body": 3,
+   "duty": 5
+  },
+  "tags": [
+   "self",
+   "self_eco"
+  ],
+  "minus": {
+   "social2": -1
+  },
+  "topics": [
+   "science:1-1",
+   "science:2-2",
+   "science:2-4",
+   "social:1-1",
+   "social:1-2"
+  ],
+  "old": {},
+  "unlock": [
+   "visit_park>=1",
+   "science>=30"
+  ],
+  "out": true
+ },
+ {
+  "id": "sf_make",
+  "name": "메이커 제작",
+  "cat": "self",
+  "desc": "도구를 써서 생각한 물건을 직접 만든다.",
+  "scene": "maker",
+  "pose": "making",
+  "subj": [
+   "practical",
+   "math"
+  ],
+  "q": 5,
+  "energy": -14,
+  "stress": 4,
+  "money": -25,
+  "life": {
+   "create": 8,
+   "focus": 2
+  },
+  "tags": [
+   "self",
+   "self_make"
+  ],
+  "minus": {
+   "body": -1
+  },
+  "topics": [
+   "practical:1-4",
+   "practical:2-3",
+   "practical:2-4",
+   "math:1-6",
+   "math:2-3",
+   "math:2-5"
+  ],
+  "old": {},
+  "unlock": [
+   "visit_digital>=1",
+   "practical>=45"
+  ]
+ },
+ {
+  "id": "sf_exchange",
+  "name": "국제 교류",
+  "cat": "self",
+  "desc": "다른 나라 친구들과 화상으로 만난다.",
+  "scene": "langroom",
+  "pose": "talking",
+  "subj": [
+   "english",
+   "social"
+  ],
+  "q": 5,
+  "energy": -13,
+  "stress": 4,
+  "money": -15,
+  "life": {
+   "social2": 7,
+   "conf": 4
+  },
+  "tags": [
+   "self",
+   "self_exchange"
+  ],
+  "minus": {
+   "focus": -1
+  },
+  "topics": [
+   "english:1-1",
+   "english:2-3",
+   "english:2-4",
+   "english:2-6",
+   "social:1-1",
+   "social:1-2"
+  ],
+  "old": {
+   "english": 60
+  },
+  "unlock": [
+   "english>=55",
+   "junho>=30"
+  ]
+ },
+ {
+  "id": "rs_home",
+  "name": "집에서 쉬기",
+  "cat": "rest",
+  "desc": "포근한 방에서 푹 쉰다.",
+  "scene": "bedroom",
+  "pose": "sleeping",
+  "subj": [],
+  "q": 0,
+  "energy": 40,
+  "stress": -15,
+  "money": 0,
+  "life": {
+   "body": 1
+  },
+  "tags": [
+   "rest",
+   "rest_home"
+  ],
+  "old": null
+ },
+ {
+  "id": "rs_hobby",
+  "name": "취미 생활",
+  "cat": "rest",
+  "desc": "좋아하는 일을 하며 기분을 바꾼다.",
+  "scene": "hobby",
+  "pose": "painting",
+  "subj": [],
+  "q": 0,
+  "energy": 20,
+  "stress": -25,
+  "money": -10,
+  "life": {
+   "create": 2
+  },
+  "tags": [
+   "rest",
+   "rest_hobby"
+  ],
+  "old": null
+ },
+ {
+  "id": "rs_friend",
+  "name": "친구와 놀기",
+  "cat": "rest",
+  "desc": "친구와 신나게 시간을 보낸다.",
+  "scene": "playground",
+  "pose": "cheer",
+  "subj": [],
+  "q": 0,
+  "energy": 15,
+  "stress": -30,
+  "money": -15,
+  "life": {
+   "social2": 4,
+   "body": 1
+  },
+  "tags": [
+   "rest",
+   "rest_friend"
+  ],
+  "friend": true,
+  "old": null,
+  "unlock": [
+   "friends>=1"
+  ],
+  "out": true
+ },
+ {
+  "id": "rs_walk",
+  "name": "공원 산책",
+  "cat": "rest",
+  "desc": "천천히 걸으며 바람을 쐰다.",
+  "scene": "park",
+  "pose": "walking",
+  "subj": [],
+  "q": 0,
+  "energy": 25,
+  "stress": -20,
+  "money": 0,
+  "life": {
+   "body": 3
+  },
+  "tags": [
+   "rest",
+   "rest_walk"
+  ],
+  "old": null,
+  "out": true
+ },
+ {
+  "id": "rs_movie",
+  "name": "영화 관람",
+  "cat": "rest",
+  "desc": "영화관에서 새 영화를 본다.",
+  "scene": "cinema",
+  "pose": "sitting",
+  "subj": [],
+  "q": 0,
+  "energy": 15,
+  "stress": -30,
+  "money": -25,
+  "life": {
+   "create": 2
+  },
+  "tags": [
+   "rest",
+   "rest_movie"
+  ],
+  "old": null,
+  "unlock": [
+   "visit_cinema>=1",
+   "friends>=2"
+  ]
+ },
+ {
+  "id": "rs_trip",
+  "name": "여행",
+  "cat": "rest",
+  "desc": "기차를 타고 낯선 풍경을 만난다.",
+  "scene": "trip",
+  "pose": "walking",
+  "subj": [],
+  "q": 0,
+  "energy": 45,
+  "stress": -45,
+  "money": -80,
+  "life": {
+   "create": 3
+  },
+  "tags": [
+   "rest",
+   "rest_trip"
+  ],
+  "old": null,
+  "unlock": [
+   "friends>=3",
+   "rest>=8"
+  ],
+  "out": true
+ }
+]

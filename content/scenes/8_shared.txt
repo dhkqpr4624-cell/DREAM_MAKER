@@ -1,0 +1,80 @@
+// 함께 쓰는 이야기 D01~D07. @@로 시작하면 여섯 친구에게 하나씩 만들어져요. npc는 그 친구이고, +이름 줄은 그 친구에게만 나와요.
+@@D01a kind=chat bg=any cd=5 | 다시 만난 날
+npc:happy| {name}! 오늘도 여기 왔구나.
+me:happy| 안녕! 너도 오늘 할 일이 있나 봐.
+npc:normal| 응. 끝나고 시간이 되면 잠깐 이야기하자.
++junho:laugh| 아니면 지금 할까? 나 할 말 되게 많은데!
++siwoo:normal| 이 쪽만 끝내고. 삼 분이면 돼.
++seoyeon:shy| 나는 이 문장만 적고. 금방이야.
++harin:happy| 구운 쿠키도 있어. 이번엔 안 탔어.
++yuna:normal| 할 일 목록에 ‘{name:와} 이야기’라고 적어 둘게.
++doyun:laugh| 보여 줄 게 있거든! 아직 안 망가진 거!
+
+@@D01b kind=chat bg=any cd=5 | 지난번 이야기
+npc:normal| 지난번에 이야기했던 일이 자꾸 생각나더라. 오늘은 어떻게 지내?
+me:normal| 괜찮아. 조금씩 해보고 있어.
+npc:happy| 좋네. 무리하지 말고!
+
+@@D02 kind=chat bg=any cd=3 | 함께 보내는 오후
+npc:happy| 마침 시간이 남았는데, 잠깐 같이 있을래?
+? “좋아. 같이 보내자.” | flag:with
+  npc:happy| 그래, 가자!
+? “오늘은 다른 일이 있어.”
+  npc:normal| 알았어. 다음에 또 만나면 되지!
+
+@@D02after kind=chat bg=any cd=1 | 함께 보내는 오후
+npc:happy| 별일 없어도 같이 있으니 좋네.
+me:happy| 그러게. 오늘은 이런 시간이 필요했어.
+!fx npc+2
+
+@@D03cheer kind=chat bg=any cd=2 | 대회 응원
+npc:normal| 대회에 도전한다고 들었어. 준비하면서 너무 무리하지는 마.
+me:normal| 떨리지만 해보고 싶어.
+npc:happy| 결과와 상관없이 네가 해본다는 게 멋진 거야. 응원할게.
+
+@@D03win kind=chat bg=any cd=2 | 축하 인사
+npc:laugh| 정말 축하해! 준비한 일이 좋은 결과로 이어져서 나도 기쁘다.
+
+@@D03try kind=chat bg=any cd=2 | 대회가 끝나고
+npc:normal| 아쉬웠겠다. 네가 노력한 건 사라지지 않아. 다음에 또 도전하고 싶으면 이야기해 줘.
+
+@@D04 kind=chat bg=any prev=v3_npc04 | 친구의 선택을 존중하기
+npc:normal| 지난번에 이야기하고 나서 내 마음을 다시 생각해 봤어.
+npc:happy| 전에는 한 가지 길만 생각했는데, 다른 가능성도 있어서 조금 편해졌어.
+me:normal| 네가 직접 고른 길이면 좋겠어.
+npc:happy| 응. 네가 내 이야기를 들어 준 것도 큰 힘이 됐어.
++junho:happy| 길을 안내하는 사람도 가끔은 쉬어 가야 하더라. 그래야 풍경이 보여.
++siwoo:think| 도면에 지우개 자국이 있어도, 집은 잘 서 있을 수 있어.
++seoyeon:happy| 특이하다는 말, 공책 첫 장에 적어 뒀어. 칭찬으로.
++harin:happy| 이번 주엔 부탁 하나를 거절했어. 그런데 아무 일도 안 일어났어!
++yuna:normal| 다른 사람의 편이 되려면 내 편도 되어 줘야 한다는 걸 알았거든.
++doyun:laugh| 그때 못 한 대답, 찾아봤더니 질문이 세 개로 늘었어. 신난다!
+
+@@D05 kind=heart bg=any when=[flag:love_npc] | 서로의 마음 확인 이후
+npc:shy| 어… 전보다 괜히 인사하는 것도 조금 떨리네.
+me:shy| 나도 그래.
+npc:normal| 그래도 공부하고 일하고 싶은 게 서로 있잖아. 각자 할 일도 존중하자.
+me:happy| 좋아. 같이 보낼 시간도 조금씩 만들자.
+
+@@D06 kind=heart bg=any cd=1 | 편안한 거리
+me:normal| 우리 사이에 대해 생각해 봤어. 나는 지금은 친구로 지내고 싶어.
+npc:normal| 솔직하게 말해 줘서 고마워.
+npc:happy| 네 마음을 존중할게. 조금 정리할 시간은 필요할 수도 있지만, 서로 잘 지냈으면 좋겠어.
+!fx unflag:love_npc unflag:hold_npc flag:pal_npc
+
+// ‘천천히 생각하고 싶다’고 한 뒤, 플레이어가 먼저 말을 꺼낼 때만 나와요. 친구가 다시 묻는 일은 없어요.
+@@D06yes kind=heart bg=any cd=1 | 천천히 생각한 대답
+me:shy| 전에 천천히 생각하고 싶다고 했잖아. 생각해 봤어.
+npc:shy| 응. 듣고 있어.
+me:happy| 나도 너랑 조금 더 알아가고 싶어.
+npc:laugh| …고마워. 기다린 게 아니라, 그냥 지금이 좋았는데 더 좋아졌어.
+!fx unflag:hold_npc flag:love flag:love_npc
+
+@@D07 kind=chat bg=any | 마지막 인사
+npc:normal| 시간이 정말 빨리 지나지 않았어?
+me:think| 처음 만났을 때랑은 조금 달라진 것 같아.
+npc:happy| 우리 각자 앞으로도 하고 싶은 일들을 찾아가자.
+? “좋은 친구가 되어 줘서 고마워.”
+? “앞으로도 서로 응원하자.”
+? [love_npc] “우리의 다음 날들도 천천히 함께 보내고 싶어.”
+npc:happy| 나도 같은 마음이야.

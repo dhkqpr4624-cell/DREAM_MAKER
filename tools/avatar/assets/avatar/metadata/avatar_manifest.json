@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "archetype": "studio_64",
+  "bodyShapes": [
+    "studio_64"
+  ],
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    58
+  ],
+  "directions": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": 6,
+    "Walk": 9,
+    "Run": 12
+  },
+  "framesPerDirection": 8,
+  "layers": {
+    "BaseBody": {
+      "Idle": "base/BaseBody_Idle.png",
+      "Walk": "base/BaseBody_Walk.png",
+      "Run": "base/BaseBody_Run.png"
+    },
+    "SkinMask": {
+      "Idle": "masks/SkinMask_Idle.png",
+      "Walk": "masks/SkinMask_Walk.png",
+      "Run": "masks/SkinMask_Run.png"
+    },
+    "GroundShadow": {
+      "Idle": "base/GroundShadow_Idle.png",
+      "Walk": "base/GroundShadow_Walk.png",
+      "Run": "base/GroundShadow_Run.png"
+    },
+    "Shirt": {
+      "Idle": "clothing/Shirt_Idle.png",
+      "Walk": "clothing/Shirt_Walk.png",
+      "Run": "clothing/Shirt_Run.png"
+    },
+    "ShirtVisibility": {
+      "Idle": "masks/ShirtVisibility_Idle.png",
+      "Walk": "masks/ShirtVisibility_Walk.png",
+      "Run": "masks/ShirtVisibility_Run.png"
+    },
+    "Trousers": {
+      "Idle": "clothing/Trousers_Idle.png",
+      "Walk": "clothing/Trousers_Walk.png",
+      "Run": "clothing/Trousers_Run.png"
+    },
+    "TrousersVisibility": {
+      "Idle": "masks/TrousersVisibility_Idle.png",
+      "Walk": "masks/TrousersVisibility_Walk.png",
+      "Run": "masks/TrousersVisibility_Run.png"
+    },
+    "Shoes": {
+      "Idle": "shoes/Shoes_Idle.png",
+      "Walk": "shoes/Shoes_Walk.png",
+      "Run": "shoes/Shoes_Run.png"
+    },
+    "ShoesVisibility": {
+      "Idle": "masks/ShoesVisibility_Idle.png",
+      "Walk": "masks/ShoesVisibility_Walk.png",
+      "Run": "masks/ShoesVisibility_Run.png"
+    },
+    "Underwear": {
+      "Idle": "underwear/Underwear_Idle.png",
+      "Walk": "underwear/Underwear_Walk.png",
+      "Run": "underwear/Underwear_Run.png"
+    },
+    "UnderwearVisibility": {
+      "Idle": "masks/UnderwearVisibility_Idle.png",
+      "Walk": "masks/UnderwearVisibility_Walk.png",
+      "Run": "masks/UnderwearVisibility_Run.png"
+    },
+    "Hair_Sweep_Front": {
+      "Idle": "hair/Hair_Sweep_Front_Idle.png",
+      "Walk": "hair/Hair_Sweep_Front_Walk.png",
+      "Run": "hair/Hair_Sweep_Front_Run.png"
+    },
+    "HairMask_Sweep_Front": {
+      "Idle": "masks/HairMask_Sweep_Front_Idle.png",
+      "Walk": "masks/HairMask_Sweep_Front_Walk.png",
+      "Run": "masks/HairMask_Sweep_Front_Run.png"
+    },
+    "Hair_Sweep_Back": {
+      "Idle": "hair/Hair_Sweep_Back_Idle.png",
+      "Walk": "hair/Hair_Sweep_Back_Walk.png",
+      "Run": "hair/Hair_Sweep_Back_Run.png"
+    },
+    "HairMask_Sweep_Back": {
+      "Idle": "masks/HairMask_Sweep_Back_Idle.png",
+      "Walk": "masks/HairMask_Sweep_Back_Walk.png",
+      "Run": "masks/HairMask_Sweep_Back_Run.png"
+    },
+    "Hair_Bob_Front": {
+      "Idle": "hair/Hair_Bob_Front_Idle.png",
+      "Walk": "hair/Hair_Bob_Front_Walk.png",
+      "Run": "hair/Hair_Bob_Front_Run.png"
+    },
+    "HairMask_Bob_Front": {
+      "Idle": "masks/HairMask_Bob_Front_Idle.png",
+      "Walk": "masks/HairMask_Bob_Front_Walk.png",
+      "Run": "masks/HairMask_Bob_Front_Run.png"
+    },
+    "Hair_Bob_Back": {
+      "Idle": "hair/Hair_Bob_Back_Idle.png",
+      "Walk": "hair/Hair_Bob_Back_Walk.png",
+      "Run": "hair/Hair_Bob_Back_Run.png"
+    },
+    "HairMask_Bob_Back": {
+      "Idle": "masks/HairMask_Bob_Back_Idle.png",
+      "Walk": "masks/HairMask_Bob_Back_Walk.png",
+      "Run": "masks/HairMask_Bob_Back_Run.png"
+    },
+    "FaceMask_Detail": {
+      "Idle": "masks/FaceMask_Detail_Idle.png",
+      "Walk": "masks/FaceMask_Detail_Walk.png",
+      "Run": "masks/FaceMask_Detail_Run.png"
+    },
+    "Face_Detail": {
+      "Idle": "face/Face_Detail_Idle.png",
+      "Walk": "face/Face_Detail_Walk.png",
+      "Run": "face/Face_Detail_Run.png"
+    },
+    "Eye_Round": {
+      "Idle": "face/Eye_Round_Idle.png",
+      "Walk": "face/Eye_Round_Walk.png",
+      "Run": "face/Eye_Round_Run.png"
+    },
+    "EyeMask_Round": {
+      "Idle": "masks/EyeMask_Round_Idle.png",
+      "Walk": "masks/EyeMask_Round_Walk.png",
+      "Run": "masks/EyeMask_Round_Run.png"
+    },
+    "Eye_Soft": {
+      "Idle": "face/Eye_Soft_Idle.png",
+      "Walk": "face/Eye_Soft_Walk.png",
+      "Run": "face/Eye_Soft_Run.png"
+    },
+    "EyeMask_Soft": {
+      "Idle": "masks/EyeMask_Soft_Idle.png",
+      "Walk": "masks/EyeMask_Soft_Walk.png",
+      "Run": "masks/EyeMask_Soft_Run.png"
+    }
+  },
+  "independentDirections": true
+}

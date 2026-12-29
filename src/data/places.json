@@ -1,0 +1,356 @@
+[
+ {
+  "id": "home",
+  "name": "우리 집",
+  "scene": "bedroom",
+  "desc": "하루를 시작하고 마무리하는 나의 방.",
+  "fx": "",
+  "go": "home"
+ },
+ {
+  "id": "school",
+  "name": "우리 학교",
+  "scene": "classroom",
+  "desc": "친구들과 선생님을 만날 수 있다.",
+  "fx": "focus+2 soc+1",
+  "does": "박지현 선생님과 이야기하고 교실에서 시간을 보낸다.",
+  "adult": "jihyun",
+  "play": [
+   [
+    77,
+    121,
+    "NE",
+    "Read",
+    1.6
+   ],
+   [
+    77,
+    121,
+    "NE",
+    "Write",
+    1.6
+   ],
+   [
+    77,
+    121,
+    "NE",
+    "Think",
+    1.6
+   ]
+  ]
+ },
+ {
+  "id": "library",
+  "name": "마을 도서관",
+  "scene": "library",
+  "desc": "책 냄새가 가득한 조용한 곳. 틀린 문제를 다시 풀 수 있다.",
+  "fx": "focus+3",
+  "does": "조용한 자리에서 책을 읽는다.",
+  "adult": "mijeong",
+  "review": true,
+  "play": [
+   [
+    24,
+    76,
+    "NW",
+    "Shelf",
+    1.3
+   ],
+   [
+    93,
+    111,
+    "SE",
+    "Read",
+    2.6
+   ],
+   [
+    93,
+    111,
+    "SE",
+    "Think",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "park",
+  "name": "중앙 공원",
+  "scene": "park",
+  "desc": "계절마다 풍경이 달라지는 넓은 공원.",
+  "fx": "stress-8 body+1",
+  "does": "호숫가를 천천히 걷는다.",
+  "play": [
+   [
+    150,
+    96,
+    "NE",
+    "Wave",
+    1.2
+   ],
+   [
+    190,
+    128,
+    "SW",
+    "Relax",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "shop",
+  "name": "상점가",
+  "scene": "shopstreet",
+  "desc": "옷 가게와 음식점, 선물 가게가 모여 있다.",
+  "fx": "",
+  "shop": true,
+  "eat": [
+   "udon",
+   "bibimbap",
+   "stew",
+   "pasta",
+   "kimbap",
+   "lunchbox"
+  ]
+ },
+ {
+  "id": "cafe",
+  "name": "카페 한모금",
+  "scene": "cafe",
+  "desc": "한태식 사장님의 유쾌한 웃음소리가 들린다.",
+  "fx": "stress-5 soc+2",
+  "does": "따뜻한 코코아를 마시며 쉰다.",
+  "adult": "taesik",
+  "eat": [
+   "cocoa",
+   "sandwich",
+   "cake",
+   "icecream"
+  ],
+  "play": [
+   [
+    149,
+    83,
+    "SW",
+    "Drink",
+    2.6
+   ],
+   [
+    149,
+    83,
+    "SW",
+    "Read",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "bakery",
+  "name": "은주네 베이커리",
+  "scene": "bakery",
+  "desc": "갓 구운 빵 냄새가 골목까지 퍼진다.",
+  "fx": "stress-4 create+2",
+  "does": "빵 굽는 모습을 구경한다.",
+  "adult": "eunju",
+  "eat": [
+   "sandwich",
+   "cocoa",
+   "cake",
+   "choco"
+  ],
+  "play": [
+   [
+    62,
+    42,
+    "NE",
+    "Point",
+    1.2
+   ],
+   [
+    41,
+    213,
+    "NE",
+    "Drink",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "sciencehall",
+  "name": "과학관",
+  "scene": "sciencehall",
+  "desc": "만지고 움직여 보는 과학 전시가 가득하다.",
+  "fx": "create+2 focus+1",
+  "does": "새로 바뀐 전시를 체험한다.",
+  "play": [
+   [
+    120,
+    56,
+    "NE",
+    "Point",
+    1.8
+   ],
+   [
+    168,
+    60,
+    "NE",
+    "Think",
+    1.4
+   ],
+   [
+    168,
+    60,
+    "NE",
+    "Point",
+    1.4
+   ]
+  ]
+ },
+ {
+  "id": "museum",
+  "name": "박물관",
+  "scene": "museum",
+  "desc": "도시의 옛이야기가 잠들어 있는 곳.",
+  "fx": "focus+2 duty+1",
+  "does": "유물을 하나씩 살펴본다.",
+  "play": [
+   [
+    130,
+    52,
+    "NE",
+    "Point",
+    1.8
+   ],
+   [
+    60,
+    112,
+    "NW",
+    "Think",
+    2.6
+   ]
+  ]
+ },
+ {
+  "id": "gym",
+  "name": "체육센터",
+  "scene": "gym",
+  "desc": "땀 흘리며 운동하기 좋은 곳.",
+  "fx": "body+3 stress-3",
+  "does": "가볍게 몸을 푼다.",
+  "play": [
+   [
+    104,
+    120,
+    "SE",
+    "Exercise",
+    2.4
+   ],
+   [
+    150,
+    112,
+    "SE",
+    "Ball",
+    2.2
+   ]
+  ]
+ },
+ {
+  "id": "digital",
+  "name": "디지털 공방",
+  "scene": "digital",
+  "desc": "컴퓨터와 3D 프린터가 돌아가는 작업실.",
+  "fx": "create+3",
+  "does": "만들고 싶은 물건을 구상한다.",
+  "adult": "jaemin",
+  "play": [
+   [
+    87,
+    109,
+    "SE",
+    "Type",
+    2.8
+   ],
+   [
+    87,
+    109,
+    "SE",
+    "Think",
+    1.6
+   ]
+  ]
+ },
+ {
+  "id": "cinema",
+  "name": "동네 영화관",
+  "scene": "cinema",
+  "desc": "팝콘 냄새가 나는 작은 영화관.",
+  "fx": "stress-8 create+1",
+  "does": "예고편과 포스터를 구경한다.",
+  "play": [
+   [
+    115,
+    108,
+    "NE",
+    "Sit",
+    2.4
+   ],
+   [
+    115,
+    108,
+    "NE",
+    "SitWin",
+    1.8
+   ]
+  ]
+ },
+ {
+  "id": "careercenter",
+  "name": "진로 체험센터",
+  "scene": "career",
+  "desc": "김현수 상담사와 나의 진로를 살펴볼 수 있다.",
+  "fx": "conf+2",
+  "does": "직업 체험 자료를 둘러본다.",
+  "adult": "hyunsu",
+  "career": true,
+  "play": [
+   [
+    91,
+    117,
+    "SE",
+    "Read",
+    2.6
+   ],
+   [
+    91,
+    117,
+    "SE",
+    "Think",
+    1.8
+   ]
+  ]
+ },
+ {
+  "id": "community",
+  "name": "주민센터",
+  "scene": "community",
+  "desc": "이웃을 돕는 일이 이루어지는 곳.",
+  "fx": "duty+4",
+  "does": "이웃에게 전할 물건을 함께 정리한다.",
+  "adult": "subin",
+  "play": [
+   [
+    70,
+    96,
+    "SE",
+    "Carry",
+    1.6
+   ],
+   [
+    104,
+    112,
+    "SE",
+    "Prep",
+    2.8
+   ]
+  ]
+ }
+]

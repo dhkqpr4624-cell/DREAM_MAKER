@@ -1,0 +1,236 @@
+{
+  "advanced": { "total": 450, "right": 50 },
+ "start": {
+  "ac": 10,
+  "life": 30,
+  "energy": 100,
+  "stress": 0,
+  "money": 300
+ },
+ "cap": {
+  "ac": 999,
+  "life": 300
+ },
+ "allowance": 0,
+ "monthRecover": {
+  "energy": 6,
+  "stress": -4
+ },
+ "perCorrect": 2,
+ "repeatValue": [
+  1,
+  0.4,
+  0.2
+ ],
+ "tired": {
+  "energy": 50,
+  "mul": 0.8,
+  "energyLow": 30,
+  "mulLow": 0.6
+ },
+ "stressed": {
+  "stress": 60,
+  "mul": 0.8,
+  "stressHigh": 80,
+  "mulHigh": 0.6
+ },
+ "confFromGreat": 1,
+ "streak": {
+  "study": {
+   "3": {
+    "stress": 5
+   },
+   "4": {
+    "stress": 10
+   }
+  },
+  "work": {
+   "3": {
+    "stress": 5
+   },
+   "4": {
+    "stress": 10
+   }
+  },
+  "home": {}
+ },
+ "mixBonus": {
+  "duty": 2
+ },
+ "outings": 2,
+ "foodPerMonth": 3,
+ "aff": {
+  "talk": 5,
+  "gift": 6,
+  "giftLove": 12,
+  "play": 7,
+  "promise": 8,
+  "broken": -4,
+  "together": 2,
+  "story": 0
+ },
+ "exam": [
+  {
+   "min": 1,
+   "rank": "최우수",
+   "money": 40,
+   "conf": 10
+  },
+  {
+   "min": 0.8,
+   "rank": "우수",
+   "money": 30,
+   "conf": 7
+  },
+  {
+   "min": 0.65,
+   "rank": "양호",
+   "money": 20,
+   "conf": 5
+  },
+  {
+   "min": 0.5,
+   "rank": "보통",
+   "money": 10,
+   "conf": 0
+  },
+  {
+   "min": 0,
+   "rank": "복습 필요",
+   "money": 0,
+   "conf": 0
+  }
+ ],
+ "eventChance": 0.6,
+ "level": [
+  0,
+  3,
+  8,
+  15,
+  25
+ ],
+ "legacy": {
+  "note": "Version 3 weeks only: seven attempts, some without a question. Used to finish a week that was already under way.",
+  "attempts": {
+   "perWeek": 7,
+   "base": 0.62,
+   "skill": 0.2,
+   "proficiency": 0.03,
+   "hard": 0.06,
+   "tired": 0.08,
+   "veryTired": 0.18,
+   "stressed": 0.06,
+   "veryStressed": 0.14,
+   "min": 0.3,
+   "max": 0.95,
+   "yield": [
+    0.85,
+    0.2
+   ]
+  },
+  "studyGain": {
+   "great": 18,
+   "good": 12,
+   "poor": 5,
+   "fail": 0
+  },
+  "studyLife": {
+   "great": 1.5,
+   "good": 1,
+   "poor": 0.5,
+   "fail": 0
+  },
+  "workPay": {
+   "great": 1.2,
+   "good": 0.7,
+   "poor": 0.5,
+   "fail": 0.3
+  },
+  "workLife": {
+   "great": 1.5,
+   "good": 0.75,
+   "poor": 0.4,
+   "fail": 0
+  },
+  "minus": {
+   "st_korean": {
+    "body": -1
+   },
+   "st_math": {
+    "body": -1
+   },
+   "st_social": {
+    "body": -1
+   },
+   "st_science": {
+    "body": -1
+   },
+   "st_english": {
+    "body": -1
+   },
+   "wk_cafe": {
+    "focus": -1
+   },
+   "wk_flower": {
+    "focus": -1
+   },
+   "wk_mart": {
+    "focus": -2
+   },
+   "wk_bakery": {
+    "focus": -1
+   },
+   "wk_shelter": {
+    "focus": -1
+   },
+   "wk_museum": {
+    "body": -1
+   },
+   "wk_digital": {
+    "body": -2
+   },
+   "sf_read": {
+    "body": -1
+   },
+   "sf_coding": {
+    "body": -1
+   }
+  }
+ },
+ "week": {
+  "questions": 5,
+  "studyGain": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20
+  ],
+  "studyLife": [
+   0,
+   0.4,
+   0.7,
+   1,
+   1.25,
+   1.5
+  ],
+  "life": [
+   0.2,
+   0.4,
+   0.7,
+   1,
+   1.25,
+   1.5
+  ],
+  "side": 0.8,
+  "workBonus": [
+   0,
+   0.03,
+   0.06,
+   0.1,
+   0.15,
+   0.22
+  ]
+ }
+}

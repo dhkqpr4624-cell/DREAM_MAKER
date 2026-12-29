@@ -1,0 +1,96 @@
+// 큰 줄거리 S00~S09. 대본 v3의 2장을 옮겼어요. 언제 나오는지는 src/systems/StoryRules.ts 에 있어요.
+@v3_S00 kind=opening bg=classroom mood=calm | 창밖의 미래
+-| 오후 수업. 선생님이 칠판에 ‘나의 미래’라고 쓰고 학생들을 돌아본다.
+jihyun:normal| 여러분, 혹시 나중에 어떤 사람이 되고 싶은지 생각해 본 적 있나요?
+kidA:happy| 저는 동물을 치료하는 사람이 되고 싶어요!
+kidB:think| 저는 아직 잘 모르겠어요.
+jihyun:happy| 아직 모르는 것도 괜찮아요. 여러 가지 경험을 하다 보면 내가 좋아하는 일이 하나씩 보이거든요.
+jihyun:normal| 잘하는 것뿐만 아니라, 해보고 싶은 것도 찾아보면 좋겠어요.
+-| 종이 울린다. 학생들이 하나둘 자리에서 일어나고, 창밖이 보인다.
+me:think| 난 커서 뭐가 되어야 하지?
+me:normal| 잘하는 게 뭔지도 아직 잘 모르겠는데…
+me:happy| 그래도 이것저것 해 보면 조금은 알 수 있겠지?
+
+@v3_S01 kind=home bg=bedroom mood=day | 새로운 일상의 시작
+me:happy| 학교도 가고, 내가 하고 싶은 일도 해 볼 수 있는 새로운 시작이네.
+me:normal| 무작정 바쁘게 지내기보다는 조금씩 계획을 세워 보는 게 좋겠어.
+
+// 일정 화면 위에 짧게 나와요. 일정을 확정하는 건 언제나 플레이어예요.
+@v3_S02 kind=aside bg=bedroom | 처음 세운 계획
+me:happy| 내가 직접 한 달 계획을 세운다는 게 생각보다 재미있네.
+me:normal| 처음부터 전부 잘할 수는 없겠지만, 한 주씩 해 보면 되겠지.
+
+@v3_S03 kind=home bg=bedroom log=1 mood=calm | 생각보다 다른 하루
+me:normal| 같은 하루인데 무엇을 하느냐에 따라 느낌이 정말 다르네.
+me:think| 어떤 일이 잘 맞는지 조금 더 알아보고 싶어.
+? 잘하는 일을 더 열심히 해 보고 싶다.
+  me:happy| 조금씩 실력을 키워 보면 내가 얼마나 성장할 수 있을지 궁금해.
+? 아직 해보지 않은 일을 해 보고 싶다.
+  me:happy| 처음 해보는 일에는 어떤 재미가 있을까?
+? 지금은 여유를 두고 생각하고 싶다.
+  me:normal| 서두를 필요는 없지. 내 속도로 찾아가자.
+
+@v3_S04win kind=stage bg=stage mood=hope | 첫 도전의 결과
+me:surprise| …내가 상을 받았다고?
+me:laugh| 연습했던 시간이 떠오르네. 다음에는 또 어떤 일을 해 볼까?
+
+@v3_S04try kind=stage bg=stage mood=calm | 첫 도전의 결과
+me:sad| 생각했던 것만큼 잘되지는 않았네.
+me:normal| 그래도 준비하면서 알게 된 게 있어. 다음엔 무엇을 더 연습할지 생각해 보자.
+
+@v3_S04pass kind=home bg=bedroom mood=calm | 다음 대회에는
+me:think| 이번에는 참가하지 않았지만, 다음에 관심 있는 대회가 열리면 도전해 봐도 좋겠다.
+
+@v3_S05 kind=main bg=classroom log=1 mood=calm | 꿈을 적어 보는 시간
+jihyun:normal| 처음 진로를 고민하던 때와 지금을 비교하면 어떤가요?
+jihyun:happy| 요즘 더 관심이 생긴 일이나 새롭게 알게 된 능력이 있나요?
+me:think| 그러고 보니 처음과는 조금 생각이 달라진 것 같아요.
+? 관심 있는 분야가 생겼어요.
+  jihyun:happy| 그렇군요. 그 분야에서 어떤 일을 하는 사람이 있는지 알아보면 좋겠어요.
+? 여러 분야가 모두 재미있어요.
+  jihyun:happy| 관심이 넓다는 것도 좋은 출발이에요. 경험하며 차근차근 비교해 봐요.
+? 아직 잘 모르겠어요.
+  jihyun:normal| 괜찮아요. 다른 사람의 속도와 비교하지 않아도 돼요.
+me:normal| 조금씩 더 찾아봐야겠어요.
+
+// 그동안 교실에 가지 않은 사람은 방에서 혼자 돌아봐요.
+@v3_S05home kind=home bg=bedroom log=1 mood=calm | 꿈을 적어 보는 시간
+me:think| 처음 진로를 고민하던 때랑 지금을 비교하면 어떨까?
+me:normal| 그러고 보니 처음과는 조금 생각이 달라진 것 같아.
+? 관심 있는 분야가 생겼어.
+  me:happy| 그 분야에서 어떤 일을 하는 사람이 있는지 알아보면 좋겠다.
+? 여러 분야가 모두 재미있어.
+  me:happy| 좋아하는 게 많은 것도 좋은 출발이지. 하나씩 비교해 보자.
+? 아직 잘 모르겠어.
+  me:normal| 괜찮아. 다른 사람의 속도와 비교하지 않아도 돼.
+
+@v3_S06 kind=home bg=bedroom mood=sad | 잠시 멈추기
+me:tired| 요즘 이것저것 너무 열심히 했나 봐.
+me:normal| 오늘은 조금 느리게 가도 괜찮겠지.
+me:normal| 밥을 챙겨 먹고 쉬는 시간도 마련해야겠어.
+-| 휴식 활동을 일정에 넣거나, 간식을 먹거나, 외출해서 바람을 쐬면 다시 기운이 나요.
+
+// 계절이 바뀐 달, 방에서 하는 혼잣말이에요.
+@v3_S07spring kind=aside bg=bedroom | 달라진 풍경, 봄
+me:happy| 창문으로 봄바람이 들어오네. 올해는 어떤 경험이 기다리고 있을까?
+@v3_S07summer kind=aside bg=bedroom | 달라진 풍경, 여름
+me:normal| 날이 더워졌네. 시원한 옷도 준비하고, 너무 무리하지 말아야겠다.
+@v3_S07fall kind=aside bg=bedroom | 달라진 풍경, 가을
+me:happy| 바람이 제법 선선하다. 해보고 싶은 일이 또 하나 생겼어.
+@v3_S07winter kind=aside bg=bedroom | 달라진 풍경, 겨울
+me:normal| 벌써 겨울이구나. 따뜻하게 입고 다녀야겠어.
+
+@v3_S08 kind=home bg=bedroom mood=hope | 내가 걸어온 길
+me:think| 처음 이 방에서 계획을 세웠던 날이 기억나.
+me:normal| 잘된 날도 있었고, 마음대로 되지 않은 날도 있었지.
+!if @friends
+  me:happy| 그때마다 이야기를 나눌 수 있는 친구가 있었던 것도 고마워.
+=else
+  me:happy| 혼자서 생각하고 해본 일들도 나름대로 소중한 경험이었어.
+me:normal| 남은 시간에도 내가 선택한 일들을 해 봐야지.
+
+@v3_S09 kind=main bg=classroom when=[p=100] mood=ending | 오늘보다 조금 더 먼 미래
+jihyun:happy| 처음 여러분과 미래에 관해 이야기했을 때가 기억나네요.
+jihyun:normal| 이제는 여러분이 어떤 경험을 했고, 무엇을 중요하게 여기는지 조금 더 알게 되었을 거예요.
+me:think| 아직 갈 길이 남아 있지만…
+me:happy| 내가 선택하고 걸어가는 길이라는 건 알 것 같아요.

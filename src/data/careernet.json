@@ -1,0 +1,695 @@
+{
+ "source": "https://www.career.go.kr/cloud/w/job/list",
+ "view": "https://www.career.go.kr/cloud/w/job/view?seq=",
+ "checked": "2026-12-29",
+ "about": "jobs: CareerNet occupation numbers with their official names. seen=page: the current detail page was seen with this name. seen=number: this number and name were seen together on CareerNet's older occupation page; every number that could be compared on both pages (10 of 10) had the same occupation. careers: match=same (the same occupation), near (closest confirmed one; note says how it differs), list (no detail page could be confirmed; the button opens the official list and search is the word to look for).",
+ "jobs": {
+  "15": {
+   "name": "수의사",
+   "seen": "number",
+   "desc": "동물의 병을 치료하고 건강을 지켜요."
+  },
+  "23": {
+   "name": "약사 및 한약사",
+   "seen": "number",
+   "desc": "약을 짓고 바르게 먹는 법을 알려 줘요."
+  },
+  "25": {
+   "name": "전문의사",
+   "seen": "page",
+   "desc": "한 분야를 깊이 익혀 병을 진단하고 치료해요."
+  },
+  "34": {
+   "name": "치과의사",
+   "seen": "number",
+   "desc": "이와 잇몸이 아프지 않도록 치료하고 돌봐요."
+  },
+  "37": {
+   "name": "한의사",
+   "seen": "page",
+   "desc": "한의학으로 몸의 균형을 살피고 치료해요."
+  },
+  "46": {
+   "name": "건축공학기술자",
+   "seen": "number",
+   "desc": "건물이 튼튼하게 지어지도록 공사를 관리해요."
+  },
+  "56": {
+   "name": "기계공학 기술자ㆍ연구원",
+   "seen": "page",
+   "desc": "기계와 설비를 연구하고 설계해요."
+  },
+  "66": {
+   "name": "로봇연구원",
+   "seen": "page",
+   "desc": "사람을 돕는 로봇을 연구하고 만들어요."
+  },
+  "150": {
+   "name": "비행기조종사",
+   "seen": "number",
+   "desc": "비행기를 안전하게 몰아 목적지로 가요."
+  },
+  "169": {
+   "name": "영양사",
+   "seen": "number",
+   "desc": "건강한 식단을 짜고 급식을 관리해요."
+  },
+  "172": {
+   "name": "제과사 및 제빵사",
+   "seen": "number",
+   "desc": "빵과 케이크, 과자를 만들어요."
+  },
+  "173": {
+   "name": "조리사 및 주방장",
+   "seen": "page",
+   "desc": "재료를 다듬어 맛있고 안전한 음식을 만들어요."
+  },
+  "183": {
+   "name": "곡식작물재배자",
+   "seen": "number",
+   "desc": "논밭에서 벼와 보리 같은 곡식을 길러요."
+  },
+  "193": {
+   "name": "조경기술자",
+   "seen": "number",
+   "desc": "공원과 정원을 계획하고 꾸며요."
+  },
+  "199": {
+   "name": "검사",
+   "seen": "number",
+   "desc": "범죄 사건을 살펴 법원에 재판을 요청해요."
+  },
+  "233": {
+   "name": "외교관",
+   "seen": "number",
+   "desc": "나라를 대표해 다른 나라와 의논해요."
+  },
+  "244": {
+   "name": "금융자산운용가(펀드매니저)",
+   "seen": "page",
+   "desc": "여러 사람이 맡긴 돈을 계획을 세워 굴려요."
+  },
+  "252": {
+   "name": "법률사무원",
+   "seen": "number",
+   "desc": "변호사를 도와 법률 서류를 준비해요."
+  },
+  "255": {
+   "name": "은행출납사무원",
+   "seen": "number",
+   "desc": "은행 창구에서 돈을 맡고 내주는 일을 해요."
+  },
+  "258": {
+   "name": "회계사무원",
+   "seen": "number",
+   "desc": "회사에서 들어오고 나간 돈을 기록해요."
+  },
+  "262": {
+   "name": "기자",
+   "seen": "number",
+   "desc": "세상일을 취재해 기사로 알려요."
+  },
+  "264": {
+   "name": "통역가",
+   "seen": "number",
+   "desc": "서로 다른 말을 쓰는 사람들을 이어 줘요."
+  },
+  "267": {
+   "name": "번역가",
+   "seen": "page",
+   "desc": "외국어로 쓴 글을 우리말로 옮겨요."
+  },
+  "273": {
+   "name": "역사학연구원",
+   "seen": "number",
+   "desc": "옛 기록과 유물로 과거를 밝혀요."
+  },
+  "316": {
+   "name": "플로리스트",
+   "seen": "number",
+   "desc": "꽃과 식물을 보기 좋게 꾸며요."
+  },
+  "327": {
+   "name": "일러스트레이터",
+   "seen": "page",
+   "desc": "책이나 광고에 들어갈 그림을 그려요."
+  },
+  "328": {
+   "name": "작곡가",
+   "seen": "number",
+   "desc": "새로운 멜로디와 노래를 만들어요."
+  },
+  "354": {
+   "name": "간호사",
+   "seen": "page",
+   "desc": "아픈 사람 곁에서 치료를 돕고 회복을 살펴요."
+  },
+  "359": {
+   "name": "경찰관",
+   "seen": "number",
+   "desc": "범죄를 막고 시민의 안전을 지켜요."
+  },
+  "362": {
+   "name": "일반공무원",
+   "seen": "number",
+   "desc": "시민의 생활에 필요한 나랏일을 맡아요."
+  },
+  "369": {
+   "name": "물리치료사",
+   "seen": "number",
+   "desc": "다친 몸이 다시 잘 움직이도록 도와요."
+  },
+  "385": {
+   "name": "소방관",
+   "seen": "number",
+   "desc": "불을 끄고 위험에 빠진 사람을 구해요."
+  },
+  "388": {
+   "name": "여행안내원",
+   "seen": "number",
+   "desc": "여행객과 함께 다니며 길과 문화를 안내해요."
+  },
+  "392": {
+   "name": "스포츠트레이너",
+   "seen": "page",
+   "desc": "선수의 몸 상태를 살피고 훈련을 도와요."
+  },
+  "406": {
+   "name": "인문계중등학교교사",
+   "seen": "page",
+   "desc": "중고등학생에게 전공 과목을 가르쳐요."
+  },
+  "410": {
+   "name": "초등학교교사",
+   "seen": "number",
+   "desc": "어린이에게 여러 과목을 가르치고 생활을 도와요."
+  },
+  "414": {
+   "name": "판사",
+   "seen": "number",
+   "desc": "법에 따라 재판을 이끌고 판결을 내려요."
+  },
+  "418": {
+   "name": "비행기승무원",
+   "seen": "page",
+   "desc": "비행기 승객이 안전하고 편안하도록 도와요."
+  },
+  "435": {
+   "name": "정보보호전문가",
+   "seen": "page",
+   "desc": "해킹과 바이러스로부터 정보를 지켜요."
+  },
+  "443": {
+   "name": "웹디자이너",
+   "seen": "number",
+   "desc": "누리집을 보기 좋고 쓰기 쉽게 꾸며요."
+  },
+  "444": {
+   "name": "웹마스터",
+   "seen": "page",
+   "desc": "누리집이 문제없이 돌아가도록 관리해요."
+  },
+  "458": {
+   "name": "컴퓨터그래픽디자이너",
+   "seen": "page",
+   "desc": "컴퓨터로 영상과 그림을 만들어요."
+  },
+  "923": {
+   "name": "게임기획자",
+   "seen": "number",
+   "desc": "게임의 규칙과 이야기를 짜고 제작을 이끌어요."
+  },
+  "937": {
+   "name": "시각디자이너",
+   "seen": "number",
+   "desc": "그림과 글자로 뜻을 한눈에 전해요."
+  },
+  "948": {
+   "name": "컴퓨터하드웨어 기술자 및 연구원",
+   "seen": "number",
+   "desc": "컴퓨터 부품과 장치를 개발해요."
+  },
+  "950": {
+   "name": "투자분석가(애널리스트)",
+   "seen": "number",
+   "desc": "회사와 경제를 분석해 투자 정보를 알려요."
+  },
+  "963": {
+   "name": "원예기술자",
+   "seen": "number",
+   "desc": "꽃과 채소, 과일의 좋은 품종을 길러요."
+  },
+  "1004": {
+   "name": "환경설비기술자",
+   "seen": "number",
+   "desc": "오염을 막는 시설을 설치하고 관리해요."
+  },
+  "1080": {
+   "name": "환경공학기술자 및 연구원",
+   "seen": "number",
+   "desc": "물과 공기, 땅의 오염을 줄이는 방법을 찾아요."
+  },
+  "1277": {
+   "name": "건축사",
+   "seen": "number",
+   "desc": "건물의 모양과 쓰임을 설계해요."
+  },
+  "1441": {
+   "name": "작가",
+   "seen": "number",
+   "desc": "소설, 시, 대본 같은 글을 써요."
+  },
+  "10072": {
+   "name": "웹툰작가",
+   "seen": "page",
+   "desc": "이야기를 짜고 그려 웹툰으로 연재해요."
+  },
+  "10117": {
+   "name": "인공지능 엔지니어",
+   "seen": "page",
+   "desc": "스스로 배우는 컴퓨터 프로그램을 만들어요."
+  },
+  "268": {
+   "name": "사서",
+   "seen": "number",
+   "desc": "책과 자료를 정리하고 찾는 일을 도와요."
+  },
+  "348": {
+   "name": "학예사(큐레이터)",
+   "seen": "number",
+   "desc": "전시를 기획하고 작품을 돌봐요."
+  },
+  "336": {
+   "name": "운동선수",
+   "seen": "number",
+   "desc": "훈련하며 여러 경기에 나가요."
+  },
+  "344": {
+   "name": "패션디자이너",
+   "seen": "page",
+   "desc": "여러 옷감으로 새로운 옷을 디자인해요."
+  }
+ },
+ "careers": {
+  "doctor": {
+   "match": "same",
+   "job": "25",
+   "note": "커리어넷에서는 의사를 분야별로 나누어 소개해요. 이 페이지는 전문의사 이야기예요.",
+   "related": [
+    "37",
+    "34",
+    "369"
+   ]
+  },
+  "nurse": {
+   "match": "same",
+   "job": "354",
+   "note": "",
+   "related": [
+    "369",
+    "25",
+    "169"
+   ]
+  },
+  "pharmacist": {
+   "match": "same",
+   "job": "23",
+   "note": "",
+   "related": [
+    "354",
+    "25",
+    "37"
+   ]
+  },
+  "vet": {
+   "match": "same",
+   "job": "15",
+   "note": "",
+   "related": [
+    "25",
+    "963",
+    "1080"
+   ]
+  },
+  "scientist": {
+   "match": "list",
+   "search": "생물학연구원",
+   "note": "과학 연구원은 분야마다 이름이 달라요. 목록에서 ‘연구원’으로 찾아보세요.",
+   "related": [
+    "66",
+    "1080",
+    "10117"
+   ]
+  },
+  "ecologist": {
+   "match": "near",
+   "job": "1080",
+   "note": "환경 연구원과 가장 가까운 직업이에요. 오염을 줄이는 기술까지 함께 다뤄요.",
+   "related": [
+    "1004",
+    "193",
+    "963"
+   ]
+  },
+  "architect": {
+   "match": "same",
+   "job": "1277",
+   "note": "",
+   "related": [
+    "46",
+    "193",
+    "937"
+   ]
+  },
+  "developer": {
+   "match": "near",
+   "job": "10117",
+   "note": "소프트웨어 개발자 가운데 인공지능을 다루는 직업이에요.",
+   "related": [
+    "435",
+    "444",
+    "923"
+   ]
+  },
+  "roboticist": {
+   "match": "same",
+   "job": "66",
+   "note": "",
+   "related": [
+    "56",
+    "10117",
+    "948"
+   ]
+  },
+  "mechanic": {
+   "match": "near",
+   "job": "56",
+   "note": "기계를 고치는 일보다 연구하고 설계하는 일에 가까운 직업이에요.",
+   "related": [
+    "66",
+    "948",
+    "1004"
+   ]
+  },
+  "accountant": {
+   "match": "near",
+   "job": "258",
+   "note": "회계사와 함께 일하며 돈의 흐름을 기록하는 직업이에요. 회계사가 되려면 따로 시험을 봐야 해요.",
+   "related": [
+    "950",
+    "244",
+    "255"
+   ]
+  },
+  "banker": {
+   "match": "same",
+   "job": "255",
+   "note": "커리어넷에서 쓰는 이름이에요. 우리가 흔히 말하는 은행원이에요.",
+   "related": [
+    "244",
+    "950",
+    "258"
+   ]
+  },
+  "teacher": {
+   "match": "same",
+   "job": "410",
+   "note": "",
+   "related": [
+    "406",
+    "1441",
+    "369"
+   ]
+  },
+  "professor": {
+   "match": "list",
+   "search": "교수",
+   "note": "목록에서 ‘교수’로 찾아보세요.",
+   "related": [
+    "406",
+    "273",
+    "410"
+   ]
+  },
+  "writer": {
+   "match": "same",
+   "job": "1441",
+   "note": "",
+   "related": [
+    "262",
+    "267",
+    "10072"
+   ]
+  },
+  "reporter": {
+   "match": "same",
+   "job": "262",
+   "note": "",
+   "related": [
+    "1441",
+    "267",
+    "273"
+   ]
+  },
+  "librarian": {
+   "match": "same",
+   "note": "",
+   "related": [
+    "1441",
+    "273",
+    "410"
+   ],
+   "job": "268"
+  },
+  "lawyer": {
+   "match": "list",
+   "search": "변호사",
+   "note": "목록에서 ‘변호사’로 찾아보세요.",
+   "related": [
+    "414",
+    "199",
+    "252"
+   ]
+  },
+  "official": {
+   "match": "same",
+   "job": "362",
+   "note": "",
+   "related": [
+    "233",
+    "252",
+    "359"
+   ]
+  },
+  "diplomat": {
+   "match": "same",
+   "job": "233",
+   "note": "",
+   "related": [
+    "264",
+    "362",
+    "262"
+   ]
+  },
+  "historian": {
+   "match": "same",
+   "job": "273",
+   "note": "",
+   "related": [
+    "1441",
+    "262",
+    "267"
+   ]
+  },
+  "curator": {
+   "match": "same",
+   "note": "",
+   "related": [
+    "273",
+    "937",
+    "388"
+   ],
+   "job": "348"
+  },
+  "interpreter": {
+   "match": "same",
+   "job": "264",
+   "note": "",
+   "related": [
+    "267",
+    "233",
+    "388"
+   ]
+  },
+  "guide": {
+   "match": "same",
+   "job": "388",
+   "note": "",
+   "related": [
+    "264",
+    "418",
+    "273"
+   ]
+  },
+  "attendant": {
+   "match": "same",
+   "job": "418",
+   "note": "",
+   "related": [
+    "150",
+    "388",
+    "264"
+   ]
+  },
+  "police": {
+   "match": "same",
+   "job": "359",
+   "note": "",
+   "related": [
+    "385",
+    "199",
+    "435"
+   ]
+  },
+  "firefighter": {
+   "match": "same",
+   "job": "385",
+   "note": "",
+   "related": [
+    "359",
+    "354",
+    "1004"
+   ]
+  },
+  "athlete": {
+   "match": "same",
+   "note": "",
+   "related": [
+    "392",
+    "369",
+    "385"
+   ],
+   "job": "336"
+  },
+  "chef": {
+   "match": "same",
+   "job": "173",
+   "note": "",
+   "related": [
+    "172",
+    "169",
+    "316"
+   ]
+  },
+  "baker": {
+   "match": "same",
+   "job": "172",
+   "note": "",
+   "related": [
+    "173",
+    "169",
+    "316"
+   ]
+  },
+  "barista": {
+   "match": "list",
+   "search": "바리스타",
+   "note": "목록에서 ‘바리스타’로 찾아보세요.",
+   "related": [
+    "172",
+    "173",
+    "169"
+   ]
+  },
+  "farmer": {
+   "match": "near",
+   "job": "183",
+   "note": "농업인 가운데 곡식을 기르는 직업이에요.",
+   "related": [
+    "963",
+    "193",
+    "1080"
+   ]
+  },
+  "florist": {
+   "match": "same",
+   "job": "316",
+   "note": "",
+   "related": [
+    "963",
+    "193",
+    "937"
+   ]
+  },
+  "fashion": {
+   "match": "same",
+   "note": "",
+   "related": [
+    "937",
+    "327",
+    "458"
+   ],
+   "job": "344"
+  },
+  "illustrator": {
+   "match": "same",
+   "job": "327",
+   "note": "",
+   "related": [
+    "10072",
+    "937",
+    "458"
+   ]
+  },
+  "musician": {
+   "match": "near",
+   "job": "328",
+   "note": "음악가 가운데 새 음악을 만드는 직업이에요.",
+   "related": [
+    "1441",
+    "923",
+    "410"
+   ]
+  },
+  "gamedev": {
+   "match": "near",
+   "job": "923",
+   "note": "게임을 만드는 사람들 가운데 기획과 제작 지휘를 맡는 직업이에요.",
+   "related": [
+    "10117",
+    "458",
+    "328"
+   ]
+  },
+  "shopowner": {
+   "match": "list",
+   "search": "",
+   "note": "자영업자는 하나의 직업 이름이 아니에요. 어떤 가게를 열고 싶은지 떠올리며 목록을 둘러보세요.",
+   "related": [
+    "172",
+    "173",
+    "316"
+   ]
+  },
+  "employee": {
+   "match": "near",
+   "job": "258",
+   "note": "회사원은 여러 직업을 함께 부르는 말이에요. 그 가운데 회계 일을 맡는 직업을 소개해요.",
+   "related": [
+    "252",
+    "444",
+    "937"
+   ]
+  },
+  "none": {
+   "match": "list",
+   "search": "",
+   "note": "아직 정하지 않아도 괜찮아요. 마음이 가는 직업부터 천천히 둘러보세요.",
+   "related": [
+    "410",
+    "173",
+    "66"
+   ]
+  }
+ }
+}

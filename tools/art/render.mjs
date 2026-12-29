@@ -1,0 +1,18 @@
+// node tools/art/render.mjs [id,id]: paints every place, lights it in Pixelcore, writes assets/scenes/*.png and src/data/places-art.json
+import { createServer } from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+import { FURNI, SCENES } from './scenes.js';
+const ROOT = path.resolve(import.meta.dirname, '../..'), req = createRequire(ROOT + '/tools/game-anything/node_modules/game-anything/package.json'), { chromium } = req('playwright'), sharp = req('sharp');
+if (!fs.existsSync(ROOT + '/build/art/engine')) fs.cpSync(ROOT + '/.claude/skills/pixelcore/assets/engine', ROOT + '/build/art/engine', { recursive: true });
+const html = '<!doctype html><canvas id=view width=640 height=360 style="width:640px;height:360px"></canvas><script type=module src=light.js></script>', T = { '.js': 'text/javascript', '.json': 'application/json' };
+const srv = createServer((q, r) => { const p = q.url.split('?')[0]; if (p === '/') { r.setHeader('content-type', 'text/html'); return r.end(html); } const f = p.startsWith('/engine/') ? ROOT + '/build/art' + p : ROOT + '/tools/art' + p; if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', T[path.extname(f)] ?? 'text/plain'); r.end(fs.readFileSync(f)); }).listen(0);
+const only = process.argv[2]?.split(','), SE = ['spring', 'summer', 'fall', 'winter'], jobs = [];
+for (const [id, s] of Object.entries(SCENES)) if (id === 'bedroom' || s.tree) for (const se of SE) jobs.push([id, se, `${id}-${se}`]); else jobs.push([id, undefined, id]);
+for (const se of [...SE, 'dusk']) jobs.push(['town', se, 'town-' + se]); for (const id of Object.keys(FURNI)) jobs.push(['f:' + id, undefined, 'f-' + id]);
+const b = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), pg = await b.newPage({ viewport: { width: 660, height: 380 } });
+pg.on('pageerror', (e) => console.log('page:', e.message)); await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForFunction(() => window.ready, null, { timeout: 90000 });
+if (process.env.PART) { const [i, n] = process.env.PART.split('/').map(Number); jobs.splice(0, jobs.length, ...jobs.filter((_, k) => k % n === i)); }
+const mf = ROOT + '/src/data/places-art.json', meta = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf)) : {}; let bytes = 0; fs.mkdirSync(ROOT + '/assets/scenes', { recursive: true });
+const save = async (url, f, colours) => { const o = await sharp(Buffer.from(url.split(',')[1], 'base64')).png({ palette: true, colours, dither: 0, compressionLevel: 9, effort: 10 }).toBuffer(); fs.writeFileSync(`${ROOT}/assets/scenes/${f}.png`, o); bytes += o.length; };
+const t0 = Date.now();
+for (const [id, se, name] of jobs) { if (only && !only.some((o) => name === o || name.startsWith(o + '-'))) continue; const r = await pg.evaluate(([a, c]) => window.go(a, c), [id, se]); await save(r.full, name, 160); if (r.depth) { const o = await sharp(Buffer.from(r.depth.split(',')[1], 'base64')).greyscale().png({ compressionLevel: 9 }).toBuffer(); fs.writeFileSync(`${ROOT}/assets/scenes/${name}_depth.png`, o); bytes += o.length; } meta[name] = { spot: r.spot, npc: r.npc, oy: r.oy, depth: !!r.depth, ...(r.spots ? { spots: r.spots } : {}), ...(r.b ? { b: r.b } : {}) }; }
+if (process.env.PART) { const now = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf)) : {}; for (const j of jobs) if (meta[j[2]]) now[j[2]] = meta[j[2]]; fs.writeFileSync(mf, JSON.stringify(now)); } else fs.writeFileSync(mf, JSON.stringify(meta)); console.log(`${Object.keys(meta).length} places, ${Math.round(bytes / 1024)} KB written in ${Math.round((Date.now() - t0) / 1000)} s`); await b.close(); srv.close();

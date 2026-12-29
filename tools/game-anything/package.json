@@ -1,0 +1,7 @@
+{
+  "name": "pixel-game-ga-tools",
+  "private": true,
+  "dependencies": {
+    "game-anything": "0.1.4"
+  }
+}

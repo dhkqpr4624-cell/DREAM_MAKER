@@ -1,0 +1,268 @@
+{
+ "weight": {
+  "ability": 65,
+  "quiz": 35
+ },
+ "field": [
+  90,
+  82,
+  72,
+  60,
+  47
+ ],
+ "spread": 5,
+ "prizes": [
+  {
+   "rank": 1,
+   "t": "금상",
+   "money": 60,
+   "conf": 8
+  },
+  {
+   "rank": 2,
+   "t": "은상",
+   "money": 40,
+   "conf": 6
+  },
+  {
+   "rank": 3,
+   "t": "동상",
+   "money": 25,
+   "conf": 5
+  },
+  {
+   "rank": 6,
+   "t": "참가상",
+   "money": 0,
+   "conf": 3
+  }
+ ],
+ "names": [
+  "이서준",
+  "박하은",
+  "김지안",
+  "오태민",
+  "문소율",
+  "장이현",
+  "배수아",
+  "노건우"
+ ],
+ "list": [
+  {
+   "id": "study",
+   "name": "학업 대회",
+   "subj": [
+    "korean",
+    "math",
+    "social"
+   ],
+   "stats": [
+    "korean",
+    "math",
+    "social",
+    "focus"
+   ],
+   "fee": 0,
+   "energy": -6,
+   "desc": "국어, 수학, 사회를 고루 겨루는 대회예요.",
+   "icon": "trophy",
+   "bg": "classroom",
+   "months": [
+    4,
+    9
+   ],
+   "color": "#e3b64f",
+   "rival": [
+    "yuna",
+    "siwoo"
+   ]
+  },
+  {
+   "id": "speech",
+   "name": "발표 대회",
+   "subj": [
+    "social",
+    "korean"
+   ],
+   "stats": [
+    "social2",
+    "conf",
+    "korean"
+   ],
+   "fee": 0,
+   "energy": -6,
+   "desc": "준비한 주제를 또박또박 전하는 무대예요.",
+   "icon": "mic",
+   "bg": "stage",
+   "months": [
+    4,
+    9
+   ],
+   "color": "#a48cd0",
+   "rival": [
+    "yuna",
+    "junho"
+   ]
+  },
+  {
+   "id": "art",
+   "name": "예술제",
+   "subj": [
+    "practical",
+    "korean"
+   ],
+   "stats": [
+    "create",
+    "conf",
+    "practical"
+   ],
+   "fee": 10,
+   "energy": -6,
+   "desc": "그림과 작품으로 나를 보여 주는 전시예요.",
+   "icon": "palette",
+   "bg": "artroom",
+   "months": [
+    4,
+    9
+   ],
+   "color": "#e58ca0",
+   "rival": [
+    "seoyeon",
+    "harin"
+   ]
+  },
+  {
+   "id": "sport",
+   "name": "체육 대회",
+   "subj": [
+    "science",
+    "practical"
+   ],
+   "stats": [
+    "body",
+    "conf",
+    "duty"
+   ],
+   "fee": 0,
+   "energy": -10,
+   "desc": "달리기와 이어달리기로 땀 흘리는 하루예요.",
+   "icon": "shoe",
+   "bg": "gym",
+   "months": [
+    4,
+    9
+   ],
+   "color": "#6fa8dc",
+   "rival": [
+    "junho"
+   ]
+  },
+  {
+   "id": "mathsci",
+   "name": "수학·과학 대회",
+   "subj": [
+    "math",
+    "science"
+   ],
+   "stats": [
+    "math",
+    "science",
+    "focus"
+   ],
+   "fee": 0,
+   "energy": -6,
+   "desc": "수수께끼 같은 문제를 차근차근 풀어요.",
+   "icon": "flask",
+   "bg": "lab",
+   "months": [
+    6,
+    11
+   ],
+   "color": "#5fb0a4",
+   "rival": [
+    "siwoo",
+    "doyun"
+   ]
+  },
+  {
+   "id": "writing",
+   "name": "독서·글쓰기 대회",
+   "subj": [
+    "korean",
+    "english"
+   ],
+   "stats": [
+    "korean",
+    "create",
+    "focus"
+   ],
+   "fee": 0,
+   "energy": -6,
+   "desc": "읽고 생각한 것을 글로 풀어내요.",
+   "icon": "pen",
+   "bg": "library",
+   "months": [
+    6,
+    11
+   ],
+   "color": "#d9925a",
+   "rival": [
+    "seoyeon"
+   ]
+  },
+  {
+   "id": "music",
+   "name": "음악 경연",
+   "subj": [
+    "practical",
+    "korean"
+   ],
+   "stats": [
+    "create",
+    "conf",
+    "focus"
+   ],
+   "fee": 10,
+   "energy": -6,
+   "desc": "연습한 곡을 무대에서 들려줘요.",
+   "icon": "note",
+   "bg": "musicroom",
+   "months": [
+    6,
+    11
+   ],
+   "color": "#c987c0",
+   "rival": [
+    "junho"
+   ]
+  },
+  {
+   "id": "tech",
+   "name": "기술·창작 대회",
+   "subj": [
+    "practical",
+    "science",
+    "math"
+   ],
+   "stats": [
+    "practical",
+    "create",
+    "science"
+   ],
+   "fee": 15,
+   "energy": -6,
+   "desc": "직접 만든 물건을 소개하고 겨뤄요.",
+   "icon": "gear",
+   "bg": "maker",
+   "months": [
+    6,
+    11
+   ],
+   "color": "#8aa0b8",
+   "rival": [
+    "doyun",
+    "harin"
+   ]
+  }
+ ]
+}

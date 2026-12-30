@@ -60,8 +60,9 @@ export function Vignette({ id, w, h, k = 2, still = true, style, i = 0 }: { id: 
   }, [id, se, key, still, i, W, H]);
   return <canvas ref={ref} className="vig" width={W} height={H} style={{ width: W * k, height: H * k, display: 'block', background: '#cfe0dc', ...style }} />;
 }
-/** "3/4" becomes a stacked fraction; everything else stays as written. */
-export function Rich({ t }: { t: string }) { const p = useMemo(() => t.split(/(\d+\/\d+|<[^>]+>)/), [t]); return <>{p.map((s, i) => { const m = s.match(/^(\d+)\/(\d+)$/); return m ? <span key={i} className="fr"><span>{m[1]}</span><b>{m[2]}</b></span> : s.startsWith('<') ? <u key={i}>{s.slice(1, -1)}</u> : <span key={i}>{s}</span>; })}</>; }
+/** "3/4" and "□/20" become stacked fractions, "2과 1/3" a mixed number. A date or a unit such as km/h stays as written. */
+const FR = /^([\d□☐△○]+)\/([\d□☐△○]+)$/, Fr = ({ a, b }: { a: string; b: string }) => <span className="fr" role="math" aria-label={`${b.replace(/[□☐]/, '빈칸')}분의 ${a.replace(/[□☐]/, '빈칸')}`}><span>{a}</span><b>{b}</b></span>;
+export function Rich({ t }: { t: string }) { const p = useMemo(() => t.split(/(\d+과 \d+\/\d+|[\d□☐△○]+\/[\d□☐△○]+|<[^>]+>)/), [t]); return <>{p.map((s, i) => { const x = s.match(/^(\d+)과 (\d+)\/(\d+)$/), m = s.match(FR); return x ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{x[1]}<Fr a={x[2]} b={x[3]} /></span> : m ? <Fr key={i} a={m[1]} b={m[2]} /> : s.startsWith('<') ? <u key={i}>{s.slice(1, -1)}</u> : <span key={i}>{s}</span>; })}</>; }
 const PALS = ['siwoo', 'seoyeon', 'doyun', 'yuna', 'junho', 'harin'];
 export const iconOf = (k: string) => (k in NAME && !PALS.includes(k) ? k : 'heart');
 const good = (d: Delta) => (d.k === 'stress' ? d.v < 0 : d.v > 0);

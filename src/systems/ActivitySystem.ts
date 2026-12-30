@@ -22,8 +22,20 @@ export function chance(g: Game, a: Activity): number {
   const v = c.base + c.skill * skill + c.proficiency * (proficiency(g, a) - 1) - c.hard * (difficulty(a) - 1) - (g.energy < 30 ? c.veryTired : g.energy < 50 ? c.tired : 0) - (g.stress >= 80 ? c.veryStressed : g.stress >= 60 ? c.stressed : 0);
   return Math.max(c.min, Math.min(c.max, v));
 }
-/** A new week: five days, five questions. Rest is one scene with nothing to pass or fail. */
-export const weekDays = (cat: string) => (cat === 'rest' ? 'r' : 'q'.repeat(BAL.week.questions));
+/** Work and exercise ask no questions: how a day goes depends on the player. */
+export const simulated = (a: Activity) => !!a.stats;
+/** The chance that one day goes well: the abilities the work needs, the weeks already spent on it, how hard it is, and how tired the player is. */
+export function dayChance(g: Game, a: Activity, e = g.energy, s = g.stress): number {
+  const J = BAL.sim, T = prof(g).contest, ks = a.stats ?? [], val = (k: string) => Math.min(1, (g.ac as Record<string, number>)[k] !== undefined ? (g.ac as Record<string, number>)[k] / T.ac : (g.life as Record<string, number>)[k] / T.life);
+  const skill = ks.length ? ks.reduce((t, k) => t + val(k), 0) / ks.length : 0, weeks = (g.exp[tagOf(a)] ?? 0) / prof(g).career.exp, exp = 1 - Math.exp(-weeks / J.expHalf);
+  const v = J.base + J.skill * skill + J.exp * exp - J.hard * (difficulty(a) - 1) - (e < 30 ? J.veryTired : e < 50 ? J.tired : 0) - (s >= 80 ? J.veryStressed : s >= 60 ? J.stressed : 0);
+  return Math.max(J.min, Math.min(J.max, v));
+}
+export const chanceWord = (p: number) => (p >= 0.8 ? '아주 익숙해요' : p >= 0.62 ? '잘할 수 있어요' : p >= 0.45 ? '해 볼 만해요' : '아직 서툴러요');
+/** A new week: five days. Rest is one scene with nothing to pass or fail. */
+export const weekDays = (a: Activity) => (a.cat === 'rest' ? 'r' : simulated(a) ? 'wwwww' : 'q'.repeat(BAL.week.questions));
+/** The same activity over and over teaches a little less each time, but never less than half. */
+export const fade = (g: Game, a: Activity) => Math.max(BAL.fade.min, 1 - BAL.fade.step * Math.max(0, (g.exp[tagOf(a)] ?? 0) / prof(g).career.exp - BAL.fade.from));
 export const isLegacy = (days: string) => days.length === 7;
 /** The version 3 layout, kept for old saves. */
 export function legacyDays(cat: string, q: number): string {
@@ -38,7 +50,7 @@ export function weekCost(g: Game, id: string): { cost: [number, number]; cloth: 
 }
 /** Exactly five different questions for the week. Units that suit the activity come first; when those are used up, the whole subject. */
 export function questionsFor(g: Game, id: string): string[] {
-  const a = act(id), n = BAL.week.questions; if (a.cat === 'rest') return [];
+  const a = act(id), n = BAL.week.questions; if (a.cat === 'rest' || simulated(a)) return [];
   const subs: Subj[] = a.subj.length ? a.subj : weakest(g, 3), out: string[] = [];
   for (let i = 0; i < n; i++) {
     const s = subs[(i + (a.cat === 'study' ? 0 : g.m + g.w)) % subs.length], near = a.topics?.filter((x) => x.startsWith(s + ':')).map((x) => x.split(':')[1]);
@@ -49,7 +61,8 @@ export function questionsFor(g: Game, id: string): string[] {
 /** Applies a finished week once. `worth` is each answer's value (0 when wrong). */
 export function resolve(g: Game, w: number, id: string, ans: QAns[], worth: number[], forced: boolean, days = '', res: number[] = [], day?: { from: [number, number]; who?: string; cloth?: number }): Result {
   const a = act(id), d: Delta[] = [], notes: string[] = [], push = (k: string, v: number) => { const x = add(g, k, v); if (x) d.push(x); };
-  const n = ans.length, ok = ans.filter((x) => x.ok).length, grade = n ? gradeOf(ok, n) : null, free = !canPay(g, a), mul = conditionMul(g), P = prof(g), sp = P.ac, lf = P.life, worked = a.cat === 'rest' ? 5 : day ? [...days].filter((x) => x === 'q').length : 5, most = worked >= 3;
+  const sim = days.includes('w'), n = sim ? [...days].filter((x) => x === 'w').length : ans.length, ok = sim ? res.filter((x, i) => days[i] === 'w' && x === 1).length : ans.filter((x) => x.ok).length, grade = n ? gradeOf(ok, n) : null, free = !canPay(g, a), mul = conditionMul(g), P = prof(g), sp = P.ac, lf = P.life, worked = a.cat === 'rest' ? 5 : day ? [...days].filter((x) => x === 'q' || x === 'w').length : 5, most = worked >= 3;
+  const thin = a.cat === 'rest' ? 1 : fade(g, a);
   // A version 3 week keeps its own table; a new week is paid by how many of the five were right.
   const old = isLegacy(days), W = BAL.week, L = BAL.legacy, pr = old ? [...days].map((x, i) => (x === 'p' ? res[i] : -1)).filter((x) => x >= 0) : [], yld = pr.length ? L.attempts.yield[0] + L.attempts.yield[1] * (pr.reduce((x, y) => x + y, 0) / pr.length) : 1, lv0 = proficiency(g, a);
   if (a.cat === 'study') {
@@ -59,22 +72,25 @@ export function resolve(g: Game, w: number, id: string, ans: QAns[], worth: numb
     else { const by: Record<string, number> = {}; ans.forEach((x, i) => { if (x.ok) { const s = QMAP.get(x.id)!.s; by[s] = (by[s] ?? 0) + (old ? 5 : W.studyGain[1] * 0.9) * worth[i] * sp; } }); for (const [s, v] of Object.entries(by)) push(s, Math.max(1, v)); }
     if (avg < 1 && ok) notes.push('이미 맞혔던 문제는 능력치가 조금만 올라요.');
   } else { const by: Record<string, number> = {}; ans.forEach((x, i) => { if (x.ok) { const s = QMAP.get(x.id)!.s; by[s] = (by[s] ?? 0) + (old ? BAL.perCorrect : W.side) * worth[i] * sp; } }); for (const [s, v] of Object.entries(by)) push(s, Math.max(1, v)); }
-  const lm = (a.cat === 'rest' ? 1 : (old ? (a.cat === 'study' ? L.studyLife[grade!] : L.workLife[grade!]) : a.cat === 'study' ? W.studyLife[ok] : W.life[ok]) * mul * yld) * (a.cat === 'rest' ? 1 : lf);
+  const lm = (a.cat === 'rest' ? 1 : (old ? (a.cat === 'study' ? L.studyLife[grade!] : L.workLife[grade!]) : a.cat === 'study' ? W.studyLife[ok] : W.life[ok]) * mul * yld) * (a.cat === 'rest' ? 1 : lf * thin);
   if (!worked) notes.push('이번 주는 쉬면서 몸을 돌봤어요.');
   else if (free && a.cat === 'study') notes.push('돈을 쓰지 않는 자율 학습으로 진행했어요.');
   else for (const [k, v] of Object.entries(a.life)) push(k, v! * lm);
   if (most) for (const [k, v] of Object.entries((old ? (L.minus as Record<string, Partial<Record<string, number>>>)[a.id] : a.minus) ?? {})) push(k, v!);
   if (mul < 1 && a.cat !== 'rest') notes.push('지친 상태라 생활 능력이 덜 올랐어요.');
+  if (thin < 0.9 && !!worked) notes.push('손에 익은 활동이라 생활 능력은 조금 덜 올랐어요.');
   if (grade === 'great') push('conf', BAL.confFromGreat * lf);
   if (!day) { push('energy', a.energy); push('stress', a.stress); }
   const pay = a.cat === 'work' ? (day ? wage(a, ok, worked) : a.money * L.workPay[grade!] * yld) : (a.money * worked) / 5;
   if (!free) { const x = book(g, a.cat === 'work' ? 'wage' : a.cat, Math.round(pay)); if (x) d.push(x); }
+  if (sim && a.cat === 'work' && worked) { const base = wage(a, 0, worked), more = wage(a, ok, worked) - base; notes.push(`기본 급여 ${base}G${more ? `에 잘한 날 ${ok}일의 보너스 ${more}G를 더 받았어요.` : '를 받았어요.'}`); }
   const sc = streakCat(a);
   g.streak = sc === g.streak.cat ? { cat: sc, n: g.streak.n + 1 } : { cat: sc, n: 1 };
   const pen = streakPen(sc, g.streak.n);
   if (pen) { if (!day) for (const [k, v] of Object.entries(pen)) push(k, v); notes.push(`비슷한 일정이 ${g.streak.n}주째 이어졌어요.`); }
   if (day?.cloth) notes.push('계절에 맞지 않는 옷 때문에 조금 더 지쳤어요.');
   if (most) for (const t of a.tags) g.exp[t] = (g.exp[t] ?? 0) + 1;
+  // Promises of this kind were made before version 7. One that is still open can be kept.
   if (g.promise && !g.promise.done && g.promise.act === id && most) {
     g.promise.done = true; push(g.promise.npc, BAL.aff.promise * P.rel); notes.push(`${josa(npc(g.promise.npc).name, '와과')} 한 약속을 지켰어요!`);
   }

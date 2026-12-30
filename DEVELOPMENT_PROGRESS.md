@@ -1,6 +1,15 @@
 # Development progress
 
-Version 2.2 alpha, 29 December 2026: final checks and the GitHub Pages package. Before it, 2.1: automatic saving, a hands-on first lesson, encounter badges and the story of script v3.
+Version 2.3 alpha, 30 December 2026: curriculum, work and careers. Before it, 2.2: final checks and the GitHub Pages package; 2.1: automatic saving, a hands-on first lesson, encounter badges and the story of script v3.
+
+## What 2.3 changed
+
+- **Subjects.** 음악 and 미술 are lessons with their own questions; 그림 연습 and 악기 연습 stay under 자기계발. 과학 탐구 is new. The bank has 781 questions in textbook order.
+- **Work and exercise.** No questions. Five numbers are drawn on Monday and saved; each is compared with the day's chance (`dayChance` in `ActivitySystem.ts`). Exercise shows a short optional mission while the days pass.
+- **Careers.** Four stages, an activity matrix for all 40 careers (`content/careers.txt`), an uncapped score in five weighted parts (`CareerSystem.ts`), and a choice at graduation. Six endings for those still looking.
+- **Friends.** Invitation, appointment and chance meeting are separate states (`MeetingSystem.ts`, `content/dates.txt`). Each friend has four possible futures, drawn once on the last day and saved.
+- **Small things.** NEW marks that clear when seen, and a question after buying clothes.
+- **Saves.** Version 7. Older games gain the two subjects, finish a week already begun by its old rules, and are asked for experience only in proportion to the time left.
 
 ## What 2.2 changed
 
@@ -121,8 +130,8 @@ Speed, pause, skip and reload only change animation.
 
 ## Left to do
 
-1. Someone opens each CareerNet link once (`docs/CAREERNET_LINKS.md`) and fills in the ten list links.
-1. A teacher reviews all 594 questions.
+1. Someone opens each CareerNet link once (`docs/CAREERNET_LINKS.md`) and fills in the seven list links.
+1. A teacher reviews all 781 questions.
 2. Children play it; watch reading speed and how long a month takes.
 3. Someone listens to the music and effects.
 4. Try real devices: Chromebooks, tablets, iPhone Safari, Firefox.

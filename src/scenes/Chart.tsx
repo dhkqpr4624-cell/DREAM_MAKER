@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Game } from '../types/index.ts';
 import { LIFE, NAME, SUBJ } from '../systems/data.ts';
 import { Btn } from '../components/ui.tsx';
-const C = ['#d8604e', '#3f80c0', '#d89a28', '#4a9868', '#8a60c0', '#8a6a4a'];
+const C = ['#d8604e', '#3f80c0', '#d89a28', '#4a9868', '#8a60c0', '#8a6a4a', '#c06a9a', '#6a8a3a'];
 export function Chart({ g, w = 1500, h = 480 }: { g: Game; w?: number; h?: number }) {
   const [life, set] = useState(false), ks = (life ? LIFE : SUBJ) as string[], v = (i: number, k: string) => (life ? (g.log[i].life as Record<string, number>)[k] : (g.log[i].ac as Record<string, number>)[k]), n = g.log.length, max = Math.max(50, ...g.log.map((_, i) => Math.max(...ks.map((k) => v(i, k))))), T = 24, B = h - 48, X = (i: number) => 80 + (i / Math.max(1, g.cfg.months - 1)) * (w - 260), Y = (a: number) => B - (a / max) * (B - T);
   const ends = ks.map((k, i) => ({ k, i, y: Y(v(n - 1, k)) })).sort((a, b) => a.y - b.y); ends.forEach((e, i) => { if (i && e.y < ends[i - 1].y + 30) e.y = ends[i - 1].y + 30; });

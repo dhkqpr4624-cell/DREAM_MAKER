@@ -267,5 +267,12 @@
    "F01"
   ],
   "scheme": "Default"
+ },
+ "peteacher": {
+  "fit": [
+   "M16",
+   "F16"
+  ],
+  "scheme": "Default"
  }
 }

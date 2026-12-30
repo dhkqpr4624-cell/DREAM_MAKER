@@ -1,4 +1,4 @@
-export type Subj = 'korean' | 'math' | 'social' | 'science' | 'english' | 'practical';
+export type Subj = 'korean' | 'math' | 'social' | 'science' | 'english' | 'practical' | 'music' | 'art';
 export type Life = 'body' | 'focus' | 'social2' | 'create' | 'duty' | 'conf';
 export type Cond = 'energy' | 'stress' | 'money';
 export type Cat = 'study' | 'work' | 'self' | 'rest';
@@ -9,7 +9,7 @@ export interface Activity {
   id: string; name: string; cat: Cat; desc: string; scene: string; pose: string; subj: Subj[]; q: number;
   energy: number; stress: number; money: number; life: Partial<Record<Life, number>>; /** The small weekly cost to one other skill. Applied once a week, whatever the answers. */ minus?: Partial<Record<Life, number>>;
   /** Units (subject:unit) whose questions suit this activity. */ topics?: string[];
-  /** Any one of these conditions opens it (all of the words inside one must hold). None: open from the start. */ unlock?: string[]; /** The version 4 rule, used only to read old saves. */ old?: Record<string, number> | null; /** Done outdoors, so clothes matter fully. */ out?: boolean; tags: string[]; friend?: boolean;
+  /** Any one of these conditions opens it (all of the words inside one must hold). None: open from the start. */ unlock?: string[]; /** The version 4 rule, used only to read old saves. */ old?: Record<string, number> | null; /** Done outdoors, so clothes matter fully. */ out?: boolean; tags: string[]; friend?: boolean; /** Work and exercise: what the daily result depends on. Nobody is asked a question. */ stats?: string[];
 }
 export type QType = 'choice' | 'short' | 'number' | 'order' | 'match';
 export interface Question {
@@ -22,7 +22,7 @@ export interface Look {
 }
 export interface Career {
   id: string; name: string; desc: string; scene: string; cos: string; ac: Partial<Record<Subj | 'all' | 'best', number>>;
-  life: Partial<Record<Life, number>>; exp?: [string, number]; story: string; line: string; tier: number;
+  life: Partial<Record<Life, number>>; /** Weeks of experience for a three-year game: [tag, weeks]. */ acts: [string, number][]; /** Contests to take part in: [contest, times]. */ feat?: [string, number]; /** How the parts of the suitability score are weighed. */ type: 'study' | 'craft' | 'art' | 'body' | 'people'; story: string; line: string; tier: number;
 }
 export interface Item {
   id: string; name: string; kind: 'food' | 'meal' | 'cloth' | 'furni' | 'gift' | 'trophy'; price: number; desc: string;
@@ -33,6 +33,8 @@ export interface Choice { t: string; fx: string; on?: string; s: SItem[] }
 export type SItem =
   | { l: [string, Expr, string] } | { c: Choice[] }
   | { q: [Subj | 'all', number]; ok: SItem[]; ng: SItem[] } | { fx: string } | { bg: string } | { if: string; s: SItem[]; e: SItem[] };
+/** An invitation from a friend, or a meeting both have agreed to. Only the player's own answer turns the first into the second. */
+export interface Meet { npc: NpcId; loc: string; due: number }
 /** Where an encounter happens. The screen keeps that place, the camera and everyone in it. */
 export interface Here { act?: string; i?: number; loc?: string; who: string }
 export interface Rank { n: string; id?: string; s: number; me?: boolean }
@@ -47,17 +49,17 @@ export interface Result {
   act: string; label: string; grade: Grade | null; ok: number; n: number; d: Delta[]; notes: string[]; forced?: boolean; free?: boolean; w: number; days: string; res: number[]; meal?: { id: string; energy: number; stress: number }; tag?: string; lv?: [number, number];
 }
 export type Step =
-  /** One week. `days` is 'qqqqq' (Monday to Friday, one question a day) or 'r' (a week of rest). Version 3 saves may still hold a seven-letter week with p for practice. `res` holds what is already decided (1 success, 0 failure). */
+  /** One week. `days` is 'qqqqq' (Monday to Friday, one question a day), 'wwwww' (work or exercise: each day is decided by `roll` and the player's strength) or 'r' (a week of rest). Version 3 saves may still hold a seven-letter week with p for practice. `res` holds what is already decided (1 success, 0 failure). */
   | { k: 'act'; w: number; act: string; forced: boolean; days: string; res: number[]; qs: string[]; ans: QAns[]; ask: boolean; fb: boolean;
-      /** Version 5: energy and stress are spent day by day. `cost` is the whole week, `from` the values on Monday. */ cost?: [number, number]; from?: [number, number]; cloth?: number; /** The friend who is really there this week, and the day on which something may happen. */ who?: string; day?: number }
+      /** Version 5: energy and stress are spent day by day. `cost` is the whole week, `from` the values on Monday. */ cost?: [number, number]; from?: [number, number]; cloth?: number; /** The friend who is really there this week, and the day on which something may happen. */ who?: string; day?: number; /** Five numbers drawn on Monday. They are saved, so a reload never draws again. */ roll?: number[]; mission?: string }
   | { k: 'quiz'; ctx: QCtx; qs: string[]; i: number; ans: QAns[]; fb: boolean; title: string; w?: number; subj?: Subj; rest?: SItem[]; scene?: string; forced?: boolean; act?: string; ok?: SItem[]; ng?: SItem[]; here?: Here; contest?: string }
   | { k: 'result'; r: Result }
-  | { k: 'scene'; id: string; todo: SItem[]; bg: string; fx: Delta[]; log?: number; here?: Here }
+  | { k: 'scene'; id: string; todo: SItem[]; bg: string; fx: Delta[]; log?: number; here?: Here; /** A meeting is put together from parts, so its lines are kept here. */ src?: SItem[]; name?: string }
   /** A new friend has just been registered. */ | { k: 'friend'; who: string; here?: Here; bg: string }
   | { k: 'examAsk' } | { k: 'examResult'; ok: number; n: number; per: Record<string, [number, number]>; d: Delta[]; rank: string }
   | { k: 'board' } | { k: 'contestIntro'; id: string } | { k: 'contestResult'; id: string; ok: number; n: number; d: Delta[]; ability: number; score: number; rank: number; prize: string; table: Rank[]; friend?: string }
   /** The body gave out; then the morning after going back to the day before. */ | { k: 'over'; why: 'energy' | 'stress'; act: string } | { k: 'recover' } | { k: 'weather'; kind: 'hot' | 'cold'; lv: number; act: string }
-  | { k: 'ending'; career: string } | { k: 'epilogue'; list: string[]; i: number } | { k: 'report' };
+  | { k: 'future'; list: string[]; near: string[] } | { k: 'ending'; career: string } | { k: 'epilogue'; list: string[]; i: number } | { k: 'report' };
 export interface QRec { n: number; ok: number; first: boolean; last: boolean; t: number; v?: unknown }
 export interface Config {
   months: 12 | 24 | 36; sem: 'all' | '1' | '2'; off: string[]; qStudy: number; qWork: number; qExam: number; target: number; speed: number; teacherOnly: boolean; /** First calendar month: 3 (school year). Saves made before version 5 began in January. */ begin: number; /** Whether confession stories may appear. */ romance: boolean;
@@ -77,4 +79,5 @@ export interface Game {
   open: string[]; news: string[]; meal: string; /** Things that may happen only once: 'meal:<month>', 'fee:<month>', 'board:<month>' … */ tx: Record<string, number>; ledger: { m: number; w: number; k: string; v: number }[];
   contest: string; contests: { m: number; id: string; rank: number; score: number }[]; chats: Record<string, number>; tut: { done: string[]; off: boolean; /** The explanation under way and its step, so that a reload continues there. */ at?: { id: string; i: number } }; /** The game as it was on the morning of the current day, as text. */ check: string; overs: number; trip: { loc: string; d: Delta[]; eat?: string; /** The time-passing scene has not been shown yet. */ show?: boolean } | null;
   /** Version 6 */ /** The four weeks being tried out in the planner. The plan itself is `slots`. */ draft: (string | null)[] | null; diary: { m: number; id: string; a: string }[];
+  /** Version 7 */ /** What has been looked at, by key. */ read: string[]; invite: Meet | null; date: Meet | null; /** How often the player has met each friend by appointment. */ dates: Record<string, number>; /** What became of the friends in this game: decided once. */ jobs: Record<string, string>; /** The month in which an older save was converted: only the time left counts for experience. */ from7?: number;
 }

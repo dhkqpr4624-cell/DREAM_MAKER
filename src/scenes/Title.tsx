@@ -24,7 +24,7 @@ export function Title() {
     <div className="abs panel col" style={{ left: 714, width: 492, top: 432, gap: 15, padding: '8px 12px 12px' }}>
       <Btn cls="go t48" disabled={!last} onClick={() => resume(last)}>이어하기</Btn><Btn cls="t36" onClick={() => go('slots')}>새 게임</Btn><Btn cls="t36" onClick={() => go('load')}>저장 슬롯</Btn><Btn cls="t36" onClick={() => go('collection')}>엔딩 앨범 {n}/{CAREERS.length}</Btn>
       <div className="row"><Btn cls="grow" onClick={() => go('settings')}>환경 설정</Btn><Btn cls="grow" onClick={() => go('teacher')}>선생님 설정</Btn></div></div>
-    <button className="abs" style={{ right: 24, bottom: 12, color: '#fff6e4' }} onClick={() => go('credits')}>만든 정보</button><div className="abs" style={{ left: 24, bottom: 12, color: '#fff6e4' }}>알파 2.2</div></div>;
+    <button className="abs" style={{ right: 24, bottom: 12, color: '#fff6e4' }} onClick={() => go('credits')}>만든 정보</button><div className="abs" style={{ left: 24, bottom: 12, color: '#fff6e4' }}>알파 2.3</div></div>;
 }
 export function Slots({ mode }: { mode: 'new' | 'load' }) {
   const { go, resume, remove, put, say, g: cur } = useGame(), [ask, setAsk] = useState(0), [, tick] = useState(0);

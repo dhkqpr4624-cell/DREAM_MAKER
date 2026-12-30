@@ -1,7 +1,7 @@
 // node scripts/balance-report.mjs : turns production/qa/sim.json into BALANCE_REPORT.md
 import fs from 'node:fs'; const d = JSON.parse(fs.readFileSync('production/qa/sim.json')), D = JSON.parse(fs.readFileSync('src/data/durations.json')), pc = (x) => `${Math.round(x * 100)}%`, M = [12, 24, 36];
 const miss = (m, a) => d.careers.filter((c) => c.months === m && !c.hit[a]).map((c) => c.name).join(', ') || 'none';
-fs.writeFileSync('BALANCE_REPORT.md', `# Balance report, version 2.2 alpha
+fs.writeFileSync('BALANCE_REPORT.md', `# Balance report, version 2.3 alpha
 
 Made by \`npm run sim\` and \`node scripts/balance-report.mjs\`. An automatic player plays whole games through the same
 rules as the real game: it chooses meals by its purse, buys season clothes when it can, goes out twice a month and enters a contest
@@ -24,7 +24,7 @@ ${M.map((m) => `## ${m} months
 |---|---|---|---|---|---|---|---|---|
 ${d.plans.filter((p) => p.months === m).map((p) => `| ${p.name} | ${pc(p.acc)} | ${p.career} | ${p.money}G | ${p.low}G | ${p.support} | ${p.over} | ${p.ranks.join(' ') || '–'} | ${p.answered} |`).join('\n')}
 
-Careers aimed for on purpose and not reached (of 39), with 30% right: ${miss(m, '0.3')}. With 60%: ${miss(m, '0.6')}. With 90%: ${miss(m, '0.9')}.
+Careers aimed for on purpose and not reached (of 40), with 30% right: ${miss(m, '0.3')}. With 60%: ${miss(m, '0.6')}. With 90%: ${miss(m, '0.9')}.
 `).join('\n')}
 ## What this shows
 
@@ -33,6 +33,7 @@ Careers aimed for on purpose and not reached (of 39), with 30% right: ${miss(m, 
   school subjects. Nobody was ever stuck: the starter jobs, self-study, rest at home and the family table are always there.
 - **Condition.** Plans that never rest (공부만, 아르바이트만) are stopped again and again; plans that rest when tired are not stopped at all.
 - **Contests.** The first contest of a game was never won: fourth place at best, even with 90% right. First places come later, and mostly to those who answer well *and* practised.
-- **Careers.** With 60% or 90% right every career can be reached in every length. With 30% the 18 that rest on schooling cannot: they ask for half the answers in their subjects to be right.
+- **Work and exercise** ask no questions. Each day goes well with a chance made of the needed abilities, the weeks already spent on that very job, its difficulty, energy and stress.
+- **Careers.** Somebody who aims for a career reaches it in every length with 60% or 90% right. With 30% those that rest on schooling cannot be reached: they ask for half the answers in their subjects to be right. Plans that do a little of everything end with 회사원 or with nothing ready, not with a long list. At the end the player chooses; the automatic player takes the wish, or else the most suitable.
 `);
 console.log('BALANCE_REPORT.md written');

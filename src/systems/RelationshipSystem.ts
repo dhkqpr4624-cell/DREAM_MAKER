@@ -92,7 +92,3 @@ export function gift(g: Game, who: NpcId, id: string): { d: Delta | null; love: 
   const love = item(id).tag === who;
   return { d: add(g, who, (love ? BAL.aff.giftLove : BAL.aff.gift) * prof(g).rel), love };
 }
-export const PROMISE: Record<NpcId, string[]> = {
-  siwoo: ['st_math', 'sf_make'], seoyeon: ['sf_read', 'st_korean'], doyun: ['st_science', 'sf_eco'],
-  yuna: ['sf_debate', 'sf_volunteer'], junho: ['st_english', 'sf_sport'], harin: ['sf_cook', 'st_practical'],
-};

@@ -108,13 +108,13 @@
    "id": "art",
    "name": "예술제",
    "subj": [
-    "practical",
-    "korean"
+    "art",
+    "practical"
    ],
    "stats": [
     "create",
     "conf",
-    "practical"
+    "art"
    ],
    "fee": 10,
    "energy": -6,
@@ -214,13 +214,12 @@
    "id": "music",
    "name": "음악 경연",
    "subj": [
-    "practical",
-    "korean"
+    "music"
    ],
    "stats": [
     "create",
     "conf",
-    "focus"
+    "music"
    ],
    "fee": 10,
    "energy": -6,

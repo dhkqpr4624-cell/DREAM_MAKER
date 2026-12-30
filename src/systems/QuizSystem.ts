@@ -18,7 +18,8 @@ export const answerText = (q: Question): string =>
   q.t === 'choice' ? q.c![q.a[0] as number] : q.t === 'order' ? q.a.map((i) => q.c![i as number]).join(' → ')
     : q.t === 'match' ? q.c!.map((l, i) => `${l} – ${q.r![q.a[i] as number]}`).join(', ') : String(q.a[0]);
 export const responseText = (q: Question, v: unknown): string =>
-  v == null || v === '' ? '(답 없음)' : q.t === 'choice' ? q.c![v as number] : q.t === 'order' ? (v as number[]).map((i) => q.c![i]).join(' → ')
+  // A question may have been rewritten since it was answered, so an answer of another shape is only said to be an old one.
+  v == null || v === '' ? '(답 없음)' : q.t === 'choice' ? (typeof v === 'number' ? q.c![v] : undefined) ?? '(예전 문제의 답)' : (q.t === 'order' || q.t === 'match') && !Array.isArray(v) ? '(예전 문제의 답)' : q.t === 'order' ? (v as number[]).map((i) => q.c![i] ?? '?').join(' → ')
     : q.t === 'match' ? q.c!.map((l, i) => `${l} – ${q.r![(v as number[])[i]] ?? '?'}`).join(', ') : String(v);
 
 export function pool(g: Pick<Game, 'cfg'>, s: Subj): Question[] {

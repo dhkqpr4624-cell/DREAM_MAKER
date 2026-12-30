@@ -142,6 +142,51 @@
   "old": null
  },
  {
+  "id": "st_music",
+  "name": "음악 공부",
+  "cat": "study",
+  "desc": "악보와 장단, 여러 나라의 음악을 배운다.",
+  "scene": "musicroom",
+  "pose": "music",
+  "subj": [
+   "music"
+  ],
+  "q": 5,
+  "energy": -12,
+  "stress": 6,
+  "money": -20,
+  "life": {
+   "create": 3,
+   "conf": 1
+  },
+  "tags": [
+   "study",
+   "study_music"
+  ]
+ },
+ {
+  "id": "st_art",
+  "name": "미술 공부",
+  "cat": "study",
+  "desc": "조형 원리와 표현 방법, 작품 감상을 배운다.",
+  "scene": "artroom",
+  "pose": "painting",
+  "subj": [
+   "art"
+  ],
+  "q": 5,
+  "energy": -12,
+  "stress": 6,
+  "money": -20,
+  "life": {
+   "create": 4
+  },
+  "tags": [
+   "study",
+   "study_art"
+  ]
+ },
+ {
   "id": "st_free",
   "name": "자율 학습",
   "cat": "study",
@@ -169,11 +214,8 @@
   "desc": "한태식 사장님의 카페에서 손님을 맞이한다.",
   "scene": "cafe",
   "pose": "serving",
-  "subj": [
-   "math",
-   "practical"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -20,
   "stress": 8,
   "money": 90,
@@ -188,18 +230,15 @@
   "minus": {
    "focus": -1
   },
-  "topics": [
-   "math:1-1",
-   "math:1-3",
-   "math:2-4",
-   "practical:1-2",
-   "practical:1-3",
-   "practical:2-2"
-  ],
   "old": {},
   "unlock": [
    "visit_cafe>=1",
    "social2>=50"
+  ],
+  "stats": [
+   "social2",
+   "duty",
+   "practical"
   ]
  },
  {
@@ -209,11 +248,8 @@
   "desc": "책을 정리하고 이용자를 안내한다.",
   "scene": "libwork",
   "pose": "carrying",
-  "subj": [
-   "korean",
-   "social"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -12,
   "stress": 5,
   "money": 80,
@@ -228,16 +264,12 @@
   "minus": {
    "body": -1
   },
-  "topics": [
-   "korean:1-2",
-   "korean:1-4",
-   "korean:2-1",
-   "korean:2-6",
-   "social:2-1",
-   "social:2-2",
-   "social:2-3"
-  ],
-  "old": {}
+  "old": {},
+  "stats": [
+   "focus",
+   "duty",
+   "korean"
+  ]
  },
  {
   "id": "wk_flower",
@@ -246,11 +278,8 @@
   "desc": "꽃을 돌보고 꽃다발을 만든다.",
   "scene": "flower",
   "pose": "watering",
-  "subj": [
-   "science",
-   "practical"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -15,
   "stress": -5,
   "money": 80,
@@ -265,15 +294,13 @@
   "minus": {
    "focus": -1
   },
-  "topics": [
-   "science:1-3",
-   "science:2-2",
-   "science:2-4",
-   "practical:1-5",
-   "practical:2-1"
-  ],
   "old": {},
-  "out": true
+  "out": true,
+  "stats": [
+   "create",
+   "duty",
+   "science"
+  ]
  },
  {
   "id": "wk_mart",
@@ -282,11 +309,8 @@
   "desc": "물건을 진열하고 계산을 돕는다.",
   "scene": "mart",
   "pose": "carrying",
-  "subj": [
-   "math",
-   "social"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -25,
   "stress": 12,
   "money": 100,
@@ -302,21 +326,17 @@
   "minus": {
    "create": -1
   },
-  "topics": [
-   "math:1-1",
-   "math:2-1",
-   "math:2-4",
-   "math:2-6",
-   "social:1-1",
-   "social:1-2",
-   "social:1-3"
-  ],
   "old": {
    "duty": 40
   },
   "unlock": [
    "duty>=45",
    "work>=4"
+  ],
+  "stats": [
+   "duty",
+   "social2",
+   "math"
   ]
  },
  {
@@ -326,11 +346,8 @@
   "desc": "서은주 사장님과 빵을 굽는다.",
   "scene": "bakery",
   "pose": "cooking",
-  "subj": [
-   "practical",
-   "math"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -22,
   "stress": 10,
   "money": 115,
@@ -345,13 +362,6 @@
   "minus": {
    "focus": -1
   },
-  "topics": [
-   "practical:1-2",
-   "practical:1-3",
-   "math:1-5",
-   "math:2-2",
-   "math:2-4"
-  ],
   "old": {
    "practical": 60,
    "math": 40
@@ -359,6 +369,11 @@
   "unlock": [
    "visit_bakery>=1 practical>=40",
    "practical>=80"
+  ],
+  "stats": [
+   "create",
+   "practical",
+   "duty"
   ]
  },
  {
@@ -368,11 +383,8 @@
   "desc": "보호소의 동물들을 돌본다.",
   "scene": "shelter",
   "pose": "cleaning",
-  "subj": [
-   "science",
-   "practical"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -20,
   "stress": -8,
   "money": 110,
@@ -387,13 +399,6 @@
   "minus": {
    "focus": -1
   },
-  "topics": [
-   "science:1-4",
-   "science:2-2",
-   "science:2-4",
-   "practical:1-1",
-   "practical:1-5"
-  ],
   "old": {
    "science": 60,
    "duty": 50
@@ -401,6 +406,11 @@
   "unlock": [
    "self_volunteer>=2 science>=40",
    "science>=90 duty>=45"
+  ],
+  "stats": [
+   "duty",
+   "body",
+   "science"
   ]
  },
  {
@@ -410,11 +420,8 @@
   "desc": "관람객에게 유물을 소개한다.",
   "scene": "museum",
   "pose": "talking",
-  "subj": [
-   "social",
-   "korean"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -18,
   "stress": 5,
   "money": 130,
@@ -429,14 +436,6 @@
   "minus": {
    "body": -1
   },
-  "topics": [
-   "social:2-1",
-   "social:2-2",
-   "social:2-3",
-   "korean:1-2",
-   "korean:1-3",
-   "korean:2-4"
-  ],
   "old": {
    "social": 100,
    "korean": 60
@@ -444,6 +443,11 @@
   "unlock": [
    "visit_museum>=1 social>=70",
    "social>=130"
+  ],
+  "stats": [
+   "social2",
+   "social",
+   "duty"
   ]
  },
  {
@@ -453,11 +457,8 @@
   "desc": "이재민 선생님의 작품 제작을 돕는다.",
   "scene": "digital",
   "pose": "typing",
-  "subj": [
-   "math",
-   "english"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -18,
   "stress": 10,
   "money": 145,
@@ -472,14 +473,6 @@
   "minus": {
    "body": -1
   },
-  "topics": [
-   "math:1-3",
-   "math:1-6",
-   "math:2-5",
-   "english:1-5",
-   "english:2-2",
-   "english:2-3"
-  ],
   "old": {
    "math": 100,
    "practical": 80
@@ -487,6 +480,11 @@
   "unlock": [
    "self_coding>=2 math>=70",
    "math>=140 practical>=80"
+  ],
+  "stats": [
+   "focus",
+   "math",
+   "practical"
   ]
  },
  {
@@ -496,11 +494,8 @@
   "desc": "체육관에서 땀 흘리며 몸을 단련한다.",
   "scene": "gym",
   "pose": "exercise",
-  "subj": [
-   "science",
-   "practical"
-  ],
-  "q": 5,
+  "subj": [],
+  "q": 0,
   "energy": -15,
   "stress": -8,
   "money": -15,
@@ -515,14 +510,11 @@
   "minus": {
    "create": -2
   },
-  "topics": [
-   "science:1-4",
-   "science:2-3",
-   "practical:1-1",
-   "practical:1-2",
-   "practical:2-3"
-  ],
-  "old": {}
+  "old": {},
+  "stats": [
+   "body",
+   "conf"
+  ]
  },
  {
   "id": "sf_read",
@@ -553,7 +545,7 @@
   "topics": [
    "korean:1-4",
    "korean:2-1",
-   "korean:2-3",
+   "korean:2-5",
    "korean:2-6",
    "social:2-1",
    "social:2-2",
@@ -563,14 +555,13 @@
  },
  {
   "id": "sf_art",
-  "name": "미술",
+  "name": "그림 연습",
   "cat": "self",
-  "desc": "화실에서 그림을 그린다.",
+  "desc": "배운 것을 살려 그림을 그리고 작품을 모은다.",
   "scene": "artroom",
   "pose": "painting",
   "subj": [
-   "practical",
-   "math"
+   "art"
   ],
   "q": 5,
   "energy": -8,
@@ -588,24 +579,22 @@
    "social2": -1
   },
   "topics": [
-   "practical:1-4",
-   "practical:2-1",
-   "math:1-6",
-   "math:2-3",
-   "math:2-5"
+   "art:1-4",
+   "art:1-5",
+   "art:2-2",
+   "art:1-1"
   ],
   "old": {}
  },
  {
   "id": "sf_music",
-  "name": "음악",
+  "name": "악기 연습",
   "cat": "self",
-  "desc": "음악실에서 악기를 연주한다.",
+  "desc": "악기를 꾸준히 연습하고 작은 무대에 선다.",
   "scene": "musicroom",
   "pose": "music",
   "subj": [
-   "korean",
-   "english"
+   "music"
   ],
   "q": 5,
   "energy": -8,
@@ -623,12 +612,10 @@
    "body": -1
   },
   "topics": [
-   "korean:1-6",
-   "korean:2-6",
-   "korean:1-3",
-   "english:1-3",
-   "english:1-6",
-   "english:2-1"
+   "music:1-1",
+   "music:1-2",
+   "music:2-1",
+   "music:2-2"
   ],
   "old": {},
   "unlock": [
@@ -668,7 +655,7 @@
    "social:1-3",
    "korean:1-1",
    "korean:1-5",
-   "korean:2-5"
+   "korean:2-4"
   ],
   "old": {}
  },
@@ -701,7 +688,7 @@
   "topics": [
    "korean:1-5",
    "korean:2-2",
-   "korean:2-5",
+   "korean:2-4",
    "social:1-3",
    "social:1-2"
   ],
@@ -782,7 +769,7 @@
    "practical:2-2",
    "science:1-3",
    "science:2-1",
-   "science:2-3"
+   "science:2-2"
   ],
   "old": {},
   "unlock": [
@@ -818,7 +805,7 @@
   },
   "topics": [
    "science:1-1",
-   "science:2-2",
+   "science:2-3",
    "science:2-4",
    "social:1-1",
    "social:1-2"
@@ -829,6 +816,42 @@
    "science>=30"
   ],
   "out": true
+ },
+ {
+  "id": "sf_science",
+  "name": "과학 탐구",
+  "cat": "self",
+  "desc": "궁금한 것을 정해 직접 실험하고 기록한다.",
+  "scene": "lab",
+  "pose": "experiment",
+  "subj": [
+   "science"
+  ],
+  "q": 5,
+  "energy": -14,
+  "stress": 2,
+  "money": -15,
+  "life": {
+   "focus": 5,
+   "create": 4
+  },
+  "minus": {
+   "social2": -1
+  },
+  "topics": [
+   "science:1-3",
+   "science:2-1",
+   "science:2-2",
+   "science:1-2"
+  ],
+  "unlock": [
+   "visit_sciencehall>=1",
+   "science>=35"
+  ],
+  "tags": [
+   "self",
+   "self_science"
+  ]
  },
  {
   "id": "sf_make",
@@ -898,9 +921,9 @@
   },
   "topics": [
    "english:1-1",
-   "english:2-3",
-   "english:2-4",
-   "english:2-6",
+   "english:2-5",
+   "english:1-4",
+   "english:1-6",
    "social:1-1",
    "social:1-2"
   ],

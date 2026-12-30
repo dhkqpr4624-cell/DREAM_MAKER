@@ -2,7 +2,7 @@
 
 ## CareerNet links
 
-- Six endings open the official job list, not a job page, because no page could be confirmed: 과학 연구원, 교수, 변호사, 바리스타, 자영업자, 미취업. The button says so and names the word to look for.
+- Seven endings open the official job list, not a job page, because no page could be confirmed: 과학 연구원, 체육 교사, 교수, 변호사, 바리스타, 자영업자, 미취업. The button says so and names the word to look for.
 - Eight endings open the closest confirmed job, and the screen says how it differs.
 - The site refused this environment (error 403), so no link was clicked for real. 18 occupations were seen by name on today's page; 39 were seen with the same number on CareerNet's older page. See `docs/CAREERNET_LINKS.md`.
 
@@ -13,19 +13,25 @@
 
 ## Content
 
-- **All questions are provisional.** They were written by an AI for this project, not taken from a textbook, and no teacher has
-  reviewed them. The tests prove each question accepts its stored answer; they cannot prove the answer or level is right.
-- Semester labels for social studies and science may differ from your school's textbook. English and practical arts units are
-  invented groupings. Units can be switched off or replaced in teacher settings.
+- **No teacher has reviewed the questions.** They were written by an AI for this project. Units and their order follow the 5th-grade textbooks that were supplied; the questions themselves are new, not copied. The tests prove each question accepts its stored answer; they cannot prove the answer or level is right.
+- Korean, social studies, science, practical arts, music and art were compared word by word with the text of the supplied books. Mathematics and English were checked by unit only. A few correct facts are not in those books (for example 12해리, 방정환, 거중기, 첨성대, 동의보감, 디버깅, 소비기한). Units marked 보충 are not in them either.
 - Short typed answers accept only the listed spellings. A reasonable answer in other words is marked wrong.
-- Exams, contests and story scenes draw from the same bank, so a long game will repeat some questions. A full 36 months now asks about 800 questions from a bank of 594; repeats give smaller gains.
+- Exams, contests and story scenes draw from the same bank, so a long game will repeat some questions. A full 36 months asks about 600 to 700 questions from a bank of 781; repeats give smaller gains.
 
 ## Not tried
 
 - Real children, a real classroom, or real phones and tablets. Only desktop Chrome and an imitated phone were used.
 - Safari, Firefox and older browsers.
 - Publishing on GitHub Pages. The build was tested under a sub-address like the one Pages uses, and the workflow's commands were run here from a clean copy; the workflow itself has not run on GitHub.
-- Playing time. Not measured with people. The length screen names the number of questions instead (about 270, 550 and 820, from automatic play).
+- Playing time. Not measured with people. The length screen names the number of questions instead (from automatic play).
+
+## New in 2.3
+
+- The suitability score compares paths inside the game. It is not an aptitude test, and the screens say so.
+- Exercise missions are not watched or checked. Doing one or leaving it out gives the same result, on purpose.
+- A meeting by appointment happens once a month. After about six meetings with the same friend the conversations begin again.
+- In a game that was already under way, the weeks of experience a career asks for are reduced to the share of time left. Endings already reached stay as they are.
+- 체육 교사 wears the sports outfit of 운동선수, and music and art lessons use the same rooms as their practice. No new pictures were drawn.
 
 ## New in 2.2
 

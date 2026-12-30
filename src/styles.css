@@ -30,6 +30,8 @@ button.card:hover:not(:disabled) { transform: translateY(-2px); box-shadow: inse
 .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 6px; font-size: .84em; } .fr b { border-top: 3px solid currentColor; font-weight: inherit; padding: 3px 6px 0; } .fr span { padding: 0 6px 3px; }
 .pop { animation: pop .26s ease-out; } @keyframes pop { from { transform: translateY(26px); opacity: 0; } } .fade { animation: fade .3s ease-out; } @keyframes fade { from { opacity: 0; } }
 .float { animation: fl 3s ease-in-out infinite; } @keyframes fl { 50% { transform: translateY(-8px); } } .blink { animation: bl 1.3s ease-in-out infinite; } @keyframes bl { 50% { opacity: .25; } }
+.new { display: inline-block; background: #b2502e; color: #fffaf0; border: 2px solid #fffaf0; border-radius: 9px; padding: 0 7px; font: 700 16px/22px sans-serif; letter-spacing: .5px; box-shadow: 0 2px 4px rgba(40,24,14,.35); }
+.nav .new { position: absolute; right: -14px; top: -6px; }
 .stamp { animation: st .4s ease-out; } @keyframes st { from { transform: scale(2) rotate(-12deg); opacity: 0; } } .delta { animation: dl .4s ease-out backwards; } @keyframes dl { from { transform: translateX(-26px); opacity: 0; } }
 .wipe { position: absolute; inset: 0; background: #2c2426; animation: wp .5s ease-in forwards; pointer-events: none; z-index: 50; } @keyframes wp { to { opacity: 0; visibility: hidden; } }
 .sign { font-family: Batang, serif; background: linear-gradient(#fffaf0, #eddcb6); border: 2px solid #6d5038; border-radius: 8px; padding: 2px 14px 4px; white-space: nowrap; box-shadow: inset 0 0 0 2px #fff8e6, 0 3px 7px rgba(40, 24, 14, .4); }

@@ -421,6 +421,16 @@
     "369"
    ]
   },
+  "peteacher": {
+   "match": "list",
+   "search": "체육교사",
+   "note": "목록에서 ‘교사’나 ‘체육’으로 찾아보세요.",
+   "related": [
+    "406",
+    "392",
+    "336"
+   ]
+  },
   "professor": {
    "match": "list",
    "search": "교수",

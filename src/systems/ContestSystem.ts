@@ -1,6 +1,7 @@
 import type { Game, Rank, Subj } from '../types/index.ts';
 import C from '../data/contests.json';
 import { LIFE, NAME, SUBJ, npc } from './data.ts';
+import { reals } from './YearSystem.ts';
 import { monthOf } from './CalendarSystem.ts';
 import { prof } from './ProgressSystem.ts';
 import { rand } from '../utils/rng.ts';
@@ -9,7 +10,9 @@ export const CONTESTS = C.list as unknown as Contest[];
 export const contest = (id: string) => CONTESTS.find((c) => c.id === id)!;
 export const contestsIn = (g: Game) => CONTESTS.filter((c) => c.months.includes(monthOf(g.m)));
 /** 0 to 1: how prepared the player is, from the abilities on the card. */
-export function ability(g: Game, c: Contest) { const T = prof(g).contest; return c.stats.reduce((t, k) => t + Math.min(1, ((SUBJ as string[]).includes(k) ? (g.ac as Record<string, number>)[k] / T.ac : (g.life as Record<string, number>)[k] / T.life)), 0) / c.stats.length; }
+export function ability(g: Game, c: Contest) { const T = prof(g).contest; const ks = reals(g, c.stats); return ks.reduce((t, k) => t + Math.min(1, ((SUBJ as string[]).includes(k) ? (g.ac as Record<string, number>)[k] / T.ac : (g.life as Record<string, number>)[k] / T.life)), 0) / ks.length; }
+/** The subjects this contest asks about in this year. */
+export const contestSubj = (g: Game, c: Contest) => reals(g, c.subj) as Subj[];
 export const READY = (a: number) => (a >= 0.75 ? '자신 있어요' : a >= 0.5 ? '해 볼 만해요' : '경험 삼아 도전');
 /** Ability counts 65, answers 35. The rivals do not know how the player did. */
 export function judge(g: Game, id: string, right: number) {
@@ -19,4 +22,4 @@ export function judge(g: Game, id: string, right: number) {
   const rank = table.findIndex((r) => r.me) + 1, p = C.prizes.find((x) => rank <= x.rank)!;
   return { c, ability: a, score, table, rank, prize: p };
 }
-export const statNames = (c: Contest) => c.stats.map((k) => NAME[k]); void LIFE;
+export const statNames = (g: Game, c: Contest) => reals(g, c.stats).map((k) => NAME[k]); void LIFE;

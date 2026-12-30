@@ -1,7 +1,7 @@
 // Version 2.3: work and exercise without questions, meetings by agreement, marks for what is new, careers in stages, futures of friends, and older saves.
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Career, Game, NpcId, SItem } from '../../src/types/index.ts';
-import { ACT, BANK, CAREERS, CORE, FRIENDS, ITEMS, LIFE, SUBJ, act, npc, sceneById } from '../../src/systems/data.ts';
+import { ACT, bank, CAREERS, CORE, FRIENDS, ITEMS, LIFE, SUBJ, act, npc, sceneById } from '../../src/systems/data.ts';
 import { CONFIG, PLACES, VERSION, fresh as unread, heal, newGame, news, reduce, wrongIds } from '../../src/systems/Game.ts';
 import { dayChance, fade, simulated } from '../../src/systems/ActivitySystem.ts';
 import { forecast, wage } from '../../src/systems/ScheduleSystem.ts';
@@ -14,6 +14,8 @@ import { DEFAULT_LOOK } from '../../src/art/look.ts';
 import { ICON } from '../../src/art/icons.ts';
 import MISSION from '../../src/data/missions.json';
 import MEET from '../../src/data/meetings.json';
+/** These tests play year 5, the year every older version had. */
+const BANK = bank(5);
 const raw = (c = {}, seed = 7) => { let g = newGame({ name: '봄이', look: DEFAULT_LOOK, bday: 5, wish: '' }, { ...CONFIG, ...c }, seed); while (g.step) g = reduce(g, g.step.k === 'scene' && g.step.todo[0] && 'c' in g.step.todo[0] ? { t: 'choose', i: 0 } : { t: 'next' }); return g; };
 const open = (g: Game) => { g.open = ACT.map((a) => a.id); g.news = []; for (const f of FRIENDS) g.seen[route(f, 1).id] = 1; g.chats = Object.fromEntries(FRIENDS.map((f) => [f, 99])); g.cfg.romance = false; return g; };
 const plan = (g: Game, ids: string[]) => { ids.forEach((id, i) => { g = reduce(g, { t: 'slot', i, id }); }); return reduce(g, { t: 'start' }); };

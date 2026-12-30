@@ -2,10 +2,11 @@ import type { Delta, Game, Life, NpcId, Subj } from '../types/index.ts';
 import { BAL, FRIENDS, LIFE, SUBJ } from './data.ts';
 import { levelE, levelS } from './ConditionSystem.ts';
 import { prof } from './ProgressSystem.ts';
+import { real } from './YearSystem.ts';
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** The one place a stat changes. Returns the change that really happened, so results never show an amount the cap swallowed. */
 export function add(g: Game, k: string, v: number): Delta | null {
-  v = Math.round(v);
+  v = Math.round(v); k = real(g, k);
   if (!v) return null;
   let before = 0, after = 0;
   if ((SUBJ as string[]).includes(k)) {
@@ -48,7 +49,7 @@ export function test(g: Game, when: string | undefined, ctx: Record<string, stri
     if (c.startsWith('!flag:')) return !g.flags.includes(c.slice(6));
     const m = c.match(/^([a-z0-9_]+)(>=|<=|=|>|<)(.+)$/i);
     if (!m) return false;
-    const [, k0, op, raw] = m, k = k0 === 'soc' ? 'social2' : k0;
+    const [, k0, op, raw] = m, k = k0 === 'soc' ? 'social2' : real(g, k0);
     const v: string | number = ctx[k] ?? (g.ac as Record<string, number>)[k] ?? (g.life as Record<string, number>)[k] ?? (g.aff as Record<string, number>)[k]
       ?? ({ friends: g.met.length, energy: g.energy, stress: g.stress, money: g.money, rival: g.rival, fair: g.fair } as Record<string, number>)[k] ?? g.exp[k] ?? 0;
     if (op === '=') return raw.split('|').includes(String(v));

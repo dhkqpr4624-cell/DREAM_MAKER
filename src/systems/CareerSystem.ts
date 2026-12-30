@@ -1,5 +1,6 @@
 import type { Career, Game, Life, Subj } from '../types/index.ts';
-import { ACT, BAL, CAREERS, CORE, NAME, QMAP, SUBJ, act } from './data.ts';
+import { ACT, BAL, CAREERS, NAME, QMAP, act } from './data.ts';
+import { COUNT, core, subjects, wants } from './YearSystem.ts';
 import { prof } from './ProgressSystem.ts';
 import { contest } from './ContestSystem.ts';
 /** One thing a job asks for. `base` is the value every game begins with, so that progress starts at nothing. */
@@ -17,12 +18,13 @@ export function understood(g: Game, subs: Subj[]): number {
 export const weeks = (g: Game, n: number) => Math.max(1, Math.round(n * prof(g).career.exp * (g.from7 === undefined ? 1 : Math.max(0.15, 1 - g.from7 / g.cfg.months))));
 export function needs(g: Game, c: Career): Need[] {
   const f = prof(g).career, out: Need[] = [], A = BAL.start.ac, L = BAL.start.life, r = (v: number) => Math.round(v * f.ac), rl = (v: number) => Math.round(L + (v - L) * f.life), ac = (k: Subj, need: number, label = NAME[k], wide = false) => out.push({ k, label, have: g.ac[k], need: r(need), base: A, part: 'ac', ...(wide ? { wide } : {}) });
-  for (const [k, v] of Object.entries(c.ac)) {
-    if (k === 'all') { const low = [...CORE].sort((a, b) => g.ac[a] - g.ac[b])[0]; ac(low, v!, `여섯 과목 모두 (가장 낮은 ${NAME[low]})`, true); }
-    else if (k === 'best') { const top = [...SUBJ].sort((a, b) => g.ac[b] - g.ac[a])[0]; ac(top, v!, `주력 교과 (${NAME[top]})`); }
+  const asks = wants(g, c), CORE = core(g.grade);
+  for (const [k, v] of Object.entries(asks)) {
+    if (k === 'all') { const low = [...CORE].sort((a, b) => g.ac[a] - g.ac[b])[0]; ac(low, v!, `${COUNT[CORE.length]} 과목 모두 (가장 낮은 ${NAME[low]})`, true); }
+    else if (k === 'best') { const top = [...subjects(g.grade)].sort((a, b) => g.ac[b] - g.ac[a])[0]; ac(top, v!, `주력 교과 (${NAME[top]})`); }
     else ac(k as Subj, v!);
   }
-  if (advanced(c)) out.push({ k: 'journal', label: '필요한 과목의 정답률', have: understood(g, c.ac.all ? CORE : (Object.keys(c.ac) as Subj[])), need: BAL.advanced.right, base: 0, part: 'know' });
+  if (advanced(c)) out.push({ k: 'journal', label: '필요한 과목의 정답률', have: understood(g, asks.all ? CORE : (Object.keys(asks) as Subj[])), need: BAL.advanced.right, base: 0, part: 'know' });
   for (const [k, v] of Object.entries(c.life)) out.push({ k, label: NAME[k], have: g.life[k as Life], need: rl(v!), base: L, part: 'life' });
   for (const [k, v] of c.acts) out.push({ k, label: expName(k), have: g.exp[k] ?? 0, need: weeks(g, v), base: 0, part: 'act' });
   if (c.feat) out.push({ k: 'contest_' + c.feat[0], label: `${contest(c.feat[0]).name} 참가`, have: g.contests.filter((x) => x.id === c.feat![0]).length, need: weeks(g, c.feat[1]), base: 0, part: 'feat' });
@@ -45,8 +47,8 @@ export const PARTS = ['학력과 생활 능력', '자기계발 경험', '일과 
 /** The suitability score of this game, in five parts. It compares paths inside the game and says nothing about anybody's real aptitude. */
 export function score(g: Game, c: Career): { total: number; parts: number[] } {
   const n = needs(g, c), f = prof(g).career, wide = (k: string) => k === 'work' || k === 'self' || k === 'study', rel = (x: Need) => grow((x.have - x.base) / Math.max(1, x.need - x.base, x.part === 'ac' ? BAL.suit.ac * f.ac : x.part === 'life' ? BAL.suit.life * f.life : wide(x.k) ? BAL.suit.wide * f.exp : BAL.suit.weeks * f.exp)), dev = n.filter((x) => x.part === 'ac' || x.part === 'life'), own = c.acts.filter(([k]) => !field(k)), out = c.acts.filter(([k]) => field(k)), of = (l: [string, number][]) => mean(l.map(([k]) => rel(n.find((x) => x.k === k && x.part === 'act')!)));
-  const tags = new Set(c.acts.map(([k]) => k)), subj = new Set(Object.keys(c.ac).map((k) => 'study_' + k)), hits = g.acts.filter((a) => act(a.a)?.tags.some((t) => !wide(t) && (tags.has(t) || subj.has(t)))), loose = tags.has('work') || tags.has('self') ? g.acts.filter((a) => !hits.includes(a) && act(a.a)?.tags.some((t) => tags.has(t))) : [], busy = g.acts.filter((a) => act(a.a)?.cat !== 'rest').length;
-  const near = g.contests.filter((x) => x.id === c.feat?.[0] || contest(x.id)?.stats.some((k) => k in c.ac || k in c.life)), feat = near.reduce((t, x) => t + (x.rank === 1 ? 1.6 : x.rank <= 3 ? 1.3 : 0.7) * (x.id === c.feat?.[0] ? 1.4 : 1), 0) / Math.max(1, g.cfg.months / 12);
+  const tags = new Set(c.acts.map(([k]) => k)), asks = wants(g, c), subj = new Set(Object.keys(asks).map((k) => 'study_' + k)), hits = g.acts.filter((a) => act(a.a)?.tags.some((t) => !wide(t) && (tags.has(t) || subj.has(t)))), loose = tags.has('work') || tags.has('self') ? g.acts.filter((a) => !hits.includes(a) && act(a.a)?.tags.some((t) => tags.has(t))) : [], busy = g.acts.filter((a) => act(a.a)?.cat !== 'rest').length;
+  const near = g.contests.filter((x) => x.id === c.feat?.[0] || contest(x.id)?.stats.some((k) => k in asks || k in c.life)), feat = near.reduce((t, x) => t + (x.rank === 1 ? 1.6 : x.rank <= 3 ? 1.3 : 0.7) * (x.id === c.feat?.[0] ? 1.4 : 1), 0) / Math.max(1, g.cfg.months / 12);
   const months = new Set(hits.map((a) => a.m)).size / Math.max(1, g.m + (g.w > 0 || g.done ? 1 : 0)), steady = 0.6 * grow(((hits.length + loose.length * 0.4) / Math.max(1, busy)) / 0.5) + 0.4 * Math.min(1, months);
   const raw = [mean(dev.map(rel)), of(own), of(out.length ? out : own), grow(feat), busy ? steady : 0], w = WEIGHT[c.type], parts = raw.map((v, i) => v * w[i] * 100);
   return { total: Math.round(parts.reduce((a, b) => a + b, 0) * 10) / 10, parts };

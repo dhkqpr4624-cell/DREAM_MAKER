@@ -1,7 +1,7 @@
 // Opens the one-file build straight from disk and starts a game. Also checks small windows and the save-file round trip.
 import fs from 'node:fs'; import { ROOT, open } from './lib.mjs';
 const { b, p, errors } = await open('file://' + ROOT + '/dist-single/index.html'), B = (n, o) => p.getByRole('button', { name: n, ...o }).first(), out = '/tmp/shots/';
-await B('새 게임').click(); await B('여기서 시작').click(); await B('건너뛰기').click(); await B('나의 이야기 시작하기').click(); await p.getByLabel('이름', { exact: true }).fill('라온'); await B('다음', { exact: true }).click(); await B(/시작하기$/).click();
+await B('새 게임').click(); await B('여기서 시작').click(); await p.click(`[data-grade="${process.env.GRADE ?? 5}"]`); await B(/학년으로 시작/).click(); await B('건너뛰기').click(); await B('나의 이야기 시작하기').click(); await p.getByLabel('이름', { exact: true }).fill('라온'); await B('다음', { exact: true }).click(); await B(/시작하기$/).click();
 for (let i = 0; i < 80; i++) { if (await p.locator('.guide').count()) { await B('튜토리얼 건너뛰기').click(); break; } await p.keyboard.press((await p.locator('button.card.t36.pop').count()) ? '1' : 'Enter'); await p.waitForTimeout(60); } await B(/^일정 짜기/).waitFor();
 await p.waitForTimeout(400); await p.screenshot({ path: out + 'single.png' }); const lit = await p.evaluate(() => { const c = document.querySelector('canvas.diorama').getContext('2d').getImageData(0, 0, 640, 360).data, s = new Set(); for (let i = 0; i < c.length; i += 40) s.add(c[i] << 16 | c[i + 1] << 8 | c[i + 2]); return s.size; }); console.log('colours on canvas from disk', lit);
 await B(/설정/).click(); const [d] = await Promise.all([p.waitForEvent('download'), B('파일로 내보내기').click()]), f = '/tmp/save.json'; await d.saveAs(f); await B('타이틀로').click(); await B('저장 슬롯').click();

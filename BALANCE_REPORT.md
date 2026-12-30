@@ -1,4 +1,4 @@
-# Balance report, version 2.3 alpha
+# Balance report, version 2.4 alpha (year 5; the other years follow the same rules)
 
 Made by `npm run sim` and `node scripts/balance-report.mjs`. An automatic player plays whole games through the same
 rules as the real game: it chooses meals by its purse, buys season clothes when it can, goes out twice a month and enters a contest

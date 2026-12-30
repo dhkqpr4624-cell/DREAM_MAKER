@@ -1,0 +1,15 @@
+content/questions/art.txt
+content/questions/english.txt
+content/questions/korean.txt
+content/questions/music.txt
+content/questions/practical.txt
+content/questions/science.txt
+content/questions/social.txt
+src/data/questions/art.json
+src/data/questions/english.json
+src/data/questions/korean.json
+src/data/questions/math.json
+src/data/questions/music.json
+src/data/questions/practical.json
+src/data/questions/science.json
+src/data/questions/social.json

@@ -5,7 +5,7 @@ import { useGame } from './store/game.ts';
 import { mountFrames } from './art/frames.ts';
 import { preloadPortraits } from './art/avatar.ts';
 import { Collection, Credits, Settings, Teacher } from './scenes/Extra.tsx';
-import { Create, Length, Slots, Title } from './scenes/Title.tsx';
+import { Create, GradePick, Length, Slots, Title } from './scenes/Title.tsx';
 import { Opening } from './scenes/Opening.tsx';
 import { Guide } from './components/Guide.tsx';
 import { Home } from './scenes/Home.tsx';
@@ -25,7 +25,7 @@ function App() {
   useEffect(() => { if (tune) music(tune); }, [tune]);
   const P = panel && PANELS[panel];
   let view = null;
-  if (screen === 'title') view = <Title />; else if (screen === 'slots') view = <Slots mode="new" />; else if (screen === 'load') view = <Slots mode="load" />; else if (screen === 'opening') view = <Opening />; else if (screen === 'create') view = <Create />; else if (screen === 'length') view = <Length />; else if (screen === 'collection') view = <Collection />; else if (screen === 'settings') view = <Settings />; else if (screen === 'teacher') view = <Teacher />; else if (screen === 'credits') view = <Credits />;
+  if (screen === 'title') view = <Title />; else if (screen === 'slots') view = <Slots mode="new" />; else if (screen === 'load') view = <Slots mode="load" />; else if (screen === 'grade') view = <GradePick />; else if (screen === 'opening') view = <Opening />; else if (screen === 'create') view = <Create />; else if (screen === 'length') view = <Length />; else if (screen === 'collection') view = <Collection />; else if (screen === 'settings') view = <Settings />; else if (screen === 'teacher') view = <Teacher />; else if (screen === 'credits') view = <Credits />;
   else if (g) view = st ? <StepView st={st} /> : loc ? <Visit key={loc} loc={loc} /> : panel === 'town' ? <Town /> : panel === 'schedule' ? <Planner /> : panel === 'room' && P ? <P /> : <><Home />{P && <P />}{panel === 'settings' && <Settings inGame />}</>;
   const where = screen !== 'game' || !g ? '' : st ? st.k : loc ? s.sub || 'visit' : panel || (g.news.length ? '' : 'home');
   return <>{tall && <div className="turn">휴대폰을 가로로 돌리면 크게 볼 수 있어요</div>}<div id="stage" style={{ transform: `scale(${k}) translate(-50%,-50%)` }}>{view}{where && <Guide screen={where} />}<Toasts />{screen === 'game' && <AutoSaved />}</div></>;

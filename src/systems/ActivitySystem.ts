@@ -1,5 +1,6 @@
 import type { Activity, Delta, Game, NpcId, QAns, Result, Subj } from '../types/index.ts';
-import { BAL, BANK, FRIENDS, NAME, QMAP, act, npc } from './data.ts';
+import { real, reals, subjOf, topicsOf } from './YearSystem.ts';
+import { BAL, bank, FRIENDS, NAME, QMAP, act, npc } from './data.ts';
 import { add, conditionMul } from './StatSystem.ts';
 import { prof, refresh } from './ProgressSystem.ts';
 import { clothCost } from './ConditionSystem.ts';
@@ -26,7 +27,7 @@ export function chance(g: Game, a: Activity): number {
 export const simulated = (a: Activity) => !!a.stats;
 /** The chance that one day goes well: the abilities the work needs, the weeks already spent on it, how hard it is, and how tired the player is. */
 export function dayChance(g: Game, a: Activity, e = g.energy, s = g.stress): number {
-  const J = BAL.sim, T = prof(g).contest, ks = a.stats ?? [], val = (k: string) => Math.min(1, (g.ac as Record<string, number>)[k] !== undefined ? (g.ac as Record<string, number>)[k] / T.ac : (g.life as Record<string, number>)[k] / T.life);
+  const J = BAL.sim, T = prof(g).contest, ks = reals(g, a.stats ?? []), val = (k: string) => Math.min(1, (g.ac as Record<string, number>)[k] !== undefined ? (g.ac as Record<string, number>)[k] / T.ac : (g.life as Record<string, number>)[k] / T.life);
   const skill = ks.length ? ks.reduce((t, k) => t + val(k), 0) / ks.length : 0, weeks = (g.exp[tagOf(a)] ?? 0) / prof(g).career.exp, exp = 1 - Math.exp(-weeks / J.expHalf);
   const v = J.base + J.skill * skill + J.exp * exp - J.hard * (difficulty(a) - 1) - (e < 30 ? J.veryTired : e < 50 ? J.tired : 0) - (s >= 80 ? J.veryStressed : s >= 60 ? J.stressed : 0);
   return Math.max(J.min, Math.min(J.max, v));
@@ -51,10 +52,10 @@ export function weekCost(g: Game, id: string): { cost: [number, number]; cloth: 
 /** Exactly five different questions for the week. Units that suit the activity come first; when those are used up, the whole subject. */
 export function questionsFor(g: Game, id: string): string[] {
   const a = act(id), n = BAL.week.questions; if (a.cat === 'rest' || simulated(a)) return [];
-  const subs: Subj[] = a.subj.length ? a.subj : weakest(g, 3), out: string[] = [];
+  const subs: Subj[] = a.subj.length ? subjOf(g, a) : weakest(g, 3), tp = topicsOf(g, a), out: string[] = [];
   for (let i = 0; i < n; i++) {
-    const s = subs[(i + (a.cat === 'study' ? 0 : g.m + g.w)) % subs.length], near = a.topics?.filter((x) => x.startsWith(s + ':')).map((x) => x.split(':')[1]);
-    const one = (near?.length ? pick(g, s, 1, out, (q) => near.includes(q.u) && !g.hist[q.id]?.last) : []).concat(pick(g, s, 1, out))[0] ?? BANK.filter((q) => q.s === s && !out.includes(q.id)).sort((x, y) => (g.hist[x.id]?.n ?? 0) - (g.hist[y.id]?.n ?? 0))[0].id; out.push(one);
+    const s = subs[(i + (a.cat === 'study' ? 0 : g.m + g.w)) % subs.length], near = tp.filter((x) => x.startsWith(s + ':')).map((x) => x.split(':')[1]);
+    const one = (near.length ? pick(g, s, 1, out, (q) => near.includes(q.u) && !g.hist[q.id]?.last) : []).concat(pick(g, s, 1, out))[0] ?? bank(g.grade).filter((q) => q.s === s && !out.includes(q.id)).sort((x, y) => (g.hist[x.id]?.n ?? 0) - (g.hist[y.id]?.n ?? 0))[0].id; out.push(one);
   }
   return out;
 }
@@ -68,7 +69,7 @@ export function resolve(g: Game, w: number, id: string, ans: QAns[], worth: numb
   if (a.cat === 'study') {
     // Condition never touches knowledge: academic gain depends on answers alone.
     const base = old ? L.studyGain[grade!] : W.studyGain[ok], avg = ok ? worth.reduce((x, y) => x + y, 0) / ok : 0;
-    if (a.subj.length) push(a.subj[0], Math.max(base * avg * sp, ok ? 1 : 0));
+    if (a.subj.length) push(real(g, a.subj[0]), Math.max(base * avg * sp, ok ? 1 : 0));
     else { const by: Record<string, number> = {}; ans.forEach((x, i) => { if (x.ok) { const s = QMAP.get(x.id)!.s; by[s] = (by[s] ?? 0) + (old ? 5 : W.studyGain[1] * 0.9) * worth[i] * sp; } }); for (const [s, v] of Object.entries(by)) push(s, Math.max(1, v)); }
     if (avg < 1 && ok) notes.push('이미 맞혔던 문제는 능력치가 조금만 올라요.');
   } else { const by: Record<string, number> = {}; ans.forEach((x, i) => { if (x.ok) { const s = QMAP.get(x.id)!.s; by[s] = (by[s] ?? 0) + (old ? BAL.perCorrect : W.side) * worth[i] * sp; } }); for (const [s, v] of Object.entries(by)) push(s, Math.max(1, v)); }

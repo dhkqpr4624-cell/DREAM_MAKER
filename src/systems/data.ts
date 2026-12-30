@@ -5,24 +5,19 @@ import balance from '../data/balance.json';
 import events from '../data/events.json';
 import dialogues from '../data/dialogues.json';
 import characters from '../data/characters.json';
-import korean from '../data/questions/korean.json';
-import math from '../data/questions/math.json';
-import social from '../data/questions/social.json';
-import science from '../data/questions/science.json';
-import english from '../data/questions/english.json';
-import practical from '../data/questions/practical.json';
-import music from '../data/questions/music.json';
-import art from '../data/questions/art.json';
+import years from '../data/grades.json';
+import { FILES } from '../data/questions/index.ts';
 import moved from '../data/questions/units-moved.json';
 import units from '../data/questions/units.json';
-import type { Activity, Career, Item, Life, NpcId, Question, Scene, Subj } from '../types/index.ts';
+import type { Activity, Career, Item, Life, NpcId, Question, Scene, Subj, Year } from '../types/index.ts';
 
 export const ACT = activities as unknown as Activity[];
 export const ITEMS = items as unknown as Item[];
 export const CAREERS = careers as unknown as Career[];
 export const BAL = balance;
 
-export const UNITS = units as Record<Subj, Record<string, string>>;
+/** Unit titles, by school year and subject. */
+export const UNITS = units as unknown as Record<Year, Record<Subj, Record<string, string>>>;
 /** Units were put into textbook order in version 7. Settings that name a unit follow it. */
 export const newUnits = (l: string[]) => l.map((x) => (moved as Record<string, string>)[x] ?? x);
 export interface Npc { id: string; name: string; adult: boolean; acts?: string[]; /** Activities and places where a first meeting makes sense. None: anywhere this friend goes. */ meetAt?: string[]; likes?: string; worry?: string; epiLove?: string; role: string; about: string; subj?: Subj; places?: string[]; look: Record<string, unknown>; epi?: string; epiNear?: string; dream?: string }
@@ -31,13 +26,20 @@ export const NPCS = characters as unknown as Npc[];
 export const SCENES: Scene[] = [...(events as unknown as Scene[]), ...NPCS.filter((n) => !n.adult).map((n) => ({ id: 'date_' + n.id, title: `${n.name}${(n.name.charCodeAt(n.name.length - 1) - 44032) % 28 ? '과' : '와'}의 약속`, kind: 'date', bg: 'park', who: [n.id], of: n.id, s: [] }))];
 export interface Line { who: string; tier: number; when?: string; e: string; t: string }
 export const LINES = dialogues as unknown as Line[];
-export let BANK: Question[] = [korean, math, social, science, english, practical, music, art].flat() as unknown as Question[];
-export let QMAP = new Map(BANK.map((q) => [q.id, q]));
-const BASE = BANK;
+/** Every question of every year. Only the study record may look a question up here: whatever is asked comes from `bank(year)`. */
+let ALL: Question[] = FILES.flat() as unknown as Question[];
+export let QMAP = new Map(ALL.map((q) => [q.id, q]));
+const BASE = ALL;
+export const YEARS = years.list as unknown as { grade: Year; name: string; subjects: Subj[]; learn: string[]; icon: string }[];
+const split = (l: Question[]) => Object.fromEntries(YEARS.map(({ grade }) => [grade, l.filter((q) => q.g === grade && !q.old)])) as Record<Year, Question[]>;
+let BY = split(ALL);
+/** The one place questions are taken from. A year without questions gives none; another year's are never put in their place. */
+export const bank = (y: Year): Question[] => BY[y] ?? [];
+export const isYear = (y: unknown): y is Year => YEARS.some((x) => x.grade === y);
 /** Teacher questions join the bank and are asked first. */
 export function setTeacherBank(list: Question[]) {
-  BANK = [...list, ...BASE];
-  QMAP = new Map(BANK.map((q) => [q.id, q]));
+  ALL = [...list.map((q) => (q.g ? q : { ...q, g: 5 as Year })), ...BASE];
+  QMAP = new Map(ALL.map((q) => [q.id, q])); BY = split(ALL);
 }
 export const act = (id: string) => AMAP.get(id)!;
 export const item = (id: string) => ITEMS.find((a) => a.id === id)!;

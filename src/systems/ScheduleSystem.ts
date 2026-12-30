@@ -1,5 +1,6 @@
 import type { Activity, Game } from '../types/index.ts';
-import { ACT, BAL, NAME, SUBJ, act, meal } from './data.ts';
+import { ACT, BAL, NAME, act, meal } from './data.ts';
+import { real, subjOf } from './YearSystem.ts';
 import { canPay, mealFor, mealNow } from './EconomySystem.ts';
 import { prof } from './ProgressSystem.ts';
 import { clothCost, levelOf } from './ConditionSystem.ts';
@@ -26,7 +27,7 @@ export function forecast(g: Game, slots: (string | null)[]) {
     // Ranges run from every answer wrong to every answer right. Energy, stress and fees do not depend on answers.
     mul = Math.min(e < BAL.tired.energyLow ? BAL.tired.mulLow : e < BAL.tired.energy ? BAL.tired.mul : 1, s >= BAL.stressed.stressHigh ? BAL.stressed.mulHigh : s >= BAL.stressed.stress ? BAL.stressed.mul : 1);
     const d: Record<string, [number, number]> = {}, put = (k: string, a0: number, b0: number) => { const q = (d[k] ??= [0, 0]), r = (sum[k] ??= [0, 0]), x = Math.round(a0), y = Math.round(b0); q[0] += x; q[1] += y; r[0] += x; r[1] += y; }, hi = one.cat === 'rest' ? [1, 1] : one.cat === 'study' ? [W.studyLife[0], W.studyLife[5]] : [W.life[0], W.life[5]];
-    if (one.cat === 'study' && one.subj.length) put(one.subj[0], 0, W.studyGain[5] * P.ac); else if (one.cat !== 'rest' && !simulated(one)) for (const k of one.subj) put(k, 0, W.side * Math.ceil(W.questions / Math.max(1, one.subj.length)) * P.ac);
+    if (one.cat === 'study' && one.subj.length) put(real(g, one.subj[0]), 0, W.studyGain[5] * P.ac); else if (one.cat !== 'rest' && !simulated(one)) for (const k of subjOf(g, one)) put(k, 0, W.side * Math.ceil(W.questions / Math.max(1, subjOf(g, one).length)) * P.ac);
     if (!(free && one.cat === 'study')) for (const [k, v] of Object.entries(one.life)) put(k, v! * hi[0] * P.life * (one.cat === 'rest' ? 1 : mul * fade(g, one)), v! * hi[1] * P.life * (one.cat === 'rest' ? 1 : mul * fade(g, one)));
     for (const [k, v] of Object.entries(one.minus ?? {})) put(k, v!, v!);
     if (forced) warn.push(`${w + 1}주: 더 버티기 어려워 휴식으로 바뀔 수 있어요.`);
@@ -41,4 +42,3 @@ export function forecast(g: Game, slots: (string | null)[]) {
   return { rows, e, s, m, lo, inc, out, sum, warn, meal: plan, mealCost, fee };
 }
 export const available = (g: Game, cat: Activity['cat']) => ACT.filter((a) => a.cat === cat && !locked(g, a) && !g.news.includes(a.id));
-void SUBJ;

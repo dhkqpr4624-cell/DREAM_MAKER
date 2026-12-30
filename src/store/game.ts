@@ -1,13 +1,13 @@
 import { create } from 'zustand';
-import type { Cat, Config, Game, Look, Question } from '../types/index.ts';
+import type { Cat, Config, Game, Look, Question, Year } from '../types/index.ts';
 import { type Action, TUTORIALS, newGame, reduce } from '../systems/Game.ts';
 import { type Global, erase, load, loadGlobal, save, saveGlobal, unlock } from '../systems/SaveSystem.ts';
 import { setTeacherBank } from '../systems/data.ts';
 import { setVolume, sound } from '../utils/audio.ts';
-export type Screen = 'title' | 'slots' | 'opening' | 'create' | 'length' | 'load' | 'collection' | 'settings' | 'teacher' | 'credits' | 'game';
+export type Screen = 'title' | 'slots' | 'grade' | 'opening' | 'create' | 'length' | 'load' | 'collection' | 'settings' | 'teacher' | 'credits' | 'game';
 export type Panel = '' | 'schedule' | 'stats' | 'town' | 'friends' | 'bag' | 'room' | 'career' | 'journal' | 'settings' | 'meals' | 'wardrobe' | 'help';
 /** The person made on the creation screen, kept until a length is chosen. */
-export interface Draft { name: string; look: Look; bday: number; wish: string }
+export interface Draft { name: string; look: Look; bday: number; wish: string; grade?: Year }
 interface S {
   /** When the game last saved itself at a point worth telling, and whether that failed. */ saved: number; unsaved: boolean; /** Writes what is waiting to the slot in use. */ flush(): boolean; /** What the planner's tutorial asks for right now. */ lesson: { cat: Cat; week?: number; assign: boolean } | null;
   screen: Screen; panel: Panel; slot: number; g: Game | null; glob: Global; note: string; loc: string; paused: boolean; pause(p: boolean): void; draft: Draft | null; /** An explanation is on screen, so the week waits. */ guiding: boolean; /** The planner's four weeks are filled. */ full: boolean; /** What a place is showing: '', 'clothes', 'food' or 'goods'. */ sub: string;

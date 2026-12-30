@@ -1,7 +1,7 @@
 {
   "name": "dream-maker",
   "private": true,
-  "version": "2.3.0-alpha",
+  "version": "2.4.0-alpha",
   "type": "module",
   "engines": {
     "node": "^22.12 || ^24 || >=26"

@@ -1,5 +1,6 @@
 // An automatic player for balancing and tests. It plays through the same reducer as the real game.
-import type { Career, Game, Question } from '../types/index.ts';
+import { real, subjects, wants } from './YearSystem.ts';
+import type { Career, Game, Question, Year } from '../types/index.ts';
 import { ACT, CAREERS, FRIENDS, ITEMS, LIFE, MEALS, QMAP, SUBJ, act } from './data.ts';
 import { type Action, CONFIG, mayMeet, newGame, reduce, wrongIds } from './Game.ts';
 import { locked } from './ScheduleSystem.ts';
@@ -24,15 +25,16 @@ export function targeted(c: Career, social = false): Plan {
     const minNeed = 150; if (g.money < minNeed && !sofar.some((x) => act(x).cat === 'work')) { const j = ['wk_digital', 'wk_museum', 'wk_bakery', 'wk_mart', 'wk_cafe', 'wk_flower'].find((x) => !locked(g, act(x))); if (j) return j; }
     const cnt = (id: string) => sofar.filter((x) => x === id).length;
     for (const x of n) {
-      const cand = x.part === 'act' ? open.filter((a) => a.tags.includes(x.k)) : x.part === 'feat' ? [] : x.part === 'know' ? open.filter((a) => a.cat === 'study' && a.subj[0] && a.subj[0] in c.ac) : x.part === 'ac' ? open.filter((a) => a.id === 'st_' + x.k) : open.filter((a) => (a.life as Record<string, number>)[x.k] > 3).sort((a, b) => (b.life as Record<string, number>)[x.k] - (a.life as Record<string, number>)[x.k]);
+      const cand = x.part === 'act' ? open.filter((a) => a.tags.includes(x.k)) : x.part === 'feat' ? [] : x.part === 'know' ? open.filter((a) => a.cat === 'study' && a.subj[0] && a.subj[0] in wants(g, c)) : x.part === 'ac' ? open.filter((a) => a.id === 'st_' + x.k) : open.filter((a) => (a.life as Record<string, number>)[x.k] > 3).sort((a, b) => (b.life as Record<string, number>)[x.k] - (a.life as Record<string, number>)[x.k]);
       if (cand.length) return cand.slice(0, 2)[Math.floor(r() * Math.min(2, cand.length))].id;
       // A closed activity: do what opens it.
-      if (x.part === 'act') { const t = ACT.find((a) => a.tags.includes(x.k)); if (t && !meets(g, t)) for (const line of t.unlock ?? []) { const c = line.split(' ').map((y) => y.split('>=')).find(([k, v]) => have(g, k) < threshold(g, k, +v)); if (!c || c[0].startsWith('visit')) continue; return (SUBJ as string[]).includes(c[0]) ? 'st_' + c[0] : c[0].startsWith('self_') && !locked(g, act('sf_' + c[0].slice(5))) ? 'sf_' + c[0].slice(5) : 'sf_volunteer'; } }
+      if (x.part === 'act') { const t = ACT.find((a) => a.tags.includes(x.k)); if (t && !meets(g, t)) for (const line of t.unlock ?? []) { const c = line.split(' ').map((y) => y.split('>=')).find(([k, v]) => have(g, k) < threshold(g, k, +v)); if (!c || c[0].startsWith('visit')) continue; return (SUBJ as string[]).includes(c[0]) ? 'st_' + real(g, c[0]) : c[0].startsWith('self_') && !locked(g, act('sf_' + c[0].slice(5))) ? 'sf_' + c[0].slice(5) : 'sf_volunteer'; } }
     }
-    const low = [...SUBJ].sort((a, b) => distinct(g, a) - distinct(g, b))[0];
+    const low = [...subjects(g.grade)].sort((a, b) => distinct(g, a) - distinct(g, b))[0];
     return cnt('st_' + low) ? 'wk_cafe' : 'st_' + low;
   };
 }
+const of = (g: Game, i: number) => { const l = subjects(g.grade); return l[i % l.length]; };
 const seq = (ids: string[]): Plan => (g, w) => { const id = ids[(g.m * 4 + w) % ids.length]; return locked(g, act(id)) ? 'st_free' : id; };
 const managed = (work: (g: Game, w: number, r: () => number) => string): Plan => (g, w, r, sofar) => {
   let e = g.energy, s = g.stress; for (const x of sofar) { e = Math.min(100, e + act(x).energy + 3); s = Math.max(0, s + act(x).stress - 1); }
@@ -42,21 +44,21 @@ const managed = (work: (g: Game, w: number, r: () => number) => string): Plan =>
 /** Work comes in when the purse would not last the month, as a careful player would do. */
 const thrifty = (g: Game, id: string, w: number, need = 130): string => { if (g.money >= need || w > 1) return id; return ['wk_digital', 'wk_museum', 'wk_bakery', 'wk_mart', 'wk_cafe', 'wk_flower'].find((x) => !locked(g, act(x)))!; };
 export const PLANS: Record<string, Plan> = {
-  '공부만 반복': seq(SUBJ.map((s) => 'st_' + s)),
+  '공부만 반복': (g, w, r, l) => seq(subjects(g.grade).map((s) => 'st_' + s))(g, w, r, l),
   '아르바이트만 반복': seq(['wk_cafe', 'wk_library', 'wk_flower', 'wk_mart']),
   '휴식만 반복': seq(REST),
-  '학업 중심': managed((g, w) => thrifty(g, w === 3 ? 'sf_read' : 'st_' + SUBJ[(g.m * 3 + w) % SUBJ.length], w)),
-  '아르바이트 중심': managed((g, w) => (w === 3 ? 'st_' + SUBJ[g.m % SUBJ.length] : ['wk_digital', 'wk_museum', 'wk_bakery', 'wk_mart', 'wk_cafe', 'wk_library'].filter((x) => !locked(g, act(x)))[w % 2] ?? 'wk_flower')),
-  '자기계발 중심': managed((g, w) => thrifty(g, w === 3 ? 'st_' + SUBJ[g.m % SUBJ.length] : ['sf_sport', 'sf_art', 'sf_read', 'sf_volunteer', 'sf_music', 'sf_debate'].filter((x) => !locked(g, act(x)))[(g.m * 3 + w) % 4], w)),
-  '균형 육성': managed((g, w) => (w === 0 || w === 2 ? 'st_' + SUBJ[(g.m * 2 + (w >> 1)) % SUBJ.length] : w === 1 ? thrifty(g, ['wk_cafe', 'sf_read', 'wk_library', 'sf_volunteer'][g.m % 4], 1, 180) : ['sf_art', 'sf_sport', 'st_free', 'wk_flower'][g.m % 4])),
+  '학업 중심': managed((g, w) => thrifty(g, w === 3 ? 'sf_read' : 'st_' + of(g, g.m * 3 + w), w)),
+  '아르바이트 중심': managed((g, w) => (w === 3 ? 'st_' + of(g, g.m) : ['wk_digital', 'wk_museum', 'wk_bakery', 'wk_mart', 'wk_cafe', 'wk_library'].filter((x) => !locked(g, act(x)))[w % 2] ?? 'wk_flower')),
+  '자기계발 중심': managed((g, w) => thrifty(g, w === 3 ? 'st_' + of(g, g.m) : ['sf_sport', 'sf_art', 'sf_read', 'sf_volunteer', 'sf_music', 'sf_debate'].filter((x) => !locked(g, act(x)))[(g.m * 3 + w) % 4], w)),
+  '균형 육성': managed((g, w) => (w === 0 || w === 2 ? 'st_' + of(g, g.m * 2 + (w >> 1)) : w === 1 ? thrifty(g, ['wk_cafe', 'sf_read', 'wk_library', 'sf_volunteer'][g.m % 4], 1, 180) : ['sf_art', 'sf_sport', 'st_free', 'wk_flower'][g.m % 4])),
   '한 과목 집중(과학)': managed((g, w) => thrifty(g, w === 3 ? 'sf_read' : 'st_science', w)),
-  '친구 관계 중심': managed((g, w) => thrifty(g, w === 3 ? 'rs_friend' : w === 1 ? 'sf_volunteer' : 'st_' + SUBJ[(g.m * 2 + w) % SUBJ.length], w)),
+  '친구 관계 중심': managed((g, w) => thrifty(g, w === 3 ? 'rs_friend' : w === 1 ? 'sf_volunteer' : 'st_' + of(g, g.m * 2 + w), w)),
 };
 export interface Stats { over: number; low: number; broke: number; support: number; contests: number; wins: number; months: number[] }
 /** Plays a whole game the way a person would: chooses meals, buys season clothes, enters contests. `social`: spends outings on friends. `careless`: never rests when tired. */
-export function play(plan: Plan, acc: number, seed: number, o: { social?: boolean; wish?: string; months?: 12 | 24 | 36; /** What to answer when feelings come up: yes, not now, or (by default) friendship. */ love?: boolean | 'hold'; /** Friends to look for. None given: anybody. */ only?: string[]; onStep?: (g: Game) => void } = {}): { g: Game; answered: number; steps: number; stats: Stats } {
+export function play(plan: Plan, acc: number, seed: number, o: { social?: boolean; wish?: string; grade?: Year; months?: 12 | 24 | 36; /** What to answer when feelings come up: yes, not now, or (by default) friendship. */ love?: boolean | 'hold'; /** Friends to look for. None given: anybody. */ only?: string[]; onStep?: (g: Game) => void } = {}): { g: Game; answered: number; steps: number; stats: Stats } {
   const r = rnd(seed), T: Stats = { over: 0, low: 9999, broke: 0, support: 0, contests: 0, wins: 0, months: [] }; let answered = 0, steps = 0, retry = 0;
-  let g = newGame({ name: '봄이', look: DEFAULT_LOOK, bday: 5, wish: o.wish ?? '' }, { ...CONFIG, months: o.months ?? 24 }, seed);
+  let g = newGame({ name: '봄이', look: DEFAULT_LOOK, bday: 5, wish: o.wish ?? '', grade: o.grade }, { ...CONFIG, months: o.months ?? 24 }, seed);
   const act1 = (a: Action) => { g = reduce(g, a); steps++; T.low = Math.min(T.low, g.money); o.onStep?.(g); };
   const dress = () => { const se = seasonOf(g.m), lv = (f: string) => wearing(f, se).lv; if (!lv(g.look.outfit)) return; let f = g.outfits.find((x) => !lv(x)); if (!f && !g.step && g.money > 190) { const it = ITEMS.filter((i) => i.outfit && !lv(i.outfit)).sort((a, b) => a.price - b.price)[0]; act1({ t: 'buy', id: it.id }); f = it.outfit; } if (f) act1({ t: 'wear', look: { outfit: f, scheme: 'Default', colors: {} } }); };
   const PL = ['cafe', 'digital', 'bakery', 'park', 'community', 'museum', 'cinema', 'library', 'school', 'sciencehall', 'gym'];

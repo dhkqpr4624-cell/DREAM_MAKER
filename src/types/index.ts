@@ -1,6 +1,8 @@
 export type Subj = 'korean' | 'math' | 'social' | 'science' | 'english' | 'practical' | 'music' | 'art';
 export type Life = 'body' | 'focus' | 'social2' | 'create' | 'duty' | 'conf';
 export type Cond = 'energy' | 'stress' | 'money';
+/** The school year whose textbooks the questions follow. It is chosen once, at the start of a game, and never changes with the months. */
+export type Year = 3 | 4 | 5 | 6;
 export type Cat = 'study' | 'work' | 'self' | 'rest';
 export type NpcId = 'siwoo' | 'seoyeon' | 'doyun' | 'yuna' | 'junho' | 'harin';
 export type Grade = 'great' | 'good' | 'poor' | 'fail';
@@ -15,6 +17,7 @@ export type QType = 'choice' | 'short' | 'number' | 'order' | 'match';
 export interface Question {
   id: string; s: Subj; u: string; t: QType; q: string; c?: string[]; r?: string[]; a: (string | number)[]; e: string;
   fig?: string; src: 'provisional' | 'teacher';
+  /** School year, term (0: the whole year), what is learnt, level (1 recall, 2 understanding, 3 use, 4 reasoning) and [textbook, pages]. */ g: Year; sem?: number; lc?: string; d?: number; ref?: [string, string]; /** Kept for old records only; never asked. */ old?: 1;
 }
 /** The one appearance record. Walking avatar, activity poses and portrait are all drawn from it. */
 export interface Look {
@@ -62,10 +65,10 @@ export type Step =
   | { k: 'future'; list: string[]; near: string[] } | { k: 'ending'; career: string } | { k: 'epilogue'; list: string[]; i: number } | { k: 'report' };
 export interface QRec { n: number; ok: number; first: boolean; last: boolean; t: number; v?: unknown }
 export interface Config {
-  months: 12 | 24 | 36; sem: 'all' | '1' | '2'; off: string[]; qStudy: number; qWork: number; qExam: number; target: number; speed: number; teacherOnly: boolean; /** First calendar month: 3 (school year). Saves made before version 5 began in January. */ begin: number; /** Whether confession stories may appear. */ romance: boolean;
+    months: 12 | 24 | 36; sem: 'all' | '1' | '2'; off: string[]; qStudy: number; qWork: number; qExam: number; target: number; speed: number; teacherOnly: boolean; /** First calendar month: 3 (school year). Saves made before version 5 began in January. */ begin: number; /** Whether confession stories may appear. */ romance: boolean;
 }
 export interface Game {
-  v: number; id: string; at: number; play: number; rng: number; name: string; look: Look; bday: number; wish: string; wishLog: [number, string][];
+  v: number; id: string; at: number; play: number; rng: number; name: string; look: Look; bday: number; wish: string; wishLog: [number, string][]; /** Version 8 */ grade: Year;
   cfg: Config; m: number; w: number; ac: Record<Subj, number>; life: Record<Life, number>; energy: number; stress: number; money: number;
   slots: (string | null)[]; running: boolean; streak: { cat: string; n: number }; step: Step | null; next: Step[];
   aff: Record<NpcId, number>; rival: number; story: Record<NpcId, number>; met: string[]; mate: NpcId | null;

@@ -1,6 +1,6 @@
 // Version 2.3 through the real page: marks for what is new, work without questions, the exercise mission, meetings by agreement, changing after buying, and choosing at graduation. node tests/browser/update.mjs
 import { engine, open, serve } from './lib.mjs';
-const { play, targeted, CAREERS, reduce, act, BANK, QMAP } = await engine(); let mid = null, fin = null;
+const { play, targeted, CAREERS, reduce, act, bank, QMAP } = await engine(), BANK = bank(5); let mid = null, fin = null;
 play(targeted(CAREERS.find((c) => c.id === 'chef')), 0.75, 5, { social: true, months: 12, wish: 'chef', onStep: (g) => { if (!g.step && !g.news.length && g.m === 6 && !mid && !g.running) mid = structuredClone(g); if (g.step?.k === 'future' && !fin) fin = structuredClone(g); } });
 Object.assign(mid, { toast: [], next: [], news: [], invite: null, date: null, money: 900, energy: 90, stress: 10, outings: 2, talked: [], contest: '' }); mid.tut.off = true; delete mid.tx['date:6'];
 const s = await serve(), { p, b, errors } = await open(s.url, { width: 1366, height: 768 }); p.setDefaultTimeout(7000); let fail = 0, n = 0;

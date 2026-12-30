@@ -1,11 +1,13 @@
 // What a week is worth for 0 to 5 right answers, and what advanced careers ask for.
 import { describe, expect, it } from 'vitest';
 import type { QAns, Subj } from '../../src/types/index.ts';
-import { BANK, CAREERS, SUBJ, act } from '../../src/systems/data.ts';
+import { bank, CAREERS, SUBJ, act } from '../../src/systems/data.ts';
 import { resolve } from '../../src/systems/ActivitySystem.ts';
 import { CONFIG, newGame } from '../../src/systems/Game.ts';
 import { advanced, decide, eligible, needs } from '../../src/systems/CareerSystem.ts';
 import { DEFAULT_LOOK } from '../../src/art/look.ts';
+/** These tests play year 5, the year every older version had. */
+const BANK = bank(5);
 const game = (months: 12 | 24 | 36) => { const g = newGame({ name: '봄이', look: DEFAULT_LOOK, bday: 5, wish: '' }, { ...CONFIG, months }, 1); g.energy = 80; g.stress = 10; g.money = 500; return g; };
 /** One whole week with `ok` of five right, first-time questions. */
 export const week = (months: 12 | 24 | 36, id: string, ok: number) => {

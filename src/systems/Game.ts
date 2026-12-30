@@ -1,7 +1,7 @@
-import type { Config, Delta, Expr, Game, Here, Look, NpcId, QAns, SItem, Scene, Step } from '../types/index.ts';
+import type { Config, Delta, Expr, Game, Here, Look, NpcId, QAns, SItem, Scene, Step, Year } from '../types/index.ts';
 import places from '../data/places.json';
 import TUT from '../data/tutorials.json';
-import { ACT, BAL, BANK, CAREERS, FRIENDS, MEALS, NAME, QMAP, SCENES, SUBJ, act, career, item, newUnits, npc, sceneById } from './data.ts';
+import { ACT, BAL, CAREERS, FRIENDS, MEALS, NAME, QMAP, SCENES, SUBJ, act, bank, career, isYear, item, newUnits, npc, sceneById } from './data.ts';
 import { add, applyFx } from './StatSystem.ts';
 import { prof, refresh } from './ProgressSystem.ts';
 import { check, pick, record, reviewDone } from './QuizSystem.ts';
@@ -17,12 +17,13 @@ import { DATE_LOCS, dateScene, futureJobs, invitation } from './MeetingSystem.ts
 import MISSION from '../data/missions.json';
 import { monthOf, setBegin } from './CalendarSystem.ts';
 import { REST_DAY, clothCost } from './ConditionSystem.ts';
-import { contest, contestsIn, judge } from './ContestSystem.ts';
+import { contest, contestSubj, contestsIn, judge } from './ContestSystem.ts';
+import { absent, real, subjects } from './YearSystem.ts';
 import { rand } from '../utils/rng.ts';
 import { josa } from '../utils/ko.ts';
 
-/** 7: work and exercise are decided by saved numbers instead of questions, music and art are subjects, careers are chosen at graduation, meetings need the player's word, and what has been looked at is remembered. 6: the story of script v3, the planner's draft and the step of a tutorial are kept. 5: energy and stress are spent day by day, with a checkpoint every morning; meals, unlocks, contests and tutorials are part of the save. */
-export const VERSION = 7;
+/** 8: the school year chosen at the start is part of the save; older saves were all year 5. 7: work and exercise are decided by saved numbers instead of questions, music and art are subjects, careers are chosen at graduation, meetings need the player's word, and what has been looked at is remembered. 6: the story of script v3, the planner's draft and the step of a tutorial are kept. 5: energy and stress are spent day by day, with a checkpoint every morning; meals, unlocks, contests and tutorials are part of the save. */
+export const VERSION = 8;
 export const TUTORIALS = TUT as unknown as Tutorial[];
 export interface Tutorial { id: string; title: string; month: number; screen: string; when?: string; after?: string; steps: { t: string; at?: string; /** A second bright place. */ at2?: string; /** 'click': the marked control must be used. 'assign': an activity of `cat` must be put into `week`. */ act?: string; cat?: string; week?: number; e?: Expr }[] }
 export interface Place { id: string; name: string; scene: string; desc: string; fx: string; does?: string; adult?: string; review?: boolean; shop?: boolean; career?: boolean; go?: string; eat?: string[]; play?: [number, number, string, string, number][] }
@@ -37,10 +38,10 @@ export type Action =
   | { t: 'wish'; id: string } | { t: 'review' } | { t: 'story'; id: string } | { t: 'toast' } | { t: 'chat'; who: string; loc?: string } | { t: 'heart'; who: NpcId; loc: string; yes: boolean } | { t: 'draft'; slots: (string | null)[] | null } | { t: 'told'; id: string } | { t: 'shown' } | { t: 'tutAt'; id: string; i: number } | { t: 'hush' } | { t: 'cfg'; cfg: Partial<Config> }
   | { t: 'enter'; id: string } | { t: 'meal'; id: string } | { t: 'order'; id: string; loc: string } | { t: 'news' } | { t: 'retry' } | { t: 'recover'; rest: boolean } | { t: 'restNow' } | { t: 'tut'; id: string } | { t: 'tutOff'; off: boolean } | { t: 'home' };
 
-export function newGame(p: { name: string; look: Look; bday: number; wish: string }, cfg: Config, seed = Date.now() | 0): Game {
+export function newGame(p: { name: string; look: Look; bday: number; wish: string; grade?: Year }, cfg: Config, seed = Date.now() | 0): Game {
   const each = <K extends string>(ks: K[], v: number) => Object.fromEntries(ks.map((k) => [k, v])) as Record<K, number>;
   const s = BAL.start, g: Game = {
-    v: VERSION, id: Math.abs(seed).toString(36), at: Date.now(), play: 0, rng: seed, name: p.name, look: p.look, bday: p.bday, wish: p.wish, wishLog: [[0, p.wish]],
+    v: VERSION, id: Math.abs(seed).toString(36), at: Date.now(), play: 0, rng: seed, name: p.name, look: p.look, bday: p.bday, wish: p.wish, wishLog: [[0, p.wish]], grade: isYear(p.grade) ? p.grade : 5,
     cfg: { ...structuredClone(cfg), begin: cfg.begin ?? 3 }, m: 0, w: 0, ac: each(SUBJ, s.ac), life: each(['body', 'focus', 'social2', 'create', 'duty', 'conf'], s.life), energy: s.energy, stress: s.stress, money: s.money,
     slots: [null, null, null, null], running: false, streak: { cat: '', n: 0 }, step: null, next: [], aff: each(FRIENDS, 0), rival: 0, story: each(FRIENDS, 0), met: [], mate: null,
     promise: null, outings: BAL.outings, talked: [], foods: 0, items: { bed1: 1, desk1: 1, rug1: 1, shelf1: 1 }, room: { bed: 'bed1', desk: 'desk1', rug: 'rug1', shelf: 'shelf1' },
@@ -138,7 +139,7 @@ function finale(g: Game) {
   g.jobs = futureJobs(g);
   // At most three friends, whoever is loved first. Nobody the player never met.
   const pals = FRIENDS.filter((f) => g.met.includes(f)).sort((a, b) => +isLove(g, b) - +isLove(g, a) || g.aff[b] - g.aff[a]).slice(0, 3);
-  const list = ['school_days', ...(g.contests.filter((x) => x.rank <= 3).length > 1 ? ['awards'] : []), ...(reviewDone(g).length === SUBJ.length ? ['review_all'] : []), ...pals.flatMap((f) => ['ep:' + f, ...(isLove(g, f) || storyDone(g, f) ? [f] : [])]), ...(FRIENDS.every((f) => storyDone(g, f)) ? ['reunion'] : [])];
+  const list = ['school_days', ...(g.contests.filter((x) => x.rank <= 3).length > 1 ? ['awards'] : []), ...(reviewDone(g).length === subjects(g.grade).length ? ['review_all'] : []), ...pals.flatMap((f) => ['ep:' + f, ...(isLove(g, f) || storyDone(g, f) ? [f] : [])]), ...(FRIENDS.every((f) => storyDone(g, f)) ? ['reunion'] : [])];
   g.next = [{ k: 'epilogue', list, i: 0 }, { k: 'report' }];
   g.step = { k: 'future', list: choices(g).map((c) => c.id), near: almost(g).slice(0, 6).map((c) => c.id) };
 }
@@ -205,7 +206,7 @@ function stay(g: Game, loc: string, mate?: NpcId) {
   const e = random(g, 'out', { scene: p.scene }); if (e) tellNext(g, e, { loc, who: '' });
 }
 const quiz = (ctx: 'exam' | 'contest' | 'scene' | 'review', qs: string[], title: string, more: object = {}): Step => ({ k: 'quiz', ctx, qs, i: 0, ans: [], fb: false, title, ...more });
-export const wrongIds = (g: Game) => Object.entries(g.hist).filter(([id, h]) => !h.last && QMAP.has(id)).sort((a, b) => a[1].t - b[1].t).map(([id]) => id);
+export const wrongIds = (g: Game) => Object.entries(g.hist).filter(([id, h]) => !h.last && QMAP.get(id)?.g === g.grade && !QMAP.get(id)!.old).sort((a, b) => a[1].t - b[1].t).map(([id]) => id);
 
 /** Every change to a game goes through here: old state in, new state out. */
 export function reduce(old: Game, a: Action): Game {
@@ -254,10 +255,10 @@ export function reduce(old: Game, a: Action): Game {
         const c = it.c[a.i]; if (sceneById(st.id).log && !g.diary.some((d) => d.id === st.id)) g.diary.push({ m: g.m, id: st.id, a: c.t.replace(/[“”]/g, '') }); st.todo.shift(); st.fx = applyFx(g, c.fx); st.todo.unshift(...c.s); drain(g, st);
       } else if (a.t === 'next' && !(it && 'c' in it)) { st.todo.shift(); st.fx = []; drain(g, st); }
     } else if (st.k === 'examAsk' && a.t === 'exam') {
-      const n = g.cfg.qExam, qs = SUBJ.flatMap((s) => pick(g, s, n));
+      const n = g.cfg.qExam, qs = subjects(g.grade).flatMap((s) => pick(g, s, n));
       g.step = quiz('exam', qs, '종합 평가');
     } else if (st.k === 'contestIntro' && a.t === 'contest') {
-      const c = contest(st.id), qs: string[] = []; for (let i = 0; i < 5; i++) qs.push(...pick(g, c.subj[i % c.subj.length], 1, qs));
+      const c = contest(st.id), cs = contestSubj(g, c), qs: string[] = []; for (let i = 0; i < 5; i++) qs.push(...pick(g, cs[i % cs.length], 1, qs));
       if (a.yes) g.step = quiz('contest', qs, c.name, { contest: c.id }); else { g.contest = ''; advance(g); }
     } else if (st.k === 'future') { if (a.t === 'career' && (a.id === 'none' || st.list.includes(a.id))) { g.done = a.id; g.step = { k: 'ending', career: a.id }; }
     } else if (st.k === 'epilogue' && a.t === 'next') { if (st.i + 1 < st.list.length) st.i++; else advance(g); }
@@ -346,7 +347,7 @@ function drain(g: Game, st: Extract<Step, { k: 'scene' }>) {
     else if ('bg' in it) { st.bg = it.bg; st.todo.shift(); }
     else if ('q' in it) {
       const [s, n] = it.q, qs: string[] = [];
-      if (s === 'all') for (let i = 0; i < n; i++) qs.push(...pick(g, SUBJ[i % SUBJ.length], 1, qs)); else qs.push(...pick(g, s, n));
+      if (s === 'all') for (let i = 0; i < n; i++) { const l = subjects(g.grade); qs.push(...pick(g, l[i % l.length], 1, qs)); } else qs.push(...pick(g, real(g, s) as typeof SUBJ[number], n));
       g.step = quiz('scene', qs, sceneById(st.id).title, { scene: st.id, ok: it.ok, ng: it.ng, rest: st.todo.slice(1), ...(st.here ? { here: st.here } : {}) });
       return;
     } else return;
@@ -356,20 +357,22 @@ function drain(g: Game, st: Extract<Step, { k: 'scene' }>) {
 export function heal(raw: Game): Game {
   const was = raw.v ?? 1, old5 = was < 5, begin = old5 ? 1 : raw.cfg?.begin ?? 3;
   const own = ((raw.outfits ?? []) as unknown[]).map(fixFit), g = { ...raw, look: fixLook(raw.look), outfits: [...new Set([...(old5 ? LEGACY_START : []), ...own, ...(old5 ? [fixLook(raw.look).outfit] : [])])] };
-  const base = newGame({ name: g.name ?? '하늘', look: g.look, bday: g.bday ?? 3, wish: g.wish ?? '' }, { ...CONFIG, ...g.cfg, begin }, 1);
+  const base = newGame({ name: g.name ?? '하늘', look: g.look, bday: g.bday ?? 3, wish: g.wish ?? '', grade: raw.grade }, { ...CONFIG, ...g.cfg, begin }, 1);
   const x = { ...base, ...{ step: null, next: [] }, ...g, cfg: { ...CONFIG, ...(old5 ? { months: 36 } : {}), ...g.cfg, begin }, v: VERSION } as Game;
+  if (!isYear(x.grade)) x.grade = 5;
+  const own1 = bank(x.grade), known = (id: string, i: number) => (QMAP.get(id)?.g === x.grade ? id : own1[(i * 37) % own1.length].id);
   if (!x.outfits.length) x.outfits = [...base.outfits]; if (!x.outfits.includes(x.look.outfit)) x.look = { ...x.look, outfit: x.outfits[0], scheme: 'Default', colors: {} };
   setBegin(begin);
   if (was < 6) toRoutes(x);
   if (old5) migrate5(x); if (was < 6) migrate6(x); if (was < 7) migrate7(x, raw);
-  for (const s of [x.step, ...x.next]) if (s?.k === 'quiz') s.qs = s.qs.map((id, i) => (QMAP.has(id) ? id : BANK[(i * 37) % BANK.length].id));
+  for (const s of [x.step, ...x.next]) if (s?.k === 'quiz') s.qs = s.qs.map(known);
   // Version 2 kept a week's quiz as a step of its own. The same questions and answers continue inside the new week.
   const old = x.step as unknown as { k: string; ctx?: string; qs: string[]; ans: QAns[]; fb: boolean; w: number; act: string; forced: boolean; days?: string } | null;
   if (old?.k === 'quiz' && old.ctx === 'act') { const days = legacyDays(act(old.act).cat, old.qs.length), res: number[] = []; let n = 0; for (const d of days) { if (d === 'q') { if (n >= old.ans.length) break; res.push(old.ans[n++].ok ? 1 : 0); } else if (n < old.ans.length || !old.ans.length) res.push(1); else break; } x.step = { k: 'act', w: old.w, act: old.act, forced: old.forced, days, res, qs: old.qs, ans: old.ans, ask: false, fb: false }; }
   else if (old?.k === 'act' && !old.days) x.step = week(x, old.w, old.act, old.forced);
   // Version 3 weeks had seven attempts. One already begun is finished as it was, so answers and rewards stay as they are; one not begun, and any rest, becomes a new week.
   if (x.step?.k === 'act' && isLegacy(x.step.days)) { const s = x.step; if (act(s.act).cat === 'rest') { s.days = 'r'; s.res = s.res.length ? [1] : []; } else if (!s.res.length && !s.ask && !s.fb) x.step = week(x, s.w, s.act, s.forced); }
-  if (x.step?.k === 'act') x.step.qs = x.step.qs.map((id, i) => (QMAP.has(id) ? id : BANK[(i * 37) % BANK.length].id));
+  if (x.step?.k === 'act') x.step.qs = x.step.qs.map(known);
   if (x.step?.k === 'result' && !x.step.r.days) { x.step.r.days = ''; x.step.r.res = []; }
   return x;
 }
@@ -378,7 +381,7 @@ export function heal(raw: Game): Game {
 function migrate5(x: Game) {
   const gone = (s: Step | null) => !!s && ((s.k === 'scene' && !sceneById(s.id)) || (s.k === 'quiz' && ((s.ctx === 'scene' && !sceneById(s.scene ?? '')) || s.ctx === 'contest')) || ['contestAsk', 'contestResult'].includes(s.k as string));
   // Activities that were open under the old rule stay open, without a notice.
-  x.open = ACT.filter((a) => Object.entries(a.old ?? {}).every(([k, v]) => ((x.ac as Record<string, number>)[k] ?? (x.life as Record<string, number>)[k] ?? 0) >= v)).map((a) => a.id); refresh(x, true); x.news = [];
+  x.open = ACT.filter((a) => !absent(x, a) && Object.entries(a.old ?? {}).every(([k, v]) => ((x.ac as Record<string, number>)[k] ?? (x.life as Record<string, number>)[k] ?? 0) >= v)).map((a) => a.id); refresh(x, true); x.news = [];
   // School-life scenes that belong to the time already lived are marked as told, so they do not arrive all at once.
   for (const s of SCENES) if (s.kind === 'main' && +(s.when?.match(/p=(\d+)/)?.[1] ?? 0) < (x.m / x.cfg.months) * 100) x.seen[s.id] ??= Math.max(1, x.m);
   x.fair = 0; x.memories = x.memories.map((m) => ({ ...m, t: m.t.replace(/드림 프로젝트|미래 박람회/g, '학교 이야기') }));

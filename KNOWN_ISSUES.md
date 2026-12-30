@@ -13,10 +13,13 @@
 
 ## Content
 
-- **No teacher has reviewed the questions.** They were written by an AI for this project. Units and their order follow the 5th-grade textbooks that were supplied; the questions themselves are new, not copied. The tests prove each question accepts its stored answer; they cannot prove the answer or level is right.
-- Korean, social studies, science, practical arts, music and art were compared word by word with the text of the supplied books. Mathematics and English were checked by unit only. A few correct facts are not in those books (for example 12해리, 방정환, 거중기, 첨성대, 동의보감, 디버깅, 소비기한). Units marked 보충 are not in them either.
+- **No teacher has reviewed the questions.** They were written by an AI for this project. Units and their order follow the textbooks of years 3 to 6 that were supplied; the questions themselves are new, not copied. The tests prove each question accepts its stored answer; they cannot prove the answer or level is right.
+- Years 3, 4 and 6: every question names its unit, what is learnt, a level, the book and pages. Pages are those of the supplied files (year 3 term 1 maths names the book only). Year 5 questions, written earlier, name the book but no pages or level.
+- The Korean files had no front matter and no pages between volumes, so nothing is asked from those parts.
+- The bank is smaller in music and art (38 to 49 a year); a player who chooses only those lessons sees repeats sooner.
+- Year 5: Korean, social studies, science, practical arts, music and art were compared word by word with the text of the supplied books. Mathematics and English were checked by unit only. A few correct facts are not in those books (for example 12해리, 방정환, 거중기, 첨성대, 동의보감, 디버깅, 소비기한). Fourteen older questions in two units marked 보충 (영어 감정과 건강, 실과 나의 진로) are not in the year 5 books; since 2.4 they are no longer asked and stay only so that old records can be read.
 - Short typed answers accept only the listed spellings. A reasonable answer in other words is marked wrong.
-- Exams, contests and story scenes draw from the same bank, so a long game will repeat some questions. A full 36 months asks about 600 to 700 questions from a bank of 781; repeats give smaller gains.
+- Exams, contests and story scenes draw from the same bank, so a long game will repeat some questions. A full 36 months asks about 600 to 700 questions from a bank of 637 to 768, depending on the year. About two thirds of them are met for the first time; repeats give smaller gains.
 
 ## Not tried
 
@@ -24,6 +27,12 @@
 - Safari, Firefox and older browsers.
 - Publishing on GitHub Pages. The build was tested under a sub-address like the one Pages uses, and the workflow's commands were run here from a clean copy; the workflow itself has not run on GitHub.
 - Playing time. Not measured with people. The length screen shows an estimate from `node scripts/playtime.mjs`: real animation lengths and assumed reading and answering times over representative games. Somebody who reads slowly and never speeds up needs more: about 3, 6 and 8 to 9 hours.
+
+## New in 2.4
+
+- The school year is chosen once and cannot be changed later in the same game. A new game is needed for another year.
+- The character is a high-school student whatever year is chosen; the year only decides the questions.
+- In years 3 and 4 there is no 실과 lesson, so careers that rest on it ask for a related subject at the same height (`src/data/grades.json`).
 
 ## New in 2.3
 

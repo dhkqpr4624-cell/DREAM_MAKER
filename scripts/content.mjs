@@ -1,6 +1,7 @@
 // Compiles the editable text in content/ into the JSON in src/data/, and stops on any mistake.
 import fs from 'node:fs';
 import { MATH_UNITS, mathBank } from './mathbank.mjs';
+import { UNITS3, UNITS4, UNITS6, math3, math4, math6 } from './mathbank-grades.mjs';
 const errs = [], ROOT = new URL('../', import.meta.url), read = (f) => fs.readFileSync(new URL('content/' + f, ROOT), 'utf8');
 const write = (f, x) => fs.writeFileSync(new URL('src/data/' + f, ROOT), JSON.stringify(x));
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h; };
@@ -19,21 +20,37 @@ function build(s, u, t, q, body, e, fig, i, key = u) {
   else bad('unknown type ' + t);
   return o;
 }
-for (const s of Object.keys(PRE)) {
-  const out = []; units[s] = {}; let u = '', key = '';
-  if (s === 'math') { units.math = MATH_UNITS; mathBank().forEach((x, i) => out.push(build('math', x.u, x.t, x.q, Array.isArray(x.a) ? x.a : [x.a], x.e, x.fig, i + 1))); }
-  else for (const [n, raw] of read(`questions/${s}.txt`).split('\n').entries()) {
-    if (raw.startsWith('#')) { /* "2-5=2-3 title": unit 2-5 of the textbook, whose older question ids still say 2-3. */ const m = raw.match(/^# (\d-\d)(?:=(\d-\d))? (.+)$/); u = m[1]; key = m[2] ?? m[1]; if (m[2]) moved[`${s}:${m[2]}`] = `${s}:${u}`; units[s][u] ??= m[3]; continue; }
+/** The subjects of each grade, and the textbooks that were used: [first term, second term], or one book for the year. */
+const GRADES = JSON.parse(fs.readFileSync(new URL('src/data/grades.json', ROOT))).list, BOOKS = JSON.parse(read('questions/books.json')), MATHS = { 3: [UNITS3, math3], 4: [UNITS4, math4], 5: [MATH_UNITS, mathBank], 6: [UNITS6, math6] };
+/** "이에요" after a final consonant and "예요" after a vowel, by how the number is read aloud. */
+const be = (e) => e.replace(/(\d+)(?:\/(\d+))?((?: ?(?:cm³|cm²|cm|kg|km|mL|L|g|m))?)(이에요|예요)/g, (all, a, b, unit) => (unit ? all : `${a}${b ? '/' + b : ''}${/[013678]$/.test(a) ? '이에요' : '예요'}`));
+/** The other particles after a number, a mixed number or a fraction: "2과 1/4" is read 이와, "48를" 사십팔을. */
+const PAIR = [['과', '와'], ['은', '는'], ['을', '를'], ['이', '가']], josa = (t) => t.replace(/(?<![\d./])(\d+)(\/\d+)?(과|와|은|는|을|를|이|가)(?=\s)/g, (all, a, b, p) => { const l = PAIR.find((x) => x.includes(p)), last = /[013678]$/.test(a); return `${a}${b ?? ''}${l[last ? 0 : 1]}`; }).replace(/(\d+)\(으\)로/g, (all, a) => a + (/[036]$/.test(a) ? '으로' : '로'));
+const tidy = (o) => { o.q = josa(o.q); o.e = josa(o.e); if (o.c) o.c = o.c.map(josa); if (o.r) o.r = o.r.map(josa); return o; };
+for (const { grade, subjects } of GRADES) for (const s of subjects) {
+  const out = [], pre = grade === 5 ? '' : `g${grade}-`; (units[grade] ??= {})[s] = {}; let u = '', key = '', lc = '', pg = '';
+  const book = (unit) => { const b = BOOKS[grade][s]; return Array.isArray(b) ? b[+unit[0] - 1] : b; };
+  const put = (t, q, body, e, fig, d, unit = u, k = key, label = lc, page = pg) => { const o = tidy(build(s, unit, t, q, body, e, fig, out.length + 1, k)); o.id = pre + o.id; o.g = grade; o.sem = +unit[0]; o.lc = label || units[grade][s][unit]; if (d) o.d = +d; /* A unit marked (보충) is not in the year's textbooks. Its questions stay readable for old records but are not asked. */ if (/\(보충\)$/.test(units[grade][s][unit] ?? '')) o.old = 1; o.ref = [book(unit), page || '']; out.push(o); if (!units[grade][s][unit]) errs.push(`${o.id}: no unit ${unit}`); if (grade !== 5 && !d) errs.push(`${o.id}: no level`); };
+  if (s === 'math') { const [names, bank] = MATHS[grade]; units[grade].math = names; bank().forEach((x) => put(x.t, x.q, Array.isArray(x.a) ? x.a : [x.a], be(x.e), x.fig, x.d, x.u, x.u, x.L, x.pg)); }
+  else for (const [n, raw] of read(`questions/g${grade}/${s}.txt`).split('\n').entries()) {
+    const at = `g${grade}/${s}.txt:${n + 1}`;
+    // "## learning content @pages" opens a part of a unit; the pages are those of the book named in books.json.
+    if (raw.startsWith('## ')) { const m = raw.match(/^## (.+?)(?: @([\d-]+))?$/); lc = m[1]; pg = m[2] ?? ''; continue; }
+    if (raw.startsWith('#')) { /* "2-5=2-3 title": unit 2-5 of the textbook, whose older question ids still say 2-3. */ const m = raw.match(/^# (\d-\d)(?:=(\d-\d))? (.+)$/); if (!m) { errs.push(at); continue; } u = m[1]; key = m[2] ?? m[1]; lc = pg = ''; if (units[grade][s][u] && units[grade][s][u] !== m[3]) errs.push(`${at}: unit ${u} has two names`); units[grade][s][u] = m[3]; if (m[2] && m[2] !== u) moved[`${s}:${key}`] = `${s}:${u}`; continue; }
     if (!raw.trim()) continue;
-    const p = raw.split('|'); if (p.length !== 4) { errs.push(`${s}.txt:${n + 1} has ${p.length} fields`); continue; }
+    const p = raw.split('|'); if (p.length !== 4) { errs.push(`${at} has ${p.length} fields`); continue; }
     let [t, q, a, e] = p, fig; q = q.replace(/^\[fig:([^\]]+)\]/, (_, f) => { fig = f; return ''; });
+    // The digit after the type is the level: 1 recall, 2 understanding, 3 use, 4 reasoning.
+    const m = t.match(/^([csnom])([1-4])?$/); if (!m) { errs.push(`${at}: type ${t}`); continue; } t = m[1];
     const body = t === 's' ? a.split(';') : t === 'o' ? a.split(' > ') : t === 'n' ? [a] : a.split(' / ');
-    out.push(build(s, u, t, q, body.map((x) => x.trim()), e, fig, out.length + 1, key));
+    put(t, q, body.map((x) => x.trim()), e, fig, m[2]);
   }
-  units[s] = Object.fromEntries(Object.entries(units[s]).sort());
-  const dup = out.map((x) => x.q + (x.fig ?? '')).filter((x, i, l) => l.indexOf(x) !== i); if (dup.length) errs.push(`${s}: repeated question: ${dup.join(' / ')}`);
-  write(`questions/${s}.json`, out); all.push(...out);
+  units[grade][s] = Object.fromEntries(Object.entries(units[grade][s]).sort());
+  const dup = out.map((x) => x.q + (x.fig ?? '') + (x.t === 'order' ? [...x.c].sort().join() : '')).filter((x, i, l) => l.indexOf(x) !== i); if (dup.length) errs.push(`g${grade} ${s}: repeated question: ${dup.join(' / ')}`);
+  fs.mkdirSync(new URL(`src/data/questions/g${grade}/`, ROOT), { recursive: true });
+  write(`questions/g${grade}/${s}.json`, out); all.push(...out);
 }
+{ const ids = all.map((x) => x.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i); if (twice.length) errs.push('question ids repeat: ' + twice.join(', ')); }
 write('questions/units.json', units); write('questions/units-moved.json', moved);
 
 // ---- scenes ----
@@ -118,5 +135,5 @@ write('meetings.json', meets);
 const jobs = {}; for (const [i, raw] of read('npc-jobs.txt').split('\n').entries()) { if (!raw.trim() || raw.startsWith('//')) continue; const p = raw.split('|').map((x) => x.trim()); if (p.length !== 7 || !careers.some((c) => c.id === p[1]) || !(+p[2] > 0)) errs.push(`npc-jobs.txt:${i + 1}`); (jobs[p[0]] ??= []).push({ id: p[1], w: +p[2], up: p[3].split(',').map((x) => x.trim()).filter(Boolean).map((x) => { const j = x.lastIndexOf('*'); return [x.slice(0, j), +x.slice(j + 1)]; }), ...(p[4] ? { near: p[4], epi: p[5], love: p[6] } : {}) }); }
 write('npc-jobs.json', jobs);
 const cnt = (k) => scenes.filter((s) => s.kind === k).length;
-console.log(`questions ${all.length} (${Object.keys(PRE).map((s) => s + ' ' + all.filter((q) => q.s === s).length).join(', ')}) | figures ${all.filter((q) => q.fig).length} | scenes: random ${cnt('random')}, story ${cnt('story')}, main ${cnt('main')}, season ${cnt('season')}, meet ${cnt('meet')}, routes ${cnt('route')}, shared ${cnt('chat') + cnt('heart')}, journey ${scenes.filter((s) => s.id.startsWith('v3_S')).length}, adults ${cnt('adult')} | lines ${lines.length} | careers ${careers.length}`);
+console.log(`questions ${all.length} (${GRADES.map(({ grade }) => 'grade ' + grade + ': ' + all.filter((q) => q.g === grade).length).join(', ')}) | figures ${all.filter((q) => q.fig).length} | scenes: random ${cnt('random')}, story ${cnt('story')}, main ${cnt('main')}, season ${cnt('season')}, meet ${cnt('meet')}, routes ${cnt('route')}, shared ${cnt('chat') + cnt('heart')}, journey ${scenes.filter((s) => s.id.startsWith('v3_S')).length}, adults ${cnt('adult')} | lines ${lines.length} | careers ${careers.length}`);
 if (errs.length) { console.error(errs.slice(0, 40).join('\n')); process.exit(1); }

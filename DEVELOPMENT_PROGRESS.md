@@ -1,6 +1,14 @@
 # Development progress
 
-Version 2.3 alpha, 30 December 2026: curriculum, work and careers. Before it, 2.2: final checks and the GitHub Pages package; 2.1: automatic saving, a hands-on first lesson, encounter badges and the story of script v3.
+Version 2.4 alpha, 30 December 2026: school years 3 to 6. Before it, 2.3: curriculum, work and careers; 2.2: final checks and the GitHub Pages package; 2.1: automatic saving, a hands-on first lesson, encounter badges and the story of script v3.
+
+## What 2.4 changed
+
+- **School year.** `GradePick` in `Title.tsx` comes before the story and the character. `Game.grade` keeps it; nothing in the calendar touches it.
+- **Questions.** 2,693 in `src/data/questions/g3` to `g6`. `bank(year)` in `data.ts` is the only place they are taken from; a year never borrows from another.
+- **Subjects.** `YearSystem.ts` answers which subjects a year has and what stands in for 실과 in years 3 and 4 (activities, contests, scenes, career conditions).
+- **Saves.** Version 8. Older games become year 5 and lose nothing; a queued question of another year is replaced.
+- **Teacher page.** Units are switched per year; imported questions may name a year (`g`), otherwise year 5.
 
 ## What 2.3 changed
 
@@ -131,7 +139,7 @@ Speed, pause, skip and reload only change animation.
 ## Left to do
 
 1. Someone opens each CareerNet link once (`docs/CAREERNET_LINKS.md`) and fills in the seven list links.
-1. A teacher reviews all 781 questions.
+1. A teacher reviews all 2,693 questions.
 2. Children play it; watch reading speed and how long a month takes.
 3. Someone listens to the music and effects.
 4. Try real devices: Chromebooks, tablets, iPhone Safari, Firefox.

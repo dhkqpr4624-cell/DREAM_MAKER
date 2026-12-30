@@ -1,0 +1,36 @@
+// The school year, from the first screen to the ending, in the real page. node tests/browser/years.mjs
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { engine, open, serve } from './lib.mjs';
+const { play, PLANS, QMAP, YEARS, newGame, CONFIG, DEFAULT_LOOK, contest } = await engine(); const out = process.env.OUT; if (out) fs.mkdirSync(out, { recursive: true });
+let fail = 0, n = 0; const is = (name, a, x) => { n++; const ok = JSON.stringify(a) === JSON.stringify(x); if (!ok) fail++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : `got ${JSON.stringify(a)} wanted ${JSON.stringify(x)}`); };
+const s = await serve();
+for (const vp of [{ width: 1366, height: 768 }, { width: 844, height: 390 }]) {
+  const { p, b, errors } = await open(s.url, vp); p.setDefaultTimeout(8000); const B = (t, o) => p.getByRole('button', { name: t, ...o }).first(), state = (i = 1) => p.evaluate((i) => { dispatchEvent(new Event('pagehide')); return JSON.parse(localStorage.getItem('dreammaker.save' + i)); }, i), shot = async (x) => { if (out) { await p.waitForTimeout(350); await p.screenshot({ path: `${out}/${x}-${vp.width}.jpg`, type: 'jpeg', quality: 72 }); } };
+  const boot = async (g) => { g.tut.off = true; await p.goto(s.url); await p.evaluate((g) => { localStorage.clear(); localStorage.setItem('dreammaker.save1', JSON.stringify(g)); localStorage.setItem('dreammaker.global', JSON.stringify({ last: 1, speed: 4, v5: true })); }, g); await p.reload(); await B('이어하기').click(); await p.waitForTimeout(350); };
+  const W = vp.width;
+  // The screen itself
+  await B('새 게임').click(); await B('여기서 시작').click(); await p.locator('[data-grade]').first().waitFor(); is(`${W}: four years are offered`, await p.locator('[data-grade]').evaluateAll((l) => l.map((x) => x.dataset.grade)), ['3', '4', '5', '6']);
+  is(`${W}: nothing is chosen and nothing can start yet`, [await p.locator('[data-grade][aria-checked=true]').count(), await B('학년을 골라 주세요').isDisabled()], [0, true]); await shot('grade-none');
+  is(`${W}: no card is cut off`, await p.locator('[data-grade]').evaluateAll((l) => l.filter((x) => x.scrollHeight > x.clientHeight + 2 || x.scrollWidth > x.clientWidth + 2).length), 0);
+  is(`${W}: practical arts is named only from year 5`, await p.locator('[data-grade]').evaluateAll((l) => l.map((x) => x.innerText.includes('실과'))), [false, false, true, true]);
+  await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); is(`${W}: arrow keys choose`, await p.locator('[data-grade][aria-checked=true]').getAttribute('data-grade'), '4'); await shot('grade-four'); await p.keyboard.press('Escape'); is(`${W}: Esc goes back to the slots`, await B('여기서 시작').count(), 1);
+  for (const { grade, name, subjects } of W === 1366 ? YEARS : YEARS.slice(0, 1)) {
+    await p.goto(s.url); await p.evaluate(() => localStorage.clear()); await p.reload(); await B('새 게임').click(); await B('여기서 시작').click(); await p.click(`[data-grade="${grade}"]`); await B(`${grade}학년으로 시작`).click(); await B('건너뛰기').click(); await B('나의 이야기 시작하기').click(); await p.getByLabel('이름', { exact: true }).fill('라온'); await B('다음', { exact: true }).click(); await B(/시작하기/).click(); await p.waitForTimeout(600);
+    let g = await state(); is(`${W} ${name}: the save holds the year`, [g.grade, g.v], [grade, 8]);
+    await p.reload(); await p.waitForTimeout(300); await B('이어하기').click(); await p.waitForTimeout(400); is(`${W} ${name}: going on does not ask again`, [await p.locator('[data-grade]').count(), (await state()).grade], [0, grade]);
+    // The planner, then a real week answered on the page
+    g = newGame({ name: '하늘', look: DEFAULT_LOOK, bday: 5, wish: '', grade }, CONFIG, 7); Object.assign(g, { step: null, next: [], news: [], toast: [], tut: { done: [], off: true } }); g.seen.v3_S02 = 1; await boot(g); await p.keyboard.press('s'); await p.waitForTimeout(400); await p.locator('[data-tut=cat-study]').click(); await p.waitForTimeout(250);
+    const cards = await p.locator('[data-act]').evaluateAll((l) => l.map((x) => x.dataset.act)); is(`${W} ${name}: the lessons are the subjects of the year`, cards.filter((x) => x !== 'st_free').sort(), subjects.map((x) => 'st_' + x).sort()); if (W === 1366 || grade === 3) await shot('plan-' + grade);
+  }
+  if (W === 1366) for (const { grade, name, subjects } of YEARS) {
+    const at = {}, end = play(PLANS['균형 육성'], 0.7, 5, { months: 36, grade, social: true, onStep: (g) => { const k = g.step ? (g.step.k === 'quiz' ? g.step.ctx : g.step.k) : 'home'; if (!g.news.length && g.m > 14) at[k] ??= structuredClone(g); if (g.step?.k === 'examAsk' || g.step?.k === 'report') at[g.step.k] = structuredClone(g); } }).g;
+    for (const k of ['act', 'exam', 'contest', 'review', 'scene']) { let g = at[k]; if (!g || !g.step?.qs) { if (k !== 'act' && k !== 'scene') console.log('     ', name, 'has no', k, 'in this game'); if (!g?.step?.qs) continue; } await boot(g); const x = (await state()).step.qs.map((id) => QMAP.get(id)); is(`${name}: ${k} asks only year ${grade}`, [...new Set(x.map((q) => q.g))], [grade]); if (k === 'act' || k === 'exam') await shot(`quiz-${k}-${grade}`); }
+    const g = at.home; await boot(g); await p.locator('[data-tut=nav-stats]').click(); await p.waitForTimeout(300); const t = await p.locator('#stage').innerText(); is(`${name}: the profile names the year and its subjects`, [t.includes(`초등 ${grade}학년`), t.includes('실과')], [true, grade > 4]); await shot('stats-' + grade); await p.keyboard.press('Escape');
+    if (at.examAsk) { await boot(at.examAsk); is(`${name}: the test counts its subjects`, (await p.locator('#stage').innerText()).includes(grade > 4 ? '여덟 과목' : '일곱 과목'), true); }
+    if (at.report) { await boot(at.report); const r = await p.locator('#stage').innerText(); is(`${name}: the last report has the subjects of the year`, [r.includes('실과'), r.includes('수학')], [grade > 4, true]); await shot('report-' + grade); }
+  }
+  // An old save
+  if (W === 1366) { const old = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../fixtures/v7saves.json.gz', import.meta.url)))), o = old['36_home']; o.news = []; await boot(o); await p.locator('[data-tut=nav-stats]').click(); await p.waitForTimeout(300); is('a 2.3 save opens as year 5', (await p.locator('#stage').innerText()).includes('초등 5학년'), true); await p.keyboard.press('Escape'); await p.keyboard.press('s'); await p.waitForTimeout(300); await p.locator('[data-act]').first().click(); await p.waitForTimeout(400); const g = await state(); is('and is written back with its records', [g.grade, g.m, g.money, Object.keys(g.hist).length], [5, o.m, o.money, Object.keys(o.hist).length]); await p.goto(s.url); await B('저장 슬롯').click(); await p.waitForTimeout(300); is('its slot says so', (await p.locator('#stage').innerText()).includes('초등 5학년 문제'), true); await shot('slots');
+    await p.goto(s.url); await B('선생님 설정').click(); await p.waitForTimeout(200); await B('단원').click(); await B('4학년').click(); await p.waitForTimeout(200); is('the teacher sees no practical arts for year 4', await p.getByRole('button', { name: '실과', exact: true }).count(), 0); await shot('teacher'); }
+  is(`${W}: no errors in the browser`, errors, []); await b.close();
+}
+s.close(); console.log(`${n - fail} of ${n} passed`); process.exit(fail ? 1 : 0);

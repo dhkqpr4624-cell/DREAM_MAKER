@@ -1,5 +1,6 @@
 import type { Game, Grade, Question, Subj } from '../types/index.ts';
-import { BAL, BANK, QMAP, SUBJ } from './data.ts';
+import { BAL, QMAP, bank } from './data.ts';
+import { offKey, subjects } from './YearSystem.ts';
 import { rand } from '../utils/rng.ts';
 const norm = (s: unknown) => String(s ?? '').toLowerCase().replace(/[\s.,!?'"’~]/g, '');
 const num = (s: unknown) => {
@@ -22,9 +23,10 @@ export const responseText = (q: Question, v: unknown): string =>
   v == null || v === '' ? '(답 없음)' : q.t === 'choice' ? (typeof v === 'number' ? q.c![v] : undefined) ?? '(예전 문제의 답)' : (q.t === 'order' || q.t === 'match') && !Array.isArray(v) ? '(예전 문제의 답)' : q.t === 'order' ? (v as number[]).map((i) => q.c![i] ?? '?').join(' → ')
     : q.t === 'match' ? q.c!.map((l, i) => `${l} – ${q.r![(v as number[])[i]] ?? '?'}`).join(', ') : String(v);
 
-export function pool(g: Pick<Game, 'cfg'>, s: Subj): Question[] {
-  const all = BANK.filter((q) => q.s === s);
-  const inScope = all.filter((q) => (g.cfg.sem === 'all' || q.u.startsWith(g.cfg.sem)) && !g.cfg.off.includes(`${s}:${q.u}`) && (!g.cfg.teacherOnly || q.src === 'teacher'));
+/** What may be asked in this game: this year's questions of one subject, within the teacher's settings. */
+export function pool(g: Pick<Game, 'cfg' | 'grade'>, s: Subj): Question[] {
+  const all = bank(g.grade).filter((q) => q.s === s);
+  const inScope = all.filter((q) => (g.cfg.sem === 'all' || q.u.startsWith(g.cfg.sem)) && !g.cfg.off.includes(offKey(g.grade, s, q.u)) && (!g.cfg.teacherOnly || q.src === 'teacher'));
   return inScope.length ? inScope : all;
 }
 /** Unseen first (teacher questions ahead, least-practised units ahead), then ones last answered wrong, then the oldest. */
@@ -45,7 +47,7 @@ export function pick(g: Game, s: Subj, n: number, avoid: string[] = [], only?: (
   return out;
 }
 export const distinct = (g: Game, s: Subj) => Object.keys(g.hist).filter((id) => QMAP.get(id)?.s === s).length;
-export const weakest = (g: Game, n: number): Subj[] => [...SUBJ].sort((a, b) => distinct(g, a) - distinct(g, b) || SUBJ.indexOf(a) - SUBJ.indexOf(b)).slice(0, n);
+export const weakest = (g: Game, n: number): Subj[] => { const l = subjects(g.grade); return [...l].sort((a, b) => distinct(g, a) - distinct(g, b) || l.indexOf(a) - l.indexOf(b)).slice(0, n); };
 /** Records one answer. Returns what it is worth: full the first time it is right, less each time after. */
 export function record(g: Game, id: string, ok: boolean, v: unknown): number {
   const h = g.hist[id], rep = BAL.repeatValue, worth = ok ? rep[Math.min(h?.ok ?? 0, rep.length - 1)] : 0;
@@ -60,4 +62,4 @@ export function subjectStats(g: Game, s: Subj) {
   for (const [id, h] of Object.entries(g.hist)) if (QMAP.get(id)?.s === s) { d++; n += h.n; ok += h.ok; if (h.first) first++; }
   return { distinct: d, tries: n, ok, acc: n ? ok / n : 0, first: d ? first / d : 0 };
 }
-export const reviewDone = (g: Game) => SUBJ.filter((s) => distinct(g, s) >= g.cfg.target);
+export const reviewDone = (g: Game) => subjects(g.grade).filter((s) => distinct(g, s) >= g.cfg.target);

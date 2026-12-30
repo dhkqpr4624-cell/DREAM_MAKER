@@ -1,9 +1,9 @@
 # 드림 메이커 (DREAM MAKER)
 
 아직 꿈을 정하지 못한 고등학생의 하루하루를 꾸리는 학습 육성 게임입니다. 1년, 2년(기본), 3년 가운데 하나를 골라 매달 식사와 네 주의
-일정을 정하고, 공부와 활동에서 초등 5학년 문제를 풀며, 우연히 친구를 만나고, 41가지 미래 가운데 하나를 골라 상상해 봅니다.
+일정을 정하고, 공부와 활동에서 처음에 고른 학년(초등 3~6학년)의 문제를 풀며, 우연히 친구를 만나고, 41가지 미래 가운데 하나를 골라 상상해 봅니다.
 
-**상태: 2.3 알파.** 처음부터 엔딩까지 이어집니다. 문제는 5학년 교과서의 단원에 맞춰 새로 지었고, 수업에 쓰기 전에 **교사 검토**가 필요합니다.
+**상태: 2.4 알파.** 처음부터 엔딩까지 이어집니다. 문제 2,693개는 3~6학년 교과서의 단원에 맞춰 새로 지었고, 수업에 쓰기 전에 **교사 검토**가 필요합니다.
 
 *A Korean school-life sim: 12, 24 or 36 months, five primary-school questions a week, monthly meals, seasonal clothes, friends met by chance,
 school contests and 41 imagined futures. React, TypeScript, Vite and Canvas. It runs entirely in the browser and sends nothing anywhere.*
@@ -28,6 +28,8 @@ node tests/browser/story.mjs                     # 자동 저장, 일정 수업,
 node tests/browser/systems.mjs                   # 튜토리얼, 식사, 직전일, 옷, 외출, 대회 검사 (dist 필요)
 node tests/browser/schedule.mjs                  # 일정표와 다섯 문제 주간·휴식·커리어넷 검사 (dist 필요)
 node tests/browser/update.mjs                    # 새 소식 표시, 아르바이트, 운동 미션, 약속, 갈아입기, 졸업 선택 검사 (dist 필요)
+node tests/browser/years.mjs                     # 학년 고르기, 학년별 출제, 저장, 옛 저장 검사 (dist 필요)
+node scripts/careers-by-year.mjs                 # 네 학년에서 모든 직업에 닿을 수 있는지
 node tests/browser/tour.mjs                      # 화면 촬영 (dist 필요)
 ```
 
@@ -37,6 +39,7 @@ node tests/browser/tour.mjs                      # 화면 촬영 (dist 필요)
 
 | 규칙 | 파일 (`src/data/`) |
 |---|---|
+| 학년과 과목, 실과가 없는 학년의 대신 과목, 활동에 어울리는 단원 | `grades.json` |
 | 기간별 성장, 해금, 친밀도, 진로 조건 | `durations.json` |
 | 한 달 식사 / 음식점 음식, 옷값 | `meals.json` / `items.json` |
 | 활동의 돈, 기력, 스트레스, 해금 조건 | `activities.json` |
@@ -54,7 +57,7 @@ node tests/browser/tour.mjs                      # 화면 촬영 (dist 필요)
 
 | 고칠 것 | 파일 | 그다음 |
 |---|---|---|
-| 문제 | `content/questions/*.txt`, 수학은 `scripts/mathbank.mjs` | `npm run content` |
+| 문제 | `content/questions/g학년/*.txt` ([쓰는 법](content/questions/README.md)), 수학은 `scripts/mathbank.mjs`, `mathbank-grades.mjs` | `npm run content` |
 | 이야기와 사건 | `content/scenes/*.txt` | `npm run content` |
 | 일상 대사, 인물, 직업 | `content/lines.txt`, `characters.json`, `careers.txt` | `npm run content` |
 | 직업별 조건 | `content/careers.txt` | `npm run content` |

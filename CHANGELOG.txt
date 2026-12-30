@@ -1,0 +1,36 @@
+드림 메이커 업데이트: 예상 플레이 시간 (2026-12-30)
+2.3 알파 위에 덮어쓰는 파일입니다.
+
+[바뀐 점]
+- 기간 선택 화면의 각 기간 아래에 시계 그림과 예상 시간이 나옵니다.
+  1년 약 1~2시간 / 2년 약 2~4시간 (추천) / 3년 약 3~6시간
+- 같은 카드의 문제 수를 2.3 규칙에 맞게 고쳤습니다.
+  (270, 550, 820개 -> 210, 400, 600개. 아르바이트와 운동 문제가 없어졌기 때문)
+- 게임 규칙과 저장 형식은 그대로입니다. 하던 게임을 이어서 할 수 있습니다.
+
+[수정한 파일]
+  src/data/durations.json
+  src/scenes/Title.tsx
+  src/systems/ProgressSystem.ts
+  KNOWN_ISSUES.md
+  dist/index.html
+
+[새 파일]
+  scripts/playtime.mjs         예상 시간 계산
+  tests/browser/playtime.mjs   화면 시험
+  dist/assets/content-Bsk0njOZ.js
+  dist/assets/index-cF5bxlBC.js
+
+[지울 파일] 예전 빌드를 dist 폴더나 웹사이트에 두고 쓸 때만
+  dist/assets/content-BfWpDjnz.js
+  dist/assets/index-SpXtdp4x.js
+  (남아 있어도 게임은 정상으로 돌아갑니다.)
+
+[설치]
+1. 프로젝트 맨 위 폴더(package.json이 있는 곳)에 압축을 풀고 덮어씁니다.
+2. GitHub Actions로 배포한다면 src 등 바뀐 파일을 올리면 됩니다.
+   빌드는 자동이고 dist는 올리지 않아도 됩니다.
+3. 빌드 파일을 직접 올려 쓴다면 이 묶음의 dist 안 내용을
+   기존 Production Build 폴더(index.html이 있는 곳)에 덮어씁니다.
+4. DREAM-MAKER.html(파일 하나짜리 판)은 들어 있지 않습니다.
+   필요하면 npm run build:single 로 새로 만듭니다.

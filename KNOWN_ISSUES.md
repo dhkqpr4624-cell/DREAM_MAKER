@@ -23,7 +23,7 @@
 - Real children, a real classroom, or real phones and tablets. Only desktop Chrome and an imitated phone were used.
 - Safari, Firefox and older browsers.
 - Publishing on GitHub Pages. The build was tested under a sub-address like the one Pages uses, and the workflow's commands were run here from a clean copy; the workflow itself has not run on GitHub.
-- Playing time. Not measured with people. The length screen names the number of questions instead (from automatic play).
+- Playing time. Not measured with people. The length screen shows an estimate from `node scripts/playtime.mjs`: real animation lengths and assumed reading and answering times over representative games. Somebody who reads slowly and never speeds up needs more: about 3, 6 and 8 to 9 hours.
 
 ## New in 2.3
 

@@ -19,7 +19,8 @@
    "life": 105
   },
   "art": "sprout",
-  "questions": 270
+  "questions": 210,
+  "time": "약 1~2시간"
  },
  "24": {
   "name": "나의 학창 시절",
@@ -41,7 +42,8 @@
    "life": 150
   },
   "art": "tree",
-  "questions": 550
+  "questions": 400,
+  "time": "약 2~4시간"
  },
  "36": {
   "name": "깊이 있는 여정",
@@ -62,6 +64,7 @@
    "life": 190
   },
   "art": "forest",
-  "questions": 820
+  "questions": 600,
+  "time": "약 3~6시간"
  }
 }

@@ -1,7 +1,7 @@
 import type { Activity, Career, Game } from '../types/index.ts';
 import D from '../data/durations.json';
 import { ACT, BAL, LIFE, SUBJ } from './data.ts';
-export interface Profile { name: string; years: string; weeks: number; desc: string; questions: number; best?: boolean; ac: number; life: number; rel: number; unlock: number; career: { ac: number; life: number; exp: number }; contest: { ac: number; life: number }; art: string }
+export interface Profile { name: string; years: string; weeks: number; desc: string; questions: number; /** How long a person usually needs, worked out by scripts/playtime.mjs. */ time: string; best?: boolean; ac: number; life: number; rel: number; unlock: number; career: { ac: number; life: number; exp: number }; contest: { ac: number; life: number }; art: string }
 /** Everything that depends on the chosen length lives in durations.json. Prices, wages, energy and stress never do. */
 export const PROFILES = { 12: D[12], 24: D[24], 36: D[36] } as Record<number, Profile>;
 export const prof = (g: Pick<Game, 'cfg'>) => PROFILES[g.cfg.months];

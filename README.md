@@ -29,6 +29,7 @@ node tests/browser/systems.mjs                   # 튜토리얼, 식사, 직전�
 node tests/browser/schedule.mjs                  # 일정표와 다섯 문제 주간·휴식·커리어넷 검사 (dist 필요)
 node tests/browser/update.mjs                    # 새 소식 표시, 아르바이트, 운동 미션, 약속, 갈아입기, 졸업 선택 검사 (dist 필요)
 node tests/browser/years.mjs                     # 학년 고르기, 학년별 출제, 저장, 옛 저장 검사 (dist 필요)
+node tests/browser/devices.mjs                   # 화면 크기, 터치, 화면 돌리기 (dist 필요)
 node scripts/careers-by-year.mjs                 # 네 학년에서 모든 직업에 닿을 수 있는지
 node tests/browser/tour.mjs                      # 화면 촬영 (dist 필요)
 ```

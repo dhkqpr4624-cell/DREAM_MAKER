@@ -2,7 +2,7 @@ import type { Game } from '../types/index.ts';
 import { subjects } from '../systems/YearSystem.ts';
 import { NAME, QMAP, UNITS } from '../systems/data.ts';
 import { answerText, responseText, subjectStats } from '../systems/QuizSystem.ts';
-export function download(name: string, text: string, type = 'application/json') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name.replace(/[^\p{L}\d ._-]/gu, ''); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+export function download(name: string, text: string, type = 'application/json') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name.replace(/[^\p{L}\d ._-]/gu, ''); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 // Cells that a spreadsheet would read as a formula get a leading apostrophe.
 const cell = (v: unknown) => { const s = String(v ?? ''), t = /^[=+\-@\t\r]/.test(s) && !/^-?\d+([./]\d+)?$/.test(s) ? "'" + s : s; return `"${t.replace(/"/g, '""')}"`; };
 const strip = (t: string) => t.replace(/[<>]/g, '');

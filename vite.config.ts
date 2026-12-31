@@ -19,6 +19,8 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'single' ? 'dist-single' : 'dist',
     emptyOutDir: true,
+    // School Chromebooks and iPads that no longer get new browsers.
+    target: ['chrome98', 'edge98', 'firefox100', 'safari15.4'],
     chunkSizeWarningLimit: 700,
     // The folder build comes in three parts that load side by side: the library, the written content
     // (questions and stories) and the game. After an update a browser fetches only the part that changed.

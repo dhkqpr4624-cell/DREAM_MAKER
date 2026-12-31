@@ -12,7 +12,7 @@ export const SONGS: Record<string, Song> = {
 const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10];
 let ctx: AudioContext | null = null, bgm: GainNode, sfx: GainNode, now = '', timer = 0, step = 0, at = 0, vol = { bgm: 0.5, sfx: 0.7 };
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12), h = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
-function start() { if (ctx) { if (ctx.state === 'suspended') void ctx.resume(); return; } try { ctx = new AudioContext(); } catch { return; } const c = ctx.createDynamicsCompressor(); c.connect(ctx.destination); bgm = ctx.createGain(); sfx = ctx.createGain(); bgm.connect(c); sfx.connect(c); setVolume(vol.bgm, vol.sfx); }
+function start() { if (ctx) { if (ctx.state !== 'running') void ctx.resume().catch(() => {}); /* An iPad also says 'interrupted'. */ return; } try { ctx = new AudioContext(); } catch { return; } const c = ctx.createDynamicsCompressor(); c.connect(ctx.destination); bgm = ctx.createGain(); sfx = ctx.createGain(); bgm.connect(c); sfx.connect(c); setVolume(vol.bgm, vol.sfx); }
 export function setVolume(b: number, s: number) { vol = { bgm: b, sfx: s }; if (ctx) { bgm.gain.setTargetAtTime(b * 0.8, ctx.currentTime, 0.05); sfx.gain.setTargetAtTime(s * 1, ctx.currentTime, 0.02); } }
 function tone(out: AudioNode, v: Voice, m: number, t: number, len: number, g: number) {
   if (!ctx) return; const o = ctx.createOscillator(), a = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass';
